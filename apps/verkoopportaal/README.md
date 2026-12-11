@@ -1,5 +1,7 @@
 # Variana — eenmalige klantcodes en casusregister
 
+**Uitgangspunt na overleg:** de bestaande website en publicatie blijven bij voorkeur op GitHub Pages. De casusomgeving wordt apart toegevoegd en vanuit de bestaande website gelinkt. De voorbereide volledige Strato-websitekopie wordt niet geactiveerd. Een beveiligde zelfstandige casusingang is nog niet gerealiseerd; de eerdere www-route is teruggedraaid. De hieronder beschreven hoofdwebsiteverhuizing is alleen een eerdere variant en geen huidige uitvoeringsopdracht.
+
 Zelfstandige PHP-toepassing voor Strato Hosting Basic. De toepassing is gebouwd en lokaal getest, maar nog niet bedrijfsklaar: een aparte database, installatie via HTTPS, e-mailaflevering en de eerste eigen casustest ontbreken nog. Er wordt geen SSL-abonnement afgesloten.
 
 De poging om alleen `www.variana.nl/casus/` via Strato te bedienen is afgebroken: statische bestanden waren bereikbaar, maar PHP over HTTPS liep vast; een afzonderlijk www-A-record gaf HTTP 410. De oorspronkelijke www-CNAME naar `hariboking.github.io` is hersteld. De bestaande website blijft op GitHub Pages; het hoofddomein en mailrecords zijn niet gewijzigd. `strato-root/.htaccess` bewaart uitsluitend de mislukte routeringsproef en is geen bruikbare installatie-instructie.
