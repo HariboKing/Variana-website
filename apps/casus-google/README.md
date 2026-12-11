@@ -2,7 +2,7 @@
 
 De bestaande website en haar GitHub Pages-publicatie blijven staan. Deze zelfstandige Apps Script-webapp krijgt eigen toegangscodes en gebruikt een nieuw, privé Google-spreadsheet als register. Er is geen ChatGPT-account nodig voor klanten of verkopers. De Google-eigenaar is het reeds aan Drive gekoppelde account; alleen de eerste inrichting is aan die Google-identiteit gebonden.
 
-De openbare hostingcontrole is op hetzelfde Google-project gepubliceerd en geeft het verwachte JSON-antwoord terug. De volledige toepassing moet nog worden geplaatst, door de eigenaar geautoriseerd en met een eigen casus getest. Bied de controlepagina niet als werkende casusomgeving aan.
+De openbare hostingcontrole is op hetzelfde Google-project gepubliceerd en geeft het verwachte JSON-antwoord terug. De volledige toepassing is geplaatst en Google-toestemming is bevestigd. Beheerwachtwoord, API-inrichting en de eigen casustest moeten nog worden afgerond. Een afzonderlijke controle haalt de openbare probe zonder inlogheaders of cookies op en controleert een verse nonce. Bied de controlepagina niet als werkende casusomgeving aan.
 
 ## Gedrag
 
@@ -40,4 +40,4 @@ Apps Script kent quota. Deze inrichting is bedoeld voor de eerste beperkte verko
 
 ## Tests
 
-`test.mjs` bevat 18 scenario's voor rechten, activatie, sessie-intrekking, browserbinding, uitgifteherhaling, exacte invoer, dubbele verzending, crashes, onzekere uitkomsten, definitieve weigering, herstel, sessieuniekheid en echte adapteropslag. Ook de server- en browserscript-syntaxis wordt gecontroleerd. De tests gebruiken lokale geheugenadapters en geen externe diensten.
+`test.mjs` bevat 20 scenario's voor rechten, activatie, sessie-intrekking, browserbinding, uitgifteherhaling, exacte invoer, dubbele verzending, crashes, onzekere uitkomsten, definitieve weigering, herstel, sessieuniekheid en echte adapteropslag. Ook de server- en browserscript-syntaxis wordt gecontroleerd. De tests gebruiken lokale geheugenadapters en geen externe diensten.
