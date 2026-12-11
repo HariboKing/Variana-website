@@ -1,3 +1,4 @@
+AddType application/x-httpd-php84 .php
 Options -Indexes
 DirectoryIndex index.php
 <FilesMatch "^(lib|view|schema|install|release)\.php$">

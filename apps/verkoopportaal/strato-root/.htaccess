@@ -1,5 +1,8 @@
 Options -Indexes
+# Historical www-only routing experiment. HTTPS/PHP did not pass deployment
+# checks. DNS was restored; do not use this as a verified installation route.
 RewriteEngine On
+RewriteRule ^casus/preflight\.php$ - [L]
 # The existing free Strato certificate already covers www.variana.nl.
 # Only /casus is served by Strato; all website paths retain their redirect
 # to the existing GitHub Pages site on variana.nl.
