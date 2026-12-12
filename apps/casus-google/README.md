@@ -8,7 +8,7 @@ Deze uitbreiding voegt één product toe: bedrijfsplan/blauwdruk. De drie doelgr
 
 De nieuwe route is standaard **uit**. Een ingelogde beheerder kan uitsluitend een besloten proef doen: die gebruikt een lokale serverstub, geen echte Claude-sessie, mail of factuur. De productieomgeving is hiermee nog niet bijgewerkt. Dit is geen bewijs van een uitgevoerde webapp- of afleverproef.
 
-Live activering vereist gecontroleerde juridische bedrijfsgegevens (het TWOC-postadres en KvK-nummer zijn slechts vooringevuld), btw-id, vastgestelde betalingstermijn, goedgekeurde exacte teksten, een werkende mailverzendverbinding en periodieke verwerking. Er is geen mailaccount, betaald abonnement of DNS-wijziging aangemaakt. De Resend-adapter is voorbereid, niet aangesloten; keuze en inrichting van die dienst moeten nog met Randy worden afgehandeld. Het bestaande Google-eigenaarsaccount met extern mailadres wordt niet stilzwijgend naar Gmail omgezet.
+Randy heeft TWOC B.V. (The Wind Of Change), KvK 77671765, Domburglaan 28, 2554 AR Den Haag, btw-id NL858804335B01 en een betalingstermijn van 14 kalenderdagen bevestigd. Live activering vereist nog goedgekeurde exacte teksten, een werkende mailverzendverbinding en periodieke verwerking. Er is geen mailaccount, betaald abonnement of DNS-wijziging aangemaakt. De Resend-adapter is voorbereid, niet aangesloten; keuze en inrichting van die dienst moeten nog met Randy worden afgehandeld. Het bestaande Google-eigenaarsaccount met extern mailadres wordt niet stilzwijgend naar Gmail omgezet.
 
 ## Prijzen
 
@@ -38,7 +38,7 @@ Consumenten hebben een afzonderlijke keuze voor onmiddellijke of uitgestelde uit
 
 Zonder onmiddellijke uitvoering begint het werk na de veertiendaagse bedenktijd. De laatste dag wordt waar nodig verlengd voor weekend- en Nederlandse feestdagen; de datumgrens volgt Europe/Amsterdam, inclusief zomertijd. Koop ongedaan maken vereist geen account. Een verzoek wordt duurzaam met datum en referentie opgeslagen en bevestigd; nog niet gestart werk wordt geblokkeerd. Ook late verzoeken worden bewaard voor handmatige beoordeling.
 
-Bronnen voor de conceptinrichting: [ACM bedenktijd](https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd), [termijnen en feestdagen](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/zijn-feestdagen-van-invloed-op-een-termijn-waarbinnen-ik-moet-reageren-of-betalen). Bedrijfsgegevens: [TWOC contact](https://twoc.nl/contact/index.html), [oude TWOC-voorwaarden met KvK-nummer](https://twoc.nl/media/filer_public/1b/fe/1bfebac2-a3cc-414f-aaaa-83adbb4e511b/algemene_voorwaarden_twoc_2013.pdf). De oude voorwaarden zijn niet overgenomen of geactiveerd.
+Bronnen voor de conceptinrichting: [ACM bedenktijd](https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd), [termijnen en feestdagen](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/zijn-feestdagen-van-invloed-op-een-termijn-waarbinnen-ik-moet-reageren-of-betalen). De bedrijfsgegevens komen uit Randy’s opgave van 12 december 2026. Die vervangen de oudere, eerder gevonden gegevens op twoc.nl. Randy heeft bevestigd dat de verkeerd gelezen B’s in het aangeleverde btw-id cijfers 8 zijn. De oude TWOC-voorwaarden zijn niet overgenomen of geactiveerd.
 
 ## Achtergrondtaak en mail
 

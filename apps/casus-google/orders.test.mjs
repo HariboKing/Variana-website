@@ -37,6 +37,7 @@ test('public ordering is disabled by default; only the owner can preview',()=>{
 });
 test('approval is tied to exact policy, company details and current Claude live switch',()=>{
   const f=setup(true);assert.equal(f.o.ready(),true);f.c.paymentTermDays++;assert.equal(f.o.ready(),false);f.c.approvedPolicyHash=f.o.policy().hash;assert.equal(f.o.ready(),true);f.config.live=false;assert.equal(f.o.ready(),false);
+  f.config.live=true;f.c.merchant.vat='NLB5BB04335B01';f.c.approvedPolicyHash=f.o.policy().hash;assert.equal(f.o.ready(),false);
 });
 test('invoice validation supports an unregistered starter and requires a business name for business orders',()=>{
   const f=setup();assert.equal(draft(f).invoice.kvk,'');assert.throws(()=>draft(f,{invoice:{...invoice,company:''}}));

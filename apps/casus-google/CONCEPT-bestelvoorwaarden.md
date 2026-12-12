@@ -1,12 +1,12 @@
 # Concept voor controle door Randy
 
-Nog niet openbaar geactiveerd. Voorgesteld: factuur achteraf, betaling binnen 14 kalenderdagen. Juridische bedrijfsnaam, vestigingsadres, KvK en btw-id moeten nog worden bevestigd.
+Nog niet openbaar geactiveerd. Factuur achteraf; betaling binnen 14 kalenderdagen na factuurdatum. Naam, KvK, adres, btw-id en betalingstermijn zijn op 12 december 2026 door Randy aangeleverd en bevestigd. De onderstaande volledige voorwaarden en privacy-informatie moeten nog worden gecontroleerd voor openbaar gebruik.
 
 Prijzen inclusief btw: start-/scale-up € 1.815; MKB € 4.235; enterprise € 15.125. Eén product, drie niveaus van complexiteit.
 
 BESTELVOORWAARDEN VARIANA — variana-bestelling-2026-12-12-concept-1
 
-Dienstverlener: The Wind of Change (TWOC), Lange Kleiweg 62M, 2288 GK Rijswijk. KvK 54288509. Btw-id [nog bevestigen]. Contact: randy@variana.nl.
+Dienstverlener: TWOC B.V. (The Wind Of Change), Domburglaan 28, 2554 AR Den Haag. KvK 77671765. Btw-id NL858804335B01. Contact: randy@variana.nl.
 
 Product: één bedrijfsplan en organisatieblauwdruk op basis van het ingediende vraagstuk. De doelgroep bepaalt de complexiteit, omvang van de uitwerking en prijs. Er worden geen interviews, revisierondes, paginatallen of financieringsgaranties toegezegd.
 
@@ -34,7 +34,7 @@ Op de overeenkomst is Nederlands recht van toepassing, zonder afbreuk te doen aa
 
 PRIVACY-INFORMATIE VARIANA — variana-bestelling-2026-12-12-concept-1
 
-The Wind of Change (TWOC) verwerkt naam, contactmail, factuuradres, klanttype, eventuele bedrijfsgegevens, doelgroep, vraagstuk en bestelakkoorden voor de bestelling, uitvoering, contact, facturatie en wettelijke administratie.
+TWOC B.V. (The Wind Of Change) verwerkt naam, contactmail, factuuradres, klanttype, eventuele bedrijfsgegevens, doelgroep, vraagstuk en bestelakkoorden voor de bestelling, uitvoering, contact, facturatie en wettelijke administratie.
 
 De website wordt aangeboden via GitHub Pages. De afgeschermde aanvraag- en factuurregistratie gebruikt Google Apps Script en Google Sheets. Het onderzoek wordt uitgevoerd via de bestaande Claude-koppeling; de resultaten worden in de bestaande Google Drive-omgeving opgeslagen. Voor order- en startbevestigingen gebruikt de toepassing de geconfigureerde mailverzenddienst Resend. Bestelgegevens worden niet voor marketing gebruikt zonder een afzonderlijk verzoek.
 

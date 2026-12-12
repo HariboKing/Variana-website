@@ -9,12 +9,12 @@ function defaultOrderConfig_() {
     paymentTermDays: 14,
     dailyLimit: 3,
     merchant: {
-      name: 'The Wind of Change (TWOC)',
-      address: 'Lange Kleiweg 62M, 2288 GK Rijswijk',
-      kvk: '54288509',
-      vat: '',
+      name: 'TWOC B.V. (The Wind Of Change)',
+      address: 'Domburglaan 28, 2554 AR Den Haag',
+      kvk: '77671765',
+      vat: 'NL858804335B01',
       email: 'randy@variana.nl',
-      confirmed: false
+      confirmed: true
     },
     mailFrom: 'Variana <randy@variana.nl>',
     packages: [

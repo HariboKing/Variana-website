@@ -31,7 +31,7 @@ class OrderCore_ {
   policy() { const policy=orderPolicy_(this.c); return Object.assign(policy,{hash:this.p.hash('order-policy',JSON.stringify(policy))}); }
   ready() {
     const m=this.c.merchant||{};
-    return this.p.c.live===true&&this.c.enabled===true&&this.c.mode==='live'&&m.confirmed===true&&!!m.vat&&!!m.name&&!!m.address&&/^\d{8}$/.test(m.kvk||'')&&this.p.eq(this.c.approvedPolicyHash,this.policy().hash);
+    return this.p.c.live===true&&this.c.enabled===true&&this.c.mode==='live'&&m.confirmed===true&&/^NL\d{9}B\d{2}$/.test(m.vat||'')&&!!m.name&&!!m.address&&/^\d{8}$/.test(m.kvk||'')&&this.p.eq(this.c.approvedPolicyHash,this.policy().hash);
   }
   access(preview, token) {
     if(preview===true){this.p.actor(token,true);return 'test';}
