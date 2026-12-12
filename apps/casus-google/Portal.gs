@@ -39,7 +39,7 @@ class PortalCore_ {
 
 const OWNER_GOOGLE_='randykok@outlook.com';
 const AGENT_ID_='agent_015htfm3CssfGBoqBjmYtA5J';
-function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80)})).setMimeType(ContentService.MimeType.JSON);return HtmlService.createHtmlOutputFromFile('Page').setTitle('Variana · Casusomgeving').addMetaTag('viewport','width=device-width, initial-scale=1');}
+function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80),googleOwner:owner_()})).setMimeType(ContentService.MimeType.JSON);return HtmlService.createHtmlOutputFromFile('Page').setTitle('Variana · Casusomgeving').addMetaTag('viewport','width=device-width, initial-scale=1');}
 function props_(){return PropertiesService.getScriptProperties();}
 function random_(){return (Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'');}
 function id_(prefix){return prefix+'_'+Utilities.getUuid().replace(/-/g,'');}
@@ -48,7 +48,7 @@ function secret_(){let key=props_().getProperty('APP_SECRET');if(!key){key=rando
 function bytes_(kind,value){return Utilities.computeHmacSha256Signature(kind+':'+value,secret_()).map(b=>(b+256)%256);}
 function hash_(kind,value){return bytes_(kind,value).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function config_(){return {live:props_().getProperty('LIVE')==='true',agentId:AGENT_ID_,agentVersion:Number(props_().getProperty('AGENT_VERSION')||9)};}
-function anonymousCheck_(token){if(props_().getProperty('INSTALLED')==='true')lock_(()=>core_().actor(token,true));else if(!owner_())throw new PortalError_('Alleen Randy kan deze controle uitvoeren.');const probe=id_('probe');try{const response=UrlFetchApp.fetch(ScriptApp.getService().getUrl()+'?probe='+encodeURIComponent(probe),{method:'get',followRedirects:true,muteHttpExceptions:true});const value=JSON.parse(response.getContentText());return {anonymous:response.getResponseCode()===200&&value.application==='variana-casusportaal'&&value.probe===probe};}catch(_){return {anonymous:false};}}
+function anonymousCheck_(token){if(props_().getProperty('INSTALLED')==='true')lock_(()=>core_().actor(token,true));else if(!owner_())throw new PortalError_('Alleen Randy kan deze controle uitvoeren.');const probe=id_('probe');try{const response=UrlFetchApp.fetch(ScriptApp.getService().getUrl()+'?probe='+encodeURIComponent(probe),{method:'get',followRedirects:true,muteHttpExceptions:true});const value=JSON.parse(response.getContentText());return {anonymous:response.getResponseCode()===200&&value.application==='variana-casusportaal'&&value.probe===probe&&value.googleOwner===false};}catch(_){return {anonymous:false};}}
 function owner_(){return String(Session.getActiveUser().getEmail()||'').toLowerCase()===OWNER_GOOGLE_;}
 function copy_(value){return JSON.parse(JSON.stringify(value));}
 class SheetStore_ {
@@ -72,7 +72,7 @@ function settings_(data){lock_(()=>core_().actor(data.token,true));const version
 function rpc(data){if(data&&typeof data.action==='string'&&data.action.startsWith('order'))return orderRpc_(data);try{if(!data||typeof data!=='object'||JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');lock_(publicLimit_);let value;if(data.action==='boot')value=boot_();else if(data.action==='anonymousCheck')value=anonymousCheck_(data.token);else if(data.action==='setup')value=setup_(data);else if(data.action==='submit')value=submit_(data);else if(data.action==='settings')value=settings_(data);else if(data.action==='reconcile'){lock_(()=>core_().actor(data.token,true));if(!/^sesn_[A-Za-z0-9]+$/.test(data.sessionId||''))throw new PortalError_('Controleer het Claude-sessienummer.');const response=claude_('get','/v1/sessions/'+data.sessionId);value=lock_(()=>core_().reconcile(data.token,data.voucherId,response));}else value=lock_(()=>{const p=core_();switch(data.action){case 'loginInfo':return p.loginInfo(data.email);case 'login':return p.login(data.email,data.proof);case 'activate':return p.activate(data.email,data.activation,data.proof);case 'logout':return p.logout(data.token);case 'me':{const u=p.actor(data.token);return {id:u.id,email:u.email,name:u.name,role:u.role};}case 'issue':return p.issue(data.token,data.issueId);case 'voucher':return p.sellerVoucher(data.token,data.voucherId);case 'claim':return p.claim(data.code,data.browser);case 'status':return p.status(data.voucherId,data.browser);case 'admin':return Object.assign(p.admin(data.token),{settings:{version:p.c.agentVersion,live:p.c.live,hasKey:!!props_().getProperty('CLAUDE_API_KEY')}});case 'detail':return p.detail(data.token,data.voucherId);case 'invite':return p.invite(data.token,data.email,data.name);case 'sellerActive':return p.toggleSeller(data.token,data.userId,data.active);case 'revoke':return p.revoke(data.token,data.voucherId,data.release===true);default:throw new PortalError_('Deze functie bestaat niet.');}});return {ok:true,data:value};}catch(error){if(error instanceof PortalError_)return {ok:false,error:error.message};const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bewaar je gegevens en laat Randy deze aanvraag controleren. Referentie: '+ref};}}
 
 
-const ORDER_POLICY_VERSION_ = 'variana-bestelling-2026-12-12-concept-1';
+const ORDER_POLICY_VERSION_ = 'variana-bestelling-2026-12-12-v1';
 
 function defaultOrderConfig_() {
   return {
@@ -322,7 +322,15 @@ class OrderCore_ {
 function boot_() {
   const boot=legacyBoot_();let available=false;
   if(boot.ready)try{available=orderCore_().ready();}catch(_){console.error('order_configuration_unavailable');}
-  return Object.assign(boot,{ordersAvailable:available});
+  return Object.assign(boot,{ordersAvailable:available,canOwnerLogin:boot.ready&&owner_()});
+}
+function ownerLogin_() {
+  return lock_(()=>{
+    if(!owner_())throw new PortalError_('Gebruik je bestaande Variana-login.');
+    const p=core_(),u=p.s.users().find(x=>x.email==='randy@variana.nl'&&x.role==='admin'&&x.active);
+    if(!u)throw new PortalError_('Het bestaande beheerdersaccount is niet beschikbaar.');
+    return p.session(u);
+  });
 }
 function orderInfrastructure_() {
   return !!props_().getProperty('ORDER_MAIL_API_KEY')&&props_().getProperty('ORDER_TRIGGER_READY')==='true';
@@ -412,6 +420,29 @@ function installInvoiceTrigger_(token) {
   for(const trigger of triggers.slice(1))ScriptApp.deleteTrigger(trigger);
   props_().setProperty('ORDER_TRIGGER_READY','true');return {installed:true};
 }
+function orderMailProof_(data) {
+  const reserved=lock_(()=>{
+    const p=core_();p.actor(data.token,true);p.id(data.proofId,'prf');
+    const c=orderConfig_(),key=props_().getProperty('ORDER_MAIL_API_KEY');
+    if(!key)throw new PortalError_('Sla eerst de mailverzendsleutel op.');
+    let attempts=JSON.parse(props_().getProperty('ORDER_MAIL_PROOFS')||'[]').filter(x=>x.createdAt>Date.now()-86400000);
+    const old=attempts.find(x=>x.id===data.proofId);
+    if(old)return {old:true,reference:old.id,state:old.state};
+    if(attempts.filter(x=>x.createdAt>Date.now()-900000).length>=3)throw new PortalError_('Er zijn al drie proefmails aangevraagd. Wacht vijftien minuten.');
+    const a={id:data.proofId,state:'sending',createdAt:Date.now(),recipient:c.merchant.email};attempts.push(a);
+    props_().setProperty('ORDER_MAIL_PROOFS',JSON.stringify(attempts));
+    return {old:false,reference:a.id,key,from:c.mailFrom,to:a.recipient};
+  });
+  if(reserved.old)return reserved;
+  let state='uncertain';
+  try{
+    const response=UrlFetchApp.fetch('https://api.resend.com/emails',{method:'post',contentType:'application/json',headers:{Authorization:'Bearer '+reserved.key,'Idempotency-Key':reserved.reference},payload:JSON.stringify({from:reserved.from,to:[reserved.to],subject:'Variana — controle bevestigingsmail',text:'Dit is een technische controle van de Variana-mailverbinding. Er is geen bestelling geplaatst, geen factuur gemaakt en geen Claude-onderzoek gestart.\n\nReferentie: '+reserved.reference}),muteHttpExceptions:true,followRedirects:false});
+    const status=response.getResponseCode();let body={};try{body=JSON.parse(response.getContentText());}catch(_){}
+    if(status>=200&&status<300&&typeof body.id==='string')state='accepted';else if(status>=400&&status<500&&![408,409,429].includes(status))state='rejected';
+  }catch(_){}
+  lock_(()=>{const attempts=JSON.parse(props_().getProperty('ORDER_MAIL_PROOFS')||'[]'),a=attempts.find(x=>x.id===reserved.reference);if(a){a.state=state;props_().setProperty('ORDER_MAIL_PROOFS',JSON.stringify(attempts));}});
+  return {reference:reserved.reference,state,recipient:reserved.to};
+}
 function orderSettings_(data) {
   return lock_(()=>{
     core_().actor(data.token,true);const old=orderConfig_(),c=copy_(old);
@@ -453,6 +484,8 @@ function orderRpc_(data) {
       try{processOrderMail_(value.id,'withdrawal');}catch(_){console.error('withdrawal_mail_pending:'+value.id);}
     }else if(data.action==='orderSettings')value=orderSettings_(data);
     else if(data.action==='orderInstallTrigger')value=installInvoiceTrigger_(data.token);
+    else if(data.action==='orderOwnerLogin')value=ownerLogin_();
+    else if(data.action==='orderMailProof')value=orderMailProof_(data);
     else value=lock_(()=>{
       const p=orderCore_();switch(data.action){
         case 'orderCatalog':return p.catalog(data.preview,data.token);

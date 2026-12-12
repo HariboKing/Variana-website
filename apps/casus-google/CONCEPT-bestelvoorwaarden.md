@@ -4,7 +4,7 @@ Nog niet openbaar geactiveerd. Factuur achteraf; betaling binnen 14 kalenderdage
 
 Prijzen inclusief btw: start-/scale-up € 1.815; MKB € 4.235; enterprise € 15.125. Eén product, drie niveaus van complexiteit.
 
-BESTELVOORWAARDEN VARIANA — variana-bestelling-2026-12-12-concept-1
+BESTELVOORWAARDEN VARIANA — variana-bestelling-2026-12-12-v1
 
 Dienstverlener: TWOC B.V. (The Wind Of Change), Domburglaan 28, 2554 AR Den Haag. KvK 77671765. Btw-id NL858804335B01. Contact: randy@variana.nl.
 
@@ -32,7 +32,7 @@ Bij een onzekere technische start blijft de bestelling bewaard en onderzoekt Var
 
 Op de overeenkomst is Nederlands recht van toepassing, zonder afbreuk te doen aan dwingende rechten. Vragen of klachten kunnen naar randy@variana.nl.
 
-PRIVACY-INFORMATIE VARIANA — variana-bestelling-2026-12-12-concept-1
+PRIVACY-INFORMATIE VARIANA — variana-bestelling-2026-12-12-v1
 
 TWOC B.V. (The Wind Of Change) verwerkt naam, contactmail, factuuradres, klanttype, eventuele bedrijfsgegevens, doelgroep, vraagstuk en bestelakkoorden voor de bestelling, uitvoering, contact, facturatie en wettelijke administratie.
 

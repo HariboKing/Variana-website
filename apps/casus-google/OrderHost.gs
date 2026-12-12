@@ -1,7 +1,15 @@
 function boot_() {
   const boot=legacyBoot_();let available=false;
   if(boot.ready)try{available=orderCore_().ready();}catch(_){console.error('order_configuration_unavailable');}
-  return Object.assign(boot,{ordersAvailable:available});
+  return Object.assign(boot,{ordersAvailable:available,canOwnerLogin:boot.ready&&owner_()});
+}
+function ownerLogin_() {
+  return lock_(()=>{
+    if(!owner_())throw new PortalError_('Gebruik je bestaande Variana-login.');
+    const p=core_(),u=p.s.users().find(x=>x.email==='randy@variana.nl'&&x.role==='admin'&&x.active);
+    if(!u)throw new PortalError_('Het bestaande beheerdersaccount is niet beschikbaar.');
+    return p.session(u);
+  });
 }
 function orderInfrastructure_() {
   return !!props_().getProperty('ORDER_MAIL_API_KEY')&&props_().getProperty('ORDER_TRIGGER_READY')==='true';
@@ -91,6 +99,29 @@ function installInvoiceTrigger_(token) {
   for(const trigger of triggers.slice(1))ScriptApp.deleteTrigger(trigger);
   props_().setProperty('ORDER_TRIGGER_READY','true');return {installed:true};
 }
+function orderMailProof_(data) {
+  const reserved=lock_(()=>{
+    const p=core_();p.actor(data.token,true);p.id(data.proofId,'prf');
+    const c=orderConfig_(),key=props_().getProperty('ORDER_MAIL_API_KEY');
+    if(!key)throw new PortalError_('Sla eerst de mailverzendsleutel op.');
+    let attempts=JSON.parse(props_().getProperty('ORDER_MAIL_PROOFS')||'[]').filter(x=>x.createdAt>Date.now()-86400000);
+    const old=attempts.find(x=>x.id===data.proofId);
+    if(old)return {old:true,reference:old.id,state:old.state};
+    if(attempts.filter(x=>x.createdAt>Date.now()-900000).length>=3)throw new PortalError_('Er zijn al drie proefmails aangevraagd. Wacht vijftien minuten.');
+    const a={id:data.proofId,state:'sending',createdAt:Date.now(),recipient:c.merchant.email};attempts.push(a);
+    props_().setProperty('ORDER_MAIL_PROOFS',JSON.stringify(attempts));
+    return {old:false,reference:a.id,key,from:c.mailFrom,to:a.recipient};
+  });
+  if(reserved.old)return reserved;
+  let state='uncertain';
+  try{
+    const response=UrlFetchApp.fetch('https://api.resend.com/emails',{method:'post',contentType:'application/json',headers:{Authorization:'Bearer '+reserved.key,'Idempotency-Key':reserved.reference},payload:JSON.stringify({from:reserved.from,to:[reserved.to],subject:'Variana — controle bevestigingsmail',text:'Dit is een technische controle van de Variana-mailverbinding. Er is geen bestelling geplaatst, geen factuur gemaakt en geen Claude-onderzoek gestart.\n\nReferentie: '+reserved.reference}),muteHttpExceptions:true,followRedirects:false});
+    const status=response.getResponseCode();let body={};try{body=JSON.parse(response.getContentText());}catch(_){}
+    if(status>=200&&status<300&&typeof body.id==='string')state='accepted';else if(status>=400&&status<500&&![408,409,429].includes(status))state='rejected';
+  }catch(_){}
+  lock_(()=>{const attempts=JSON.parse(props_().getProperty('ORDER_MAIL_PROOFS')||'[]'),a=attempts.find(x=>x.id===reserved.reference);if(a){a.state=state;props_().setProperty('ORDER_MAIL_PROOFS',JSON.stringify(attempts));}});
+  return {reference:reserved.reference,state,recipient:reserved.to};
+}
 function orderSettings_(data) {
   return lock_(()=>{
     core_().actor(data.token,true);const old=orderConfig_(),c=copy_(old);
@@ -132,6 +163,8 @@ function orderRpc_(data) {
       try{processOrderMail_(value.id,'withdrawal');}catch(_){console.error('withdrawal_mail_pending:'+value.id);}
     }else if(data.action==='orderSettings')value=orderSettings_(data);
     else if(data.action==='orderInstallTrigger')value=installInvoiceTrigger_(data.token);
+    else if(data.action==='orderOwnerLogin')value=ownerLogin_();
+    else if(data.action==='orderMailProof')value=orderMailProof_(data);
     else value=lock_(()=>{
       const p=orderCore_();switch(data.action){
         case 'orderCatalog':return p.catalog(data.preview,data.token);

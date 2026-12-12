@@ -1,6 +1,6 @@
 const OWNER_GOOGLE_='randykok@outlook.com';
 const AGENT_ID_='agent_015htfm3CssfGBoqBjmYtA5J';
-function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80)})).setMimeType(ContentService.MimeType.JSON);return HtmlService.createHtmlOutputFromFile('Page').setTitle('Variana · Casusomgeving').addMetaTag('viewport','width=device-width, initial-scale=1');}
+function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80),googleOwner:owner_()})).setMimeType(ContentService.MimeType.JSON);return HtmlService.createHtmlOutputFromFile('Page').setTitle('Variana · Casusomgeving').addMetaTag('viewport','width=device-width, initial-scale=1');}
 function props_(){return PropertiesService.getScriptProperties();}
 function random_(){return (Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'');}
 function id_(prefix){return prefix+'_'+Utilities.getUuid().replace(/-/g,'');}
@@ -9,7 +9,7 @@ function secret_(){let key=props_().getProperty('APP_SECRET');if(!key){key=rando
 function bytes_(kind,value){return Utilities.computeHmacSha256Signature(kind+':'+value,secret_()).map(b=>(b+256)%256);}
 function hash_(kind,value){return bytes_(kind,value).map(b=>b.toString(16).padStart(2,'0')).join('');}
 function config_(){return {live:props_().getProperty('LIVE')==='true',agentId:AGENT_ID_,agentVersion:Number(props_().getProperty('AGENT_VERSION')||9)};}
-function anonymousCheck_(token){if(props_().getProperty('INSTALLED')==='true')lock_(()=>core_().actor(token,true));else if(!owner_())throw new PortalError_('Alleen Randy kan deze controle uitvoeren.');const probe=id_('probe');try{const response=UrlFetchApp.fetch(ScriptApp.getService().getUrl()+'?probe='+encodeURIComponent(probe),{method:'get',followRedirects:true,muteHttpExceptions:true});const value=JSON.parse(response.getContentText());return {anonymous:response.getResponseCode()===200&&value.application==='variana-casusportaal'&&value.probe===probe};}catch(_){return {anonymous:false};}}
+function anonymousCheck_(token){if(props_().getProperty('INSTALLED')==='true')lock_(()=>core_().actor(token,true));else if(!owner_())throw new PortalError_('Alleen Randy kan deze controle uitvoeren.');const probe=id_('probe');try{const response=UrlFetchApp.fetch(ScriptApp.getService().getUrl()+'?probe='+encodeURIComponent(probe),{method:'get',followRedirects:true,muteHttpExceptions:true});const value=JSON.parse(response.getContentText());return {anonymous:response.getResponseCode()===200&&value.application==='variana-casusportaal'&&value.probe===probe&&value.googleOwner===false};}catch(_){return {anonymous:false};}}
 function owner_(){return String(Session.getActiveUser().getEmail()||'').toLowerCase()===OWNER_GOOGLE_;}
 function copy_(value){return JSON.parse(JSON.stringify(value));}
 class SheetStore_ {

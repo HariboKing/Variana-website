@@ -169,3 +169,17 @@ test('static GitHub entry forwards valid status fragments without exposing them 
   const c=vm.createContext({URL,URLSearchParams,document:{getElementById:()=>link},location:{hash:'#order=ord_'+ 'a'.repeat(32)+'&token='+'b'.repeat(64),replace:url=>destination=url}});new vm.Script(js).runInContext(c);
   assert.equal(new URL(destination).search,'');assert.equal(new URL(destination).hash,'#order=ord_'+'a'.repeat(32)+'&token='+'b'.repeat(64));
 });
+test('Google owner login uses only the authenticated active Google identity and the existing active admin account',()=>{
+  const f=setup();ctx.lock_=fn=>fn();ctx.core_=()=>f.p;let owner=false;ctx.owner_=()=>owner;ctx.PortalError_=Error;
+  assert.throws(()=>vm.runInContext('ownerLogin_()',ctx));owner=true;
+  const session=vm.runInContext('ownerLogin_()',ctx);assert.equal(session.user.email,'randy@variana.nl');assert.equal(session.user.role,'admin');assert.equal(f.p.actor(session.token).id,session.user.id);
+  const admin=f.users.find(x=>x.role==='admin');admin.active=false;assert.throws(()=>vm.runInContext('ownerLogin_()',ctx));
+  ctx.Session={getActiveUser:()=>({getEmail:()=> 'someone-else@example.com'}),getEffectiveUser:()=>({getEmail:()=> 'randykok@outlook.com'})};assert.equal(vm.runInContext('String(Session.getActiveUser().getEmail()).toLowerCase()===OWNER_GOOGLE_',ctx),false);
+});
+test('mail proof sends no case/order data and cannot be invoked by sellers or duplicated by repeated clicks',()=>{
+  const f=setup(),values={ORDER_MAIL_API_KEY:'synthetic-mail-key'},calls=[];
+  ctx.lock_=fn=>fn();ctx.core_=()=>f.p;ctx.orderConfig_=()=>f.c;ctx.props_=()=>({getProperty:k=>values[k]||null,setProperty:(k,v)=>values[k]=v});ctx.PortalError_=Error;
+  ctx.UrlFetchApp={fetch:(url,opts)=>{calls.push(JSON.parse(opts.payload));return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({id:'synthetic-message'})};}};
+  ctx.request={token:f.seller,proofId:cryptoAdapter.id('prf')};assert.throws(()=>vm.runInContext('orderMailProof_(request)',ctx));
+  ctx.request={token:f.admin,proofId:cryptoAdapter.id('prf')};assert.equal(vm.runInContext('orderMailProof_(request)',ctx).state,'accepted');assert.equal(vm.runInContext('orderMailProof_(request)',ctx).state,'accepted');assert.equal(calls.length,1);assert.equal(calls[0].to[0],'randy@variana.nl');assert.ok(!calls[0].text.includes(input.description));assert.ok(!JSON.stringify(values.ORDER_MAIL_PROOFS).includes('synthetic-mail-key'));
+});

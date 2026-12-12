@@ -1,4 +1,4 @@
-const ORDER_POLICY_VERSION_ = 'variana-bestelling-2026-12-12-concept-1';
+const ORDER_POLICY_VERSION_ = 'variana-bestelling-2026-12-12-v1';
 
 function defaultOrderConfig_() {
   return {
