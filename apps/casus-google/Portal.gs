@@ -32,9 +32,10 @@ class PortalCore_ {
   finish(voucherId,response){const v=this.s.vouchers().find(x=>x.id===voucherId);if(!v||!v.case)throw Error('missing_reservation');if(v.case.state==='started')return this.receipt(v);if(!['submitting','uncertain'].includes(v.case.state))this.fail('Deze aanvraag kan niet worden bevestigd.');const session=response.data&&response.data.id;if(response.status>=200&&response.status<300&&typeof session==='string'&&/^sesn_[A-Za-z0-9]+$/.test(session)){const collision=this.s.vouchers().find(x=>x.id!==v.id&&x.case&&x.case.sessionId===session);if(collision)throw Error('session_already_registered');v.case.state='started';v.case.sessionId=session;v.case.startedAt=this.now;}else{v.case.state=[400,401,403,404,413,422,429].includes(response.status)?'rejected':'uncertain';}v.state=v.case.state;v.case.updatedAt=this.now;v.case.providerRequestId=response.requestId||null;this.s.saveVoucher(v);return this.receipt(v);}
   revoke(token,id,release){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||v.case||!['available','claimed'].includes(v.state))this.fail('Deze code heeft al een aanvraag of is ingetrokken.');v.state=release?'available':'revoked';v.claimHash=null;v.claimUntil=0;this.s.saveVoucher(v);return true;}
   reconcile(token,id,response){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||!v.case||response.status!==200||!response.data||!/^sesn_[A-Za-z0-9]+$/.test(response.data.id||'')||(response.data.metadata||{}).portal_request_id!==v.case.id)this.fail('De bestaande Claude-sessie komt niet overeen met deze aanvraag.');return this.finish(id,response);}
-  admin(token){this.actor(token,true);const users=this.s.users().map(u=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));const vouchers=this.s.vouchers();return {users,sales:users.map(u=>({id:u.id,name:u.name,count:vouchers.filter(v=>v.sellerId===u.id&&v.case&&v.case.state==='started').length})),vouchers:vouchers.map(v=>({id:v.id,sellerId:v.sellerId,state:v.state,createdAt:v.createdAt,case:v.case?{id:v.case.id,state:v.case.state,title:v.case.title,customerName:v.case.customerName,customerEmail:v.case.customerEmail,createdAt:v.case.createdAt,sessionId:v.case.sessionId}:null}))};}
+  admin(token){this.actor(token,true);const users=this.s.users().map(u=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));const vouchers=this.s.vouchers().filter(v=>v.source!=='internet');return {users,sales:users.map(u=>({id:u.id,name:u.name,count:vouchers.filter(v=>v.sellerId===u.id&&v.case&&v.case.state==='started').length})),vouchers:vouchers.map(v=>({id:v.id,sellerId:v.sellerId,state:v.state,createdAt:v.createdAt,case:v.case?{id:v.case.id,state:v.case.state,title:v.case.title,customerName:v.case.customerName,customerEmail:v.case.customerEmail,createdAt:v.case.createdAt,sessionId:v.case.sessionId}:null}))};}
   detail(token,id){this.actor(token,true);const v=this.s.fullVoucher(id);if(!v||!v.case)this.fail('Deze aanvraag bestaat niet.');return {id:v.id,sellerId:v.sellerId,case:v.case,description:v.description};}
 }
+
 
 const OWNER_GOOGLE_='randykok@outlook.com';
 const AGENT_ID_='agent_015htfm3CssfGBoqBjmYtA5J';
@@ -46,25 +47,427 @@ function lock_(fn){const lock=LockService.getScriptLock();if(!lock.tryLock(25000
 function secret_(){let key=props_().getProperty('APP_SECRET');if(!key){key=random_();props_().setProperty('APP_SECRET',key);}return key;}
 function bytes_(kind,value){return Utilities.computeHmacSha256Signature(kind+':'+value,secret_()).map(b=>(b+256)%256);}
 function hash_(kind,value){return bytes_(kind,value).map(b=>b.toString(16).padStart(2,'0')).join('');}
-function config_(){return {live:props_().getProperty('LIVE')==='true',agentId:AGENT_ID_,agentVersion:Number(props_().getProperty('AGENT_VERSION')||8)};}
+function config_(){return {live:props_().getProperty('LIVE')==='true',agentId:AGENT_ID_,agentVersion:Number(props_().getProperty('AGENT_VERSION')||9)};}
 function anonymousCheck_(token){if(props_().getProperty('INSTALLED')==='true')lock_(()=>core_().actor(token,true));else if(!owner_())throw new PortalError_('Alleen Randy kan deze controle uitvoeren.');const probe=id_('probe');try{const response=UrlFetchApp.fetch(ScriptApp.getService().getUrl()+'?probe='+encodeURIComponent(probe),{method:'get',followRedirects:true,muteHttpExceptions:true});const value=JSON.parse(response.getContentText());return {anonymous:response.getResponseCode()===200&&value.application==='variana-casusportaal'&&value.probe===probe};}catch(_){return {anonymous:false};}}
 function owner_(){return String(Session.getActiveUser().getEmail()||'').toLowerCase()===OWNER_GOOGLE_;}
 function copy_(value){return JSON.parse(JSON.stringify(value));}
 class SheetStore_ {
   constructor(){const id=props_().getProperty('REGISTER_ID');if(!id)throw new PortalError_('De casusomgeving wordt nog ingericht.');this.book=SpreadsheetApp.openById(id);this.cache={};}
-  rows_(name){if(!this.cache[name]){const sheet=this.book.getSheetByName(name),last=sheet.getLastRow();if(last>5001)throw new PortalError_('Het register vraagt onderhoud door Randy.');this.cache[name]=last<2?[]:sheet.getRange(2,1,last-1,2).getValues().map((r,i)=>r[0]&&r[1]?Object.assign(JSON.parse(r[1]),{$row:i+2}):null).filter(Boolean);}return this.cache[name];}
+  rows_(name){if(!this.cache[name]){const sheet=this.book.getSheetByName(name);if(!sheet)return [];const last=sheet.getLastRow();if(last>5001)throw new PortalError_('Het register vraagt onderhoud door Randy.');this.cache[name]=last<2?[]:sheet.getRange(2,1,last-1,2).getValues().map((r,i)=>r[0]&&r[1]?Object.assign(JSON.parse(r[1]),{$row:i+2}):null).filter(Boolean);}return this.cache[name];}
   users(){return this.rows_('Gebruikers').map(copy_);}
-  vouchers(){return this.rows_('Codes').map(copy_);}
+  vouchers(){return this.rows_('Codes').concat(this.rows_('Bestellingen')).map(copy_);}
   saveUser(u){this.save_('Gebruikers',u,false);}
-  saveVoucher(v){this.save_('Codes',v,Object.prototype.hasOwnProperty.call(v,'description'));}
+  saveVoucher(v){const name=v.source==='internet'?'Bestellingen':'Codes';if(name==='Bestellingen'&&!this.book.getSheetByName(name)){this.book.insertSheet(name).getRange(1,1,1,10).setValues([['ID','Registratie','Vraag 1','Vraag 2','Vraag 3','Vraag 4','Vraag 5','Vraag 6','Vraag 7','Vraag 8']]);this.book.getSheetByName(name).setFrozenRows(1);}this.save_(name,v,Object.prototype.hasOwnProperty.call(v,'description'));}
   save_(name,item,description){const rows=this.rows_(name),old=rows.find(x=>x.id===item.id),sheet=this.book.getSheetByName(name),row=old?old.$row:sheet.getLastRow()+1;const clean=copy_(item);delete clean.$row;delete clean.description;const json=JSON.stringify(clean);if(json.length>45000)throw Error('record_too_large');let values=[clean.id,json];if(description){const chars=Array.from(item.description);for(let n=0;n<8;n++)values.push(JSON.stringify(chars.slice(n*7000,(n+1)*7000).join('')));}sheet.getRange(row,1,1,values.length).setValues([values]);SpreadsheetApp.flush();const saved=Object.assign(clean,{$row:row});if(old)rows.splice(rows.findIndex(x=>x.id===item.id),1,saved);else rows.push(saved);}
-  fullVoucher(id){const v=this.vouchers().find(x=>x.id===id);if(!v)return null;const row=this.book.getSheetByName('Codes').getRange(v.$row,2,1,9).getValues()[0];const fresh=JSON.parse(row[0]);fresh.description=row.slice(1).map(s=>s?JSON.parse(s):'').join('');return fresh;}
+  fullVoucher(id){const v=this.vouchers().find(x=>x.id===id);if(!v)return null;const row=this.book.getSheetByName(v.source==='internet'?'Bestellingen':'Codes').getRange(v.$row,2,1,9).getValues()[0];const fresh=JSON.parse(row[0]);fresh.description=row.slice(1).map(s=>s?JSON.parse(s):'').join('');return fresh;}
 }
 function core_(){return new PortalCore_(new SheetStore_(),config_(),{hash:hash_,bytes:bytes_,random:random_,id:id_},Date.now());}
 function publicLimit_(){const c=CacheService.getScriptCache(),key='rpc:'+Math.floor(Date.now()/60000);const n=Number(c.get(key)||0);if(n>=160)throw new PortalError_('Er zijn veel aanvragen. Probeer het over een minuut opnieuw.');c.put(key,String(n+1),90);}
-function boot_(){return lock_(()=>{secret_();let salt=props_().getProperty('SETUP_SALT');if(!salt){salt=id_('salt').slice(5);props_().setProperty('SETUP_SALT',salt);}const ready=props_().getProperty('INSTALLED')==='true';return {ready,canSetup:!ready&&owner_(),setupSalt:!ready&&owner_()?salt:null,iterations:600000,live:config_().live,url:'https://variana.nl/casus/'};});}
-function setup_(data){return lock_(()=>{if(!owner_()||props_().getProperty('INSTALLED')==='true')throw new PortalError_('Deze inrichting is niet beschikbaar.');if(!/^[a-f0-9]{64}$/.test(data.proof||''))throw new PortalError_('Kies een nieuw beheerderswachtwoord.');let registerId=props_().getProperty('REGISTER_ID');if(!registerId){const book=SpreadsheetApp.create('Variana – casus- en verkoopregister');book.getSheets()[0].setName('Gebruikers');book.getSheetByName('Gebruikers').getRange(1,1,1,2).setValues([['ID','Registratie']]);book.insertSheet('Codes').getRange(1,1,1,10).setValues([['ID','Registratie','Vraag 1','Vraag 2','Vraag 3','Vraag 4','Vraag 5','Vraag 6','Vraag 7','Vraag 8']]);book.getSheets().forEach(s=>s.setFrozenRows(1));registerId=book.getId();props_().setProperty('REGISTER_ID',registerId);}const store=new SheetStore_();if(store.users().length)throw new PortalError_('De inrichting bevat al accounts. Laat deze eerst controleren.');const salt=props_().getProperty('SETUP_SALT');store.saveUser({id:id_('usr'),email:'randy@variana.nl',name:'Randy',role:'admin',active:true,salt,passwordHash:hash_('password',data.proof),sessions:[]});store.saveUser({id:id_('usr'),email:'simone@variana.nl',name:'Simone',role:'seller',active:true,salt:id_('salt').slice(5),passwordHash:null,sessions:[]});props_().setProperties({INSTALLED:'true',LIVE:'false',AGENT_VERSION:'8'});return core_().login('randy@variana.nl',data.proof);});}
+function legacyBoot_(){return lock_(()=>{secret_();let salt=props_().getProperty('SETUP_SALT');if(!salt){salt=id_('salt').slice(5);props_().setProperty('SETUP_SALT',salt);}const ready=props_().getProperty('INSTALLED')==='true';return {ready,canSetup:!ready&&owner_(),setupSalt:!ready&&owner_()?salt:null,iterations:600000,live:config_().live,url:'https://variana.nl/casus/'};});}
+function setup_(data){return lock_(()=>{if(!owner_()||props_().getProperty('INSTALLED')==='true')throw new PortalError_('Deze inrichting is niet beschikbaar.');if(!/^[a-f0-9]{64}$/.test(data.proof||''))throw new PortalError_('Kies een nieuw beheerderswachtwoord.');let registerId=props_().getProperty('REGISTER_ID');if(!registerId){const book=SpreadsheetApp.create('Variana – casus- en verkoopregister');book.getSheets()[0].setName('Gebruikers');book.getSheetByName('Gebruikers').getRange(1,1,1,2).setValues([['ID','Registratie']]);book.insertSheet('Codes').getRange(1,1,1,10).setValues([['ID','Registratie','Vraag 1','Vraag 2','Vraag 3','Vraag 4','Vraag 5','Vraag 6','Vraag 7','Vraag 8']]);book.getSheets().forEach(s=>s.setFrozenRows(1));registerId=book.getId();props_().setProperty('REGISTER_ID',registerId);}const store=new SheetStore_();if(store.users().length)throw new PortalError_('De inrichting bevat al accounts. Laat deze eerst controleren.');const salt=props_().getProperty('SETUP_SALT');store.saveUser({id:id_('usr'),email:'randy@variana.nl',name:'Randy',role:'admin',active:true,salt,passwordHash:hash_('password',data.proof),sessions:[]});store.saveUser({id:id_('usr'),email:'simone@variana.nl',name:'Simone',role:'seller',active:true,salt:id_('salt').slice(5),passwordHash:null,sessions:[]});props_().setProperties({INSTALLED:'true',LIVE:'false',AGENT_VERSION:'9'});return core_().login('randy@variana.nl',data.proof);});}
 function claude_(method,path,body,keyOverride){const key=keyOverride||props_().getProperty('CLAUDE_API_KEY');if(!key)return {status:0,data:null,requestId:null};try{const options={method,headers:{Authorization:'Bearer '+key,'anthropic-version':'2026-10-21','anthropic-beta':'managed-agents-2026-04-01'},contentType:'application/json',muteHttpExceptions:true,followRedirects:false};if(body!==undefined)options.payload=JSON.stringify(body);const response=UrlFetchApp.fetch('https://api.anthropic.com'+path,options);let data=null;try{data=JSON.parse(response.getContentText());}catch(_){}const headers=response.getAllHeaders();return {status:response.getResponseCode(),data,requestId:headers['request-id']||headers['Request-Id']||null};}catch(_){return {status:0,data:null,requestId:null};}}
-function submit_(data){const reserved=lock_(()=>core_().prepare(data.voucherId,data.browser,data.requestId,data.input||{}));if(!reserved.fresh)return reserved.receipt;const v=reserved.voucher,c=v.case;const response=claude_('post','/v1/sessions',{agent:{type:'agent',id:c.agentId,version:c.agentVersion},environment_id:'env_01QH9WHg6xpZEaqVaWR1PRWU',vault_ids:['vlt_011Chr7o3bG2EgHR9LsGv94M'],title:c.title,initial_events:[{type:'user.message',content:[{type:'text',text:v.description}]}],metadata:{portal_request_id:c.id}});return lock_(()=>core_().finish(v.id,response));}
+function submit_(data){const reserved=lock_(()=>core_().prepare(data.voucherId,data.browser,data.requestId,data.input||{}));return startReserved_(reserved);}
+function startReserved_(reserved){if(!reserved.fresh)return reserved.receipt;const v=reserved.voucher,c=v.case;const response=reserved.test?{status:201,data:{id:'sesn_TEST'+c.id.slice(4)}}:claude_('post','/v1/sessions',{agent:{type:'agent',id:c.agentId,version:c.agentVersion},environment_id:'env_01QH9WHg6xpZEaqVaWR1PRWU',vault_ids:['vlt_011Chr7o3bG2EgHR9LsGv94M'],title:c.title,initial_events:[{type:'user.message',content:[{type:'text',text:v.description}]}],metadata:{portal_request_id:c.id}});return lock_(()=>core_().finish(v.id,response));}
 function settings_(data){lock_(()=>core_().actor(data.token,true));const version=Number(data.version);if(!Number.isInteger(version)||version<1||version>999)throw new PortalError_('Controleer de agentversie.');const supplied=String(data.apiKey||'').trim();if(supplied&&(!/^[!-~]{20,500}$/.test(supplied)||supplied.includes('...')))throw new PortalError_('Voer de volledige API-sleutel in.');const key=supplied||props_().getProperty('CLAUDE_API_KEY');const result=claude_('get','/v1/agents/'+encodeURIComponent(AGENT_ID_)+'?version='+version,undefined,key);if(result.status!==200||!result.data||result.data.id!==AGENT_ID_)throw new PortalError_('De verbinding met deze agentversie is niet bevestigd. De instellingen zijn niet gewijzigd.');return lock_(()=>{core_().actor(data.token,true);if(supplied)props_().setProperty('CLAUDE_API_KEY',supplied);props_().setProperties({AGENT_VERSION:String(version),LIVE:data.live===true?'true':'false'});return {checked:true,version,live:data.live===true};});}
-function rpc(data){try{if(!data||typeof data!=='object'||JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');lock_(publicLimit_);let value;if(data.action==='boot')value=boot_();else if(data.action==='anonymousCheck')value=anonymousCheck_(data.token);else if(data.action==='setup')value=setup_(data);else if(data.action==='submit')value=submit_(data);else if(data.action==='settings')value=settings_(data);else if(data.action==='reconcile'){lock_(()=>core_().actor(data.token,true));if(!/^sesn_[A-Za-z0-9]+$/.test(data.sessionId||''))throw new PortalError_('Controleer het Claude-sessienummer.');const response=claude_('get','/v1/sessions/'+data.sessionId);value=lock_(()=>core_().reconcile(data.token,data.voucherId,response));}else value=lock_(()=>{const p=core_();switch(data.action){case 'loginInfo':return p.loginInfo(data.email);case 'login':return p.login(data.email,data.proof);case 'activate':return p.activate(data.email,data.activation,data.proof);case 'logout':return p.logout(data.token);case 'me':{const u=p.actor(data.token);return {id:u.id,email:u.email,name:u.name,role:u.role};}case 'issue':return p.issue(data.token,data.issueId);case 'voucher':return p.sellerVoucher(data.token,data.voucherId);case 'claim':return p.claim(data.code,data.browser);case 'status':return p.status(data.voucherId,data.browser);case 'admin':return Object.assign(p.admin(data.token),{settings:{version:p.c.agentVersion,live:p.c.live,hasKey:!!props_().getProperty('CLAUDE_API_KEY')}});case 'detail':return p.detail(data.token,data.voucherId);case 'invite':return p.invite(data.token,data.email,data.name);case 'sellerActive':return p.toggleSeller(data.token,data.userId,data.active);case 'revoke':return p.revoke(data.token,data.voucherId,data.release===true);default:throw new PortalError_('Deze functie bestaat niet.');}});return {ok:true,data:value};}catch(error){if(error instanceof PortalError_)return {ok:false,error:error.message};const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bewaar je gegevens en laat Randy deze aanvraag controleren. Referentie: '+ref};}}
+function rpc(data){if(data&&typeof data.action==='string'&&data.action.startsWith('order'))return orderRpc_(data);try{if(!data||typeof data!=='object'||JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');lock_(publicLimit_);let value;if(data.action==='boot')value=boot_();else if(data.action==='anonymousCheck')value=anonymousCheck_(data.token);else if(data.action==='setup')value=setup_(data);else if(data.action==='submit')value=submit_(data);else if(data.action==='settings')value=settings_(data);else if(data.action==='reconcile'){lock_(()=>core_().actor(data.token,true));if(!/^sesn_[A-Za-z0-9]+$/.test(data.sessionId||''))throw new PortalError_('Controleer het Claude-sessienummer.');const response=claude_('get','/v1/sessions/'+data.sessionId);value=lock_(()=>core_().reconcile(data.token,data.voucherId,response));}else value=lock_(()=>{const p=core_();switch(data.action){case 'loginInfo':return p.loginInfo(data.email);case 'login':return p.login(data.email,data.proof);case 'activate':return p.activate(data.email,data.activation,data.proof);case 'logout':return p.logout(data.token);case 'me':{const u=p.actor(data.token);return {id:u.id,email:u.email,name:u.name,role:u.role};}case 'issue':return p.issue(data.token,data.issueId);case 'voucher':return p.sellerVoucher(data.token,data.voucherId);case 'claim':return p.claim(data.code,data.browser);case 'status':return p.status(data.voucherId,data.browser);case 'admin':return Object.assign(p.admin(data.token),{settings:{version:p.c.agentVersion,live:p.c.live,hasKey:!!props_().getProperty('CLAUDE_API_KEY')}});case 'detail':return p.detail(data.token,data.voucherId);case 'invite':return p.invite(data.token,data.email,data.name);case 'sellerActive':return p.toggleSeller(data.token,data.userId,data.active);case 'revoke':return p.revoke(data.token,data.voucherId,data.release===true);default:throw new PortalError_('Deze functie bestaat niet.');}});return {ok:true,data:value};}catch(error){if(error instanceof PortalError_)return {ok:false,error:error.message};const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bewaar je gegevens en laat Randy deze aanvraag controleren. Referentie: '+ref};}}
+
+
+const ORDER_POLICY_VERSION_ = 'variana-bestelling-2026-12-12-concept-1';
+
+function defaultOrderConfig_() {
+  return {
+    enabled: false,
+    mode: 'test',
+    approvedPolicyHash: '',
+    deliveryHours: 24,
+    paymentTermDays: 14,
+    dailyLimit: 3,
+    merchant: {
+      name: 'The Wind of Change (TWOC)',
+      address: 'Lange Kleiweg 62M, 2288 GK Rijswijk',
+      kvk: '54288509',
+      vat: '',
+      email: 'randy@variana.nl',
+      confirmed: false
+    },
+    mailFrom: 'Variana <randy@variana.nl>',
+    packages: [
+      {id:'startup_scaleup', name:'Start-ups en Scale-ups', netCents:150000},
+      {id:'mkb', name:'(Groot)-MKB', netCents:350000},
+      {id:'enterprise', name:'Enterprise', netCents:1250000}
+    ]
+  };
+}
+
+function euroText_(cents) {
+  return '€ ' + (cents / 100).toLocaleString('nl-NL', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function orderPolicy_(config) {
+  const m = config.merchant;
+  const terms = [
+    'BESTELVOORWAARDEN VARIANA — ' + ORDER_POLICY_VERSION_,
+    'Dienstverlener: ' + m.name + ', ' + m.address + '. KvK ' + m.kvk + '. Btw-id ' + (m.vat || '[nog bevestigen]') + '. Contact: ' + m.email + '.',
+    'Product: één bedrijfsplan en organisatieblauwdruk op basis van het ingediende vraagstuk. De doelgroep bepaalt de complexiteit, omvang van de uitwerking en prijs. Er worden geen interviews, revisierondes, paginatallen of financieringsgaranties toegezegd.',
+    'De bij de bestelsamenvatting getoonde eenmalige prijs, doelgroep en btw-specificatie gelden voor deze bestelling. Online bestellen is in deze eerste inrichting uitsluitend beschikbaar voor een Nederlands factuuradres onder de reguliere Nederlandse btw-behandeling.',
+    'Door de definitieve knop Bestel met betalingsverplichting te gebruiken, geeft de klant opdracht en verplicht de klant zich de getoonde prijs te betalen. Er vindt geen online betaling of automatische incasso plaats. De factuur volgt achteraf en heeft een betalingstermijn van ' + config.paymentTermDays + ' kalenderdagen na factuurdatum.',
+    'Zakelijke opdrachtgevers geven een definitieve opdracht tot directe uitvoering. Annulering na aanvaarding is niet mogelijk, behoudens dwingend recht en andere wettelijke mogelijkheden om de overeenkomst te beëindigen. De klant verklaart bevoegd te zijn namens de opgegeven organisatie te bestellen. Een particuliere opdrachtgever wordt niet door de keuze van een doelgroep als zakelijke opdrachtgever aangemerkt.',
+    'Uitvoering begint na de overeengekomen startkeuze. Oplevering vindt plaats binnen ' + config.deliveryHours + ' uur na de start. Bij uitgestelde uitvoering geldt deze termijn vanaf de op de bevestiging vermelde startdatum. Het resultaat wordt intern op inhoud en kwaliteit gecontroleerd en volgens de bestaande afspraken gedeeld.',
+    'De klant levert een juiste onderzoeksvraag, juiste contact- en factuurgegevens en de benodigde informatie. De oorspronkelijke vraag wordt bewaard. Bevindingen en plannen ondersteunen besluitvorming; de klant blijft verantwoordelijk voor besluiten en voor toetsing van relevante aannames.',
+    'Voor consumenten geldt in beginsel veertien dagen bedenktijd na het sluiten van de overeenkomst. De klant kan zonder reden herroepen via Koop ongedaan maken in de casusomgeving, het modelformulier of een bericht aan ' + m.email + '. Een account is daarvoor niet nodig.',
+    'Een consument kan afzonderlijk verzoeken om uitvoering tijdens de bedenktijd. Bij herroeping tijdens de uitvoering kan uitsluitend een evenredige vergoeding voor daadwerkelijk verrichte dienstverlening verschuldigd zijn, voor zover aan de wettelijke voorwaarden is voldaan. Deze vergoeding wordt bepaald naar het werkelijk uitgevoerde deel van de afgesproken dienst in verhouding tot de overeengekomen totaalprijs. De start van een Claude-sessie maakt niet automatisch het hele bedrag verschuldigd als annuleringskosten.',
+    'Het herroepingsrecht kan na volledige uitvoering van de dienst vervallen wanneer de consument vooraf uitdrukkelijk met de uitvoering tijdens de bedenktijd heeft ingestemd en heeft erkend dat het recht na volledige uitvoering vervalt. Zonder die verklaringen wordt niet tijdens de bedenktijd gestart.',
+    'Een herroepingsverzoek wordt met datum, tijd en orderreferentie bevestigd. Nog niet begonnen werk wordt geblokkeerd. Verzoeken tijdens uitvoering, eventuele kosten en correctie van de factuur worden door Variana beoordeeld; het systeem neemt daarover geen automatische financiële beslissing.',
+    'Bij een onzekere technische start blijft de bestelling bewaard en onderzoekt Variana de bestaande aanvraag. De klant hoeft niet opnieuw te bestellen. Bij niet of niet tijdig kunnen leveren neemt Variana contact op over een passende oplossing. Wettelijke rechten van consumenten blijven gelden.',
+    'Op de overeenkomst is Nederlands recht van toepassing, zonder afbreuk te doen aan dwingende rechten. Vragen of klachten kunnen naar ' + m.email + '.'
+  ].join('\n\n');
+  const privacy = [
+    'PRIVACY-INFORMATIE VARIANA — ' + ORDER_POLICY_VERSION_,
+    m.name + ' verwerkt naam, contactmail, factuuradres, klanttype, eventuele bedrijfsgegevens, doelgroep, vraagstuk en bestelakkoorden voor de bestelling, uitvoering, contact, facturatie en wettelijke administratie.',
+    'De website wordt aangeboden via GitHub Pages. De afgeschermde aanvraag- en factuurregistratie gebruikt Google Apps Script en Google Sheets. Het onderzoek wordt uitgevoerd via de bestaande Claude-koppeling; de resultaten worden in de bestaande Google Drive-omgeving opgeslagen. Voor order- en startbevestigingen gebruikt de toepassing de geconfigureerde mailverzenddienst Resend. Bestelgegevens worden niet voor marketing gebruikt zonder een afzonderlijk verzoek.',
+    'Het orderregister en de Drive-bestanden worden niet openbaar gemaakt voor deze bestelroute. Voor een beveiligde bestelstatus wordt een geheim, ordergebonden toegangstoken gebruikt. Deel die statuslink alleen met personen die de bestelling mogen bekijken.',
+    'Factuurgegevens worden bewaard volgens de wettelijke administratieplicht. Overige gegevens worden bewaard zolang nodig voor de uitvoering, kwaliteitscontrole, afhandeling en eventuele geschillen; de verantwoordelijke stelt de concrete bewaartermijn vast. Voor vragen, inzage of andere privacyrechten: ' + m.email + '.'
+  ].join('\n\n');
+  return {version:ORDER_POLICY_VERSION_, terms, privacy,contact:m.email};
+}
+
+function orderConfig_() {
+  const saved = props_().getProperty('ORDER_CONFIG');
+  return saved ? JSON.parse(saved) : defaultOrderConfig_();
+}
+
+
+// Domain logic: no network or Apps Script dependencies. All mutations run under the shared lock.
+function nlDate_(time) {
+  const parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(time));
+  const v = Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  return v.year+'-'+v.month+'-'+v.day;
+}
+function dayPlus_(day, n) { const d=new Date(day+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function easter_(y) {
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),month=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;
+  return new Date(Date.UTC(y,month-1,day,12)).toISOString().slice(0,10);
+}
+function nlClosedDay_(day) {
+  const y=Number(day.slice(0,4)),dow=new Date(day+'T12:00:00Z').getUTCDay(),e=easter_(y),king=y+'-04-27';
+  return [0,6].includes(dow)||[y+'-01-01',y+'-05-05',y+'-12-25',y+'-12-26',new Date(king+'T12:00:00Z').getUTCDay()===0?y+'-04-26':king,dayPlus_(e,-2),dayPlus_(e,1),dayPlus_(e,39),dayPlus_(e,50)].includes(day);
+}
+function nlMidnight_(day) {
+  const base=Date.parse(day+'T00:00:00Z'),y=Number(day.slice(0,4));
+  const lastSunday=month=>{const d=new Date(Date.UTC(y,month+1,0,1)); d.setUTCDate(d.getUTCDate()-d.getUTCDay()); return d.getTime();};
+  const guess=base-3600000,summer=guess>=lastSunday(2)&&guess<lastSunday(9);
+  return base-(summer?7200000:3600000);
+}
+function withdrawalEnd_(acceptedAt) {
+  let day=dayPlus_(nlDate_(acceptedAt),14);
+  while(nlClosedDay_(day))day=dayPlus_(day,1);
+  return nlMidnight_(dayPlus_(day,1)); // exclusive end: midnight after the final permissible day
+}
+
+class OrderCore_ {
+  constructor(portal, config) { this.p=portal; this.s=portal.s; this.c=config; this.now=portal.now; }
+  fail(text) { this.p.fail(text); }
+  policy() { const policy=orderPolicy_(this.c); return Object.assign(policy,{hash:this.p.hash('order-policy',JSON.stringify(policy))}); }
+  ready() {
+    const m=this.c.merchant||{};
+    return this.p.c.live===true&&this.c.enabled===true&&this.c.mode==='live'&&m.confirmed===true&&!!m.vat&&!!m.name&&!!m.address&&/^\d{8}$/.test(m.kvk||'')&&this.p.eq(this.c.approvedPolicyHash,this.policy().hash);
+  }
+  access(preview, token) {
+    if(preview===true){this.p.actor(token,true);return 'test';}
+    if(!this.ready())this.fail('Direct bestellen is nog niet beschikbaar. Je kunt je bestaande toegangscode gebruiken of contact opnemen met Variana.');
+    return 'live';
+  }
+  catalog(preview,token) {
+    const mode=this.access(preview,token),policy=this.policy();
+    return {mode,merchant:this.c.merchant,deliveryHours:this.c.deliveryHours,paymentTermDays:this.c.paymentTermDays,policy,packages:this.c.packages.map(p=>this.offer(p.id))};
+  }
+  offer(packageId) {
+    const p=this.c.packages.find(x=>x.id===packageId);
+    if(!p||!Number.isSafeInteger(p.netCents)||p.netCents<=0||p.netCents>20000000)this.fail('Kies een geldige doelgroep.');
+    const vatCents=Math.round(p.netCents*21/100);
+    return {packageId:p.id,targetGroup:p.name,product:'Bedrijfsplan / blauwdruk',netCents:p.netCents,vatCents,grossCents:p.netCents+vatCents,currency:'EUR',vatRate:21,deliveryHours:this.c.deliveryHours,paymentTermDays:this.c.paymentTermDays};
+  }
+  invoice(data) {
+    if(!['business','consumer'].includes(data.customerType))this.fail('Kies of je zakelijk of als particulier bestelt.');
+    if(data.country!=='NL'||data.standardVat!==true)this.fail('Voor een buitenlands factuuradres of een afwijkende btw-behandeling: vraag Variana om een persoonlijke offerte.');
+    const b=(v,n,label,required=true)=>this.p.bounded(v,n,label,required).trim();
+    const result={customerType:data.customerType,name:b(data.name,120,'de factuurnaam'),email:this.p.email(data.email),company:b(data.company,200,'de bedrijfsnaam',data.customerType==='business'),kvk:b(data.kvk,8,'het KvK-nummer',false),vatId:b(data.vatId,20,'het btw-id',false),street:b(data.street,200,'straat en huisnummer'),postalCode:b(data.postalCode,7,'de postcode').toUpperCase(),city:b(data.city,120,'de plaats'),country:'NL',standardVat:true};
+    if(result.kvk&&!/^\d{8}$/.test(result.kvk))this.fail('Het optionele KvK-nummer bestaat uit acht cijfers.');
+    if(!/^[1-9]\d{3}\s?[A-Z]{2}$/.test(result.postalCode))this.fail('Controleer de Nederlandse postcode.');
+    return result;
+  }
+  all() { return this.s.vouchers().filter(v=>v.source==='internet'); }
+  find(id) { this.p.id(id,'ord'); const v=this.all().find(x=>x.id===id); if(!v)this.fail('Deze bestelling is niet beschikbaar.'); return v; }
+  accessToken(v) { return this.p.hash('order-access',v.id+':'+v.order.browserHash); }
+  authorized(id,secret) {
+    const v=this.find(id);
+    if(!/^[a-f0-9]{64}$/.test(secret||'')||!this.p.eq(v.order.accessHash,this.p.hash('order-access-token',secret)))this.fail('Deze bestelling is niet beschikbaar.');
+    return v;
+  }
+  draft(data) {
+    const mode=this.access(data.preview,data.token),browserHash=this.p.browser(data.browser);
+    this.p.id(data.submissionKey,'sub');
+    if(data.website)this.fail('Deze aanvraag is niet beschikbaar.');
+    const invoice=this.invoice(data.invoice||{}),input=this.p.input(data.input||{}),offer=this.offer(data.packageId),policy=this.policy();
+    if(input.customerEmail!==invoice.email)this.fail('Gebruik hetzelfde e-mailadres voor de casus en de factuur.');
+    const payloadHash=this.p.hash('order-draft',JSON.stringify({invoice,input,packageId:data.packageId}));
+    const old=this.all().find(v=>v.issueId===data.submissionKey);
+    if(old){if(old.order.mode!==mode||!this.p.eq(old.order.browserHash,browserHash)||!this.p.eq(old.order.payloadHash,payloadHash))this.fail('Deze bestelsessie bevat al andere gegevens. Begin een nieuwe bestelsessie.');return this.view(old,true);}
+    if(this.all().filter(v=>v.order.mode===mode&&v.createdAt>this.now-3600000).length>=40)this.fail('Er zijn veel bestelsessies. Neem contact op met Variana.');
+    const v={id:this.p.k.id('ord'),source:'internet',sellerId:null,issueId:data.submissionKey,codeHash:null,state:'draft',createdAt:this.now,claimHash:null,claimUntil:0,case:null,description:input.description,order:{mode,browserHash,payloadHash,expiresAt:this.now+1800000,offer,invoice,input:{...input,description:undefined},policy,outbox:[],invoiceTask:null}};
+    v.order.accessHash=this.p.hash('order-access-token',this.accessToken(v));
+    this.s.saveVoucher(v);
+    const saved=this.s.fullVoucher(v.id);
+    if(!saved||saved.description!==input.description||saved.order.payloadHash!==payloadHash)throw Error('order_draft_verification_failed');
+    return this.view(saved,true);
+  }
+  event(v,type) { if(!v.order.outbox.some(x=>x.type===type))v.order.outbox.push({type,key:v.id+':'+type,state:'queued',createdAt:this.now}); }
+  confirm(data) {
+    let v=this.authorized(data.orderId,data.accessToken),o=v.order;
+    if(o.acceptedAt)return this.view(v);
+    if(o.mode==='test')this.p.actor(data.token,true);else this.access(false);
+    if(v.state!=='draft'||o.expiresAt<=this.now||!this.p.eq(data.policyHash,o.policy.hash)||!this.p.eq(o.policy.hash,this.policy().hash))this.fail('De samenvatting is verlopen of aangepast. Controleer een nieuwe samenvatting.');
+    const a=data.consents||{},consumer=o.invoice.customerType==='consumer';
+    if(a.terms!==true||a.obligation!==true)this.fail('Ga actief akkoord met de voorwaarden en de betalingsverplichting.');
+    if(!consumer&&(a.authority!==true||a.businessDirect!==true))this.fail('Bevestig je bevoegdheid en de definitieve opdracht tot directe uitvoering.');
+    if(consumer&&!['immediate','deferred'].includes(a.startChoice))this.fail('Kies wanneer de uitvoering mag beginnen.');
+    if(consumer&&a.startChoice==='immediate'&&(a.requestImmediate!==true||a.acknowledgeCosts!==true||a.acknowledgeFullPerformance!==true))this.fail('Bevestig het verzoek om direct te starten, de informatie over evenredige kosten en het vervallen van het herroepingsrecht na volledige uitvoering.');
+    if(o.mode==='live'&&this.all().filter(x=>x.order.mode==='live'&&x.order.acceptedAt&&nlDate_(x.order.acceptedAt)===nlDate_(this.now)).length>=this.c.dailyLimit)this.fail('Er worden vandaag geen nieuwe online opdrachten aangenomen. Neem contact op met Variana. Er is nog geen bestelling geplaatst.');
+    v=this.s.fullVoucher(v.id); o=v.order;
+    o.acceptedAt=this.now;
+    o.sender=this.c.mailFrom;
+    o.consents={terms:true,obligation:true,authority:!consumer&&a.authority===true,businessDirect:!consumer&&a.businessDirect===true,startChoice:consumer?a.startChoice:'immediate',requestImmediate:consumer&&a.startChoice==='immediate'&&a.requestImmediate===true,acknowledgeCosts:consumer&&a.startChoice==='immediate'&&a.acknowledgeCosts===true,acknowledgeFullPerformance:consumer&&a.startChoice==='immediate'&&a.acknowledgeFullPerformance===true};
+    o.withdrawalEnd=consumer?withdrawalEnd_(this.now):null;
+    o.startAfter=consumer&&a.startChoice==='deferred'?o.withdrawalEnd:this.now;
+    o.invoiceTask={id:'inv_'+v.id,state:o.mode==='test'?'test':'to_invoice',createdAt:this.now,amountCents:o.offer.grossCents,invoiceNumber:null};
+    v.state='order_confirmed'; this.event(v,'confirmation'); this.s.saveVoucher(v);
+    const saved=this.s.fullVoucher(v.id);
+    if(!saved||saved.order.acceptedAt!==this.now||saved.description!==v.description)throw Error('order_acceptance_verification_failed');
+    return this.view(saved);
+  }
+  view(v,includeToken=false) {
+    const o=v.order;
+    const result={id:v.id,mode:o.mode,state:v.state,offer:o.offer,invoice:o.invoice,input:o.input,policy:o.policy,acceptedAt:o.acceptedAt||null,startAfter:o.startAfter||null,withdrawalEnd:o.withdrawalEnd||null,withdrawal:o.withdrawal||null,fulfilledAt:o.fulfilledAt||null,caseId:v.case?v.case.id:null,mail:o.outbox.map(x=>({type:x.type,state:x.state})),invoiceState:o.invoiceTask?o.invoiceTask.state:null,canWithdraw:o.invoice.customerType==='consumer'&&!!o.acceptedAt&&!o.withdrawal};
+    if(includeToken)result.accessToken=this.accessToken(v);
+    return result;
+  }
+  status(data) { return this.view(this.authorized(data.orderId,data.accessToken)); }
+  contract(data) { const v=this.s.fullVoucher(this.authorized(data.orderId,data.accessToken).id);return {order:this.view(v),description:v.description,consents:v.order.consents||null}; }
+  withdraw(data) {
+    const v=this.authorized(data.orderId,data.accessToken),o=v.order;
+    if(!o.acceptedAt||o.invoice.customerType!=='consumer')this.fail('Deze functie is bestemd voor particuliere bestellingen. Neem voor deze opdracht contact op met Variana.');
+    if(o.withdrawal)return this.view(v);
+    const ended=this.now>=o.withdrawalEnd||!!o.fulfilledAt&&o.consents.acknowledgeFullPerformance;
+    o.withdrawal={receivedAt:this.now,reference:'W-'+v.id,reviewRequired:ended||!!v.case,workHadStarted:!!v.case,reason:ended?'outside_standard_right':v.case?'work_already_reserved':'within_cooling_off'};
+    // Every request stops further automatic execution, also when the legal assessment is manual.
+    if(!v.case)v.state='withdrawal_received';
+    o.invoiceTask.state='on_hold';this.event(v,'withdrawal');this.s.saveVoucher(v);
+    return this.view(v);
+  }
+  reserve(id) {
+    let v=this.find(id),o=v.order;
+    if(!o.acceptedAt||o.withdrawal||o.fulfilledAt||o.startAfter>this.now)return null;
+    if(o.mode==='live'&&!this.ready())return null;
+    if(!o.outbox.some(x=>x.type==='confirmation'&&x.state==='accepted'))return null;
+    if(v.case)return {fresh:false,receipt:this.p.receipt(v)}; // never repeat an uncertain POST
+    v=this.s.fullVoucher(v.id);
+    const internalBrowser=this.p.hash('order-internal-claim',v.id);
+    v.claimHash=this.p.browser(internalBrowser);v.claimUntil=this.now+3600000;v.state='claimed';this.s.saveVoucher(v);
+    const data={...o.input,description:v.description};
+    if(o.mode==='test')this.p.c={...this.p.c,live:true};
+    const prepared=this.p.prepare(v.id,internalBrowser,'req_'+v.id.slice(4),data);
+    prepared.test=o.mode==='test';return prepared;
+  }
+  mailClaim(id,type) {
+    const v=this.find(id),e=v.order.outbox.find(x=>x.type===type);
+    if(!e||['accepted','manual_review'].includes(e.state))return null;
+    if(e.lastAttempt&&this.now-e.lastAttempt<120000)return null;
+    if(e.firstAttempt&&this.now-e.firstAttempt>=23*3600000){e.state='manual_review';this.s.saveVoucher(v);return null;}
+    e.firstAttempt=e.firstAttempt||this.now;e.lastAttempt=this.now;e.state='sending';this.s.saveVoucher(v);
+    return {id:v.id,event:{...e},mode:v.order.mode};
+  }
+  mailFinish(id,type,response) {
+    const v=this.find(id),e=v.order.outbox.find(x=>x.type===type);
+    if(!e||e.state==='accepted')return;
+    e.state=response.accepted?'accepted':response.permanent?'manual_review':'uncertain';
+    if(response.accepted){e.providerId=response.id;e.acceptedAt=this.now;}
+    this.s.saveVoucher(v);
+  }
+  sync(id) {
+    const v=this.find(id);
+    if(v.case&&v.case.state==='started')this.event(v,'started');
+    this.s.saveVoucher(v);
+  }
+  admin(token) {
+    this.p.actor(token,true);
+    return this.all().filter(v=>v.order.acceptedAt).map(v=>({id:v.id,mode:v.order.mode,state:v.state,title:v.order.input.title,email:v.order.invoice.email,amountCents:v.order.offer.grossCents,acceptedAt:v.order.acceptedAt,invoiceTask:v.order.invoiceTask,withdrawal:v.order.withdrawal||null,mail:v.order.outbox.map(e=>({type:e.type,state:e.state})),caseId:v.case?v.case.id:null}));
+  }
+  adminAction(data) {
+    this.p.actor(data.token,true);const v=this.find(data.orderId),o=v.order;
+    if(!o.acceptedAt)this.fail('Deze bestelling is niet definitief.');
+    if(data.operation==='invoiced'){
+      if(o.mode!=='live'||o.withdrawal||o.invoiceTask.state==='on_hold')this.fail('Deze factuurtaak vraagt handmatige beoordeling.');
+      const number=this.p.bounded(data.invoiceNumber,80,'het factuurnummer').trim();
+      if(o.invoiceTask.invoiceNumber&&o.invoiceTask.invoiceNumber!==number)this.fail('Deze factuurtaak heeft al een ander factuurnummer.');
+      o.invoiceTask.state='issued';o.invoiceTask.invoiceNumber=number;o.invoiceTask.issuedAt=o.invoiceTask.issuedAt||this.now;
+    }else if(data.operation==='fulfilled'){
+      if(!v.case||v.case.state!=='started'||o.withdrawal||data.delivered!==true)this.fail('Bevestig dat de volledige dienst werkelijk is uitgevoerd, gecontroleerd en aan de klant is geleverd.');
+      o.fulfilledAt=o.fulfilledAt||this.now;
+    }else this.fail('Deze beheeractie bestaat niet.');
+    this.s.saveVoucher(v);return this.view(v);
+  }
+}
+
+
+function boot_() {
+  const boot=legacyBoot_();let available=false;
+  if(boot.ready)try{available=orderCore_().ready();}catch(_){console.error('order_configuration_unavailable');}
+  return Object.assign(boot,{ordersAvailable:available});
+}
+function orderInfrastructure_() {
+  return !!props_().getProperty('ORDER_MAIL_API_KEY')&&props_().getProperty('ORDER_TRIGGER_READY')==='true';
+}
+function orderCore_() {
+  const c=orderConfig_();
+  if(c.mode==='live'&&!orderInfrastructure_())c.enabled=false;
+  return new OrderCore_(core_(),c);
+}
+function orderContractText_(v) {
+  const o=v.order,b=o.invoice,a=o.consents,p=o.offer;
+  return [
+    o.mode==='test'?'TEST — geen betaalverplichting, factuur of echt onderzoek.':'BESTELBEVESTIGING VARIANA',
+    'Bestelling: '+v.id,
+    'Aanvaard: '+new Date(o.acceptedAt).toISOString(),
+    'Product: '+p.product+'\nDoelgroep: '+p.targetGroup,
+    'Totaal '+euroText_(p.grossCents)+' inclusief btw. Exclusief btw '+euroText_(p.netCents)+'. Btw (21%) '+euroText_(p.vatCents)+'.',
+    'Facturatie achteraf. Betalingstermijn: '+p.paymentTermDays+' kalenderdagen na factuurdatum.',
+    'Factuurgegevens:\n'+[b.name,b.company,b.email,b.street,b.postalCode+' '+b.city,'Nederland',b.kvk?'KvK '+b.kvk:'',b.vatId?'Btw-id '+b.vatId:''].filter(Boolean).join('\n'),
+    'Startkeuze: '+(a.startChoice==='immediate'?'directe uitvoering':'na de bedenktijd, niet voor '+new Date(o.startAfter).toISOString())+'. Levertijd: binnen '+p.deliveryHours+' uur na de start.',
+    'Akkoord met voorwaarden en betalingsverplichting: ja.',
+    b.customerType==='business'?'Bevoegdheid en definitieve zakelijke opdracht tot directe uitvoering, met uitsluiting van annulering behoudens wettelijke rechten: bevestigd.':'Verzoek om direct te starten: '+(a.requestImmediate?'ja':'nee')+'. Informatie over evenredige kosten bij herroeping: '+(a.acknowledgeCosts?'bevestigd':'uitvoering na bedenktijd')+'. Erkenning verval herroepingsrecht na volledige uitvoering: '+(a.acknowledgeFullPerformance?'ja':'nee')+'.',
+    'Oorspronkelijke casus:\n'+o.input.title+'\n\n'+v.description,
+    o.policy.terms,o.policy.privacy,
+    'Modelformulier voor herroeping (alleen invullen wanneer u wilt herroepen):\nAan: '+o.policy.contact+'\nHierbij deel ik mee dat ik onze overeenkomst betreffende het bedrijfsplan / de blauwdruk herroep.\nBestelling: '+v.id+'\nBesteld op: '+new Date(o.acceptedAt).toISOString()+'\nNaam consument: '+b.name+'\nAdres: '+b.street+', '+b.postalCode+' '+b.city+'\nDatum: …\nHandtekening (alleen bij verzending op papier): …'
+  ].join('\n\n');
+}
+function orderStatusUrl_(v) {
+  return ScriptApp.getService().getUrl()+'#order='+encodeURIComponent(v.id)+'&token='+orderCore_().accessToken(v);
+}
+function orderMailPayload_(v,type) {
+  const o=v.order,base={from:o.sender,to:[o.invoice.email]};
+  if(type==='confirmation')return Object.assign(base,{subject:'Variana — bestelbevestiging '+v.id,text:orderContractText_(v)+'\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
+  if(type==='started')return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering binnen '+o.offer.deliveryHours+' uur na de start. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
+  if(type==='withdrawal')return Object.assign(base,{subject:'Variana — ontvangst herroepingsverzoek '+v.id,text:'Wij hebben je herroepingsverzoek ontvangen.\n\nBestelling: '+v.id+'\nReferentie: '+o.withdrawal.reference+'\nOntvangen: '+new Date(o.withdrawal.receivedAt).toISOString()+'\n'+(o.withdrawal.reviewRequired?'Variana beoordeelt het verzoek en eventuele kosten persoonlijk. Er wordt niet automatisch het gehele bedrag in rekening gebracht als annuleringskosten.':'Nog niet gestart werk is geblokkeerd. De factuurtaak staat stil.')+'\n\nContact: '+o.policy.contact});
+  throw Error('unknown_order_event');
+}
+function sendOrderMail_(claim) {
+  if(claim.mode==='test')return {accepted:true,id:'test-'+claim.event.type};
+  const key=props_().getProperty('ORDER_MAIL_API_KEY');if(!key)return {accepted:false,permanent:true};
+  const payload=lock_(()=>{
+    const orders=orderCore_(),v=orders.s.fullVoucher(claim.id),message=orderMailPayload_(v,claim.event.type),digest=hash_('mail-payload',JSON.stringify(message)),e=v.order.outbox.find(x=>x.type===claim.event.type);
+    if(e.messageHash&&e.messageHash!==digest)throw Error('mail_payload_changed');
+    e.messageHash=digest;orders.s.saveVoucher(v);return message;
+  });
+  try{
+    const response=UrlFetchApp.fetch('https://api.resend.com/emails',{method:'post',contentType:'application/json',headers:{Authorization:'Bearer '+key,'Idempotency-Key':claim.event.key},payload:JSON.stringify(payload),muteHttpExceptions:true,followRedirects:false});
+    const status=response.getResponseCode();let body={};try{body=JSON.parse(response.getContentText());}catch(_){}
+    return {accepted:status>=200&&status<300&&typeof body.id==='string',id:body.id||null,permanent:status>=400&&status<500&&![408,409,429].includes(status)};
+  }catch(_){return {accepted:false,permanent:false};}
+}
+function processOrderMail_(id,type) {
+  const claim=lock_(()=>orderCore_().mailClaim(id,type));if(!claim)return;
+  const result=sendOrderMail_(claim);
+  lock_(()=>orderCore_().mailFinish(id,type,result));
+}
+function processOneOrder_(id) {
+  // Only short acceptance/start work; Claude's research does not run inside this execution.
+  processOrderMail_(id,'confirmation');
+  const reservation=lock_(()=>orderCore_().reserve(id));
+  if(reservation)startReserved_(reservation);
+  lock_(()=>orderCore_().sync(id));
+  const pending=lock_(()=>orderCore_().find(id).order.outbox.filter(e=>e.type!=='confirmation'&&!['accepted','manual_review'].includes(e.state)).map(e=>e.type));
+  for(const type of pending)processOrderMail_(id,type);
+}
+function processInvoiceQueue_() {
+  // One shared five-minute job, at most one order per run. Never replay a reserved Claude POST.
+  const id=lock_(()=>{
+    const p=orderCore_(),now=Date.now();
+    const candidates=p.all().filter(v=>{
+      const o=v.order;if(!o.acceptedAt)return false;
+      const mail=o.outbox.some(e=>!['accepted','manual_review'].includes(e.state)&&(!e.lastAttempt||now-e.lastAttempt>=120000));
+      const start=!v.case&&!o.withdrawal&&o.startAfter<=now&&(o.mode==='test'||p.ready())&&o.outbox.some(e=>e.type==='confirmation'&&e.state==='accepted');
+      const needsStartEvent=v.case&&v.case.state==='started'&&!o.outbox.some(e=>e.type==='started');
+      return mail||start||needsStartEvent;
+    });
+    candidates.sort((a,b)=>(a.order.lastProcessedAt||0)-(b.order.lastProcessedAt||0));
+    if(!candidates.length)return null;
+    const v=candidates[0];v.order.lastProcessedAt=now;p.s.saveVoucher(v);return v.id;
+  });
+  if(id)processOneOrder_(id);
+}
+function installInvoiceTrigger_(token) {
+  lock_(()=>core_().actor(token,true));
+  const triggers=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='processInvoiceQueue_');
+  if(!triggers.length)ScriptApp.newTrigger('processInvoiceQueue_').timeBased().everyMinutes(5).create();
+  for(const trigger of triggers.slice(1))ScriptApp.deleteTrigger(trigger);
+  props_().setProperty('ORDER_TRIGGER_READY','true');return {installed:true};
+}
+function orderSettings_(data) {
+  return lock_(()=>{
+    core_().actor(data.token,true);const old=orderConfig_(),c=copy_(old);
+    // Fixed product and server prices; owner supplies only the missing business facts here.
+    const p=core_();c.merchant={name:p.bounded(data.name,200,'de juridische bedrijfsnaam').trim(),address:p.bounded(data.address,300,'het vestigingsadres').trim(),kvk:p.bounded(data.kvk,8,'het KvK-nummer').trim(),vat:p.bounded(data.vat,20,'het btw-id',data.enable===true).trim(),email:p.email(data.email),confirmed:data.companyConfirmed===true};
+    if(!/^\d{8}$/.test(c.merchant.kvk)||c.merchant.vat&&!/^NL\d{9}B\d{2}$/.test(c.merchant.vat))p.fail('Controleer KvK-nummer en Nederlands btw-id.');
+    c.paymentTermDays=Number(data.paymentTermDays);c.dailyLimit=Number(data.dailyLimit);
+    if(!Number.isInteger(c.paymentTermDays)||c.paymentTermDays<1||c.paymentTermDays>60||!Number.isInteger(c.dailyLimit)||c.dailyLimit<1||c.dailyLimit>20)p.fail('Controleer de betalingstermijn en het dagmaximum.');
+    c.mailFrom='Variana <'+c.merchant.email+'>';
+    const key=String(data.mailKey||'').trim();if(key&&!/^re_[A-Za-z0-9_\-]{10,250}$/.test(key))p.fail('Controleer de volledige mail-API-sleutel.');
+    // Enabling is a separate action against the exact policy hash displayed by the last saved preview.
+    c.enabled=false;c.mode='test';c.approvedPolicyHash='';
+    const preview=new OrderCore_(p,c),policy=preview.policy();
+    if(data.enable===true){
+      if(data.approvePolicy!==true||!p.eq(data.policyHash,policy.hash)||data.companyConfirmed!==true||!c.merchant.vat)p.fail('Bewaar eerst de bedrijfsgegevens, controleer de conceptteksten en geef daarna akkoord op precies die versie.');
+      if(!orderInfrastructure_())p.fail('De mailverbinding en periodieke verwerking moeten eerst zijn ingericht en getest.');
+      if(data.mailVerified!==true)p.fail('Bevestig dat een echte proefmail is ontvangen en het afzenderdomein is geverifieerd.');
+      c.enabled=true;c.mode='live';c.approvedPolicyHash=policy.hash;
+    }
+    if(key)props_().setProperty('ORDER_MAIL_API_KEY',key);
+    props_().setProperty('ORDER_CONFIG',JSON.stringify(c));return orderAdminSettings_(data.token);
+  });
+}
+function orderAdminSettings_(token) {
+  core_().actor(token,true);const c=orderConfig_(),policy=new OrderCore_(core_(),c).policy();
+  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:props_().getProperty('ORDER_TRIGGER_READY')==='true',available:orderCore_().ready()};
+}
+function orderRpc_(data) {
+  try{
+    if(JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');
+    lock_(publicLimit_);let value;
+    if(data.action==='orderConfirm'){
+      value=lock_(()=>orderCore_().confirm(data));
+      // Persistence comes first. The scheduled job recovers even if the browser disconnects here.
+      try{processOneOrder_(value.id);}catch(_){console.error('order_pending:'+value.id);}
+      value=lock_(()=>orderCore_().status(data));
+    }else if(data.action==='orderWithdraw'){
+      value=lock_(()=>orderCore_().withdraw(data));
+      try{processOrderMail_(value.id,'withdrawal');}catch(_){console.error('withdrawal_mail_pending:'+value.id);}
+    }else if(data.action==='orderSettings')value=orderSettings_(data);
+    else if(data.action==='orderInstallTrigger')value=installInvoiceTrigger_(data.token);
+    else value=lock_(()=>{
+      const p=orderCore_();switch(data.action){
+        case 'orderCatalog':return p.catalog(data.preview,data.token);
+        case 'orderDraft':return p.draft(data);
+        case 'orderStatus':return p.status(data);
+        case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}
+        case 'orderAdmin':return {orders:p.admin(data.token),settings:orderAdminSettings_(data.token)};
+        case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,case:v.case};}
+        case 'orderAdminAction':return p.adminAction(data);
+        default:throw new PortalError_('Deze bestelfunctie bestaat niet.');
+      }
+    });
+    return {ok:true,data:value};
+  }catch(error){
+    if(error instanceof PortalError_)return {ok:false,error:error.message};
+    const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bestel niet opnieuw. Bewaar je statuslink en laat Variana de aanvraag controleren. Referentie: '+ref};
+  }
+}

@@ -1,43 +1,64 @@
-# Variana – afzonderlijke casusomgeving naast GitHub Pages
+# Variana — verkoperscodes en bestellen op factuur
 
-De bestaande website en haar GitHub Pages-publicatie blijven staan. Deze zelfstandige Apps Script-webapp krijgt eigen toegangscodes en gebruikt een nieuw, privé Google-spreadsheet als register. Er is geen ChatGPT-account nodig voor klanten of verkopers. De Google-eigenaar is het reeds aan Drive gekoppelde account; alleen de eerste inrichting is aan die Google-identiteit gebonden.
+De bestaande website blijft op GitHub Pages. `/casus/` opent dezelfde Apps Script-webapp. De bestaande eenmalige verkoperscodes blijven werken, met dezelfde verkoperstoerekening en zonder nieuwe betaalstap.
 
-De openbare hostingcontrole is op hetzelfde Google-project gepubliceerd en geeft het verwachte JSON-antwoord terug. De volledige toepassing is geplaatst en Google-toestemming is bevestigd. Beheerwachtwoord, API-inrichting en de eigen casustest moeten nog worden afgerond. Een afzonderlijke controle haalt de openbare probe zonder inlogheaders of cookies op en controleert een verse nonce. Bied de controlepagina niet als werkende casusomgeving aan.
+Deze uitbreiding voegt één product toe: bedrijfsplan/blauwdruk. De drie doelgroepen hebben verschillende prijzen vanwege de complexiteit. Definitief bestellen schept een betalingsverplichting; facturatie volgt handmatig achteraf. **Geen Mollie, incasso of automatische betaling.** Geen automatische resultaatmail. De agentversie wordt uit de bestaande Script Property gelezen; de fallback voor een nieuwe installatie is 9. De bestaande Claude-startparameters en oorspronkelijke vraag blijven gelijk.
 
-## Gedrag
+## Status van deze wijziging
 
-- Randy (`randy@variana.nl`) is beheerder; Simone (`simone@variana.nl`) wordt als eerste verkoper aangemaakt.
-- Verkopers gebruiken hun mailadres als gebruikersnaam en een eigen portaalwachtwoord. Randy geeft nieuwe verkopers een eenmalige activatiecode. Deze is zeven dagen geldig; de verkoper kiest zelf een wachtwoord.
-- Verkopers maken uitsluitend eigen klantcodes en kopiëren een volledig bericht of openen het in hun mailprogramma. Zij versturen dit vanuit hun bestaande webmail. Automatische mailverzending is in deze variant niet toegevoegd; daardoor is geen extra maildienst of Gmail-activering nodig.
-- Klanten ontgrendelen met een code het vraagformulier. Naam, contactmail, organisatie, titel en oorspronkelijke vraag worden bewaard. De oorspronkelijke titel en vraag gaan ongewijzigd naar de bestaande Claude-agent, versie 8.
-- Een code krijgt één vaste verkoper en maximaal één casusreservering. Alleen de toestand `started`, met geldig Claude-sessienummer, telt in het verkoopoverzicht. Het overzicht wordt uit de definitieve casusregistraties afgeleid; er is geen los tellertje dat uit synchronisatie kan raken.
-- Resultaten blijven via de bestaande Claude-agent in de bestaande Drive-omgeving terechtkomen. Geen automatische resultaatmail, betalingen of commissie-uitbetaling.
+De nieuwe route is standaard **uit**. Een ingelogde beheerder kan uitsluitend een besloten proef doen: die gebruikt een lokale serverstub, geen echte Claude-sessie, mail of factuur. De productieomgeving is hiermee nog niet bijgewerkt. Dit is geen bewijs van een uitgevoerde webapp- of afleverproef.
 
-## Duurzame eenmaligheid
+Live activering vereist gecontroleerde juridische bedrijfsgegevens (het TWOC-postadres en KvK-nummer zijn slechts vooringevuld), btw-id, vastgestelde betalingstermijn, goedgekeurde exacte teksten, een werkende mailverzendverbinding en periodieke verwerking. Er is geen mailaccount, betaald abonnement of DNS-wijziging aangemaakt. De Resend-adapter is voorbereid, niet aangesloten; keuze en inrichting van die dienst moeten nog met Randy worden afgehandeld. Het bestaande Google-eigenaarsaccount met extern mailadres wordt niet stilzwijgend naar Gmail omgezet.
 
-Alle mutaties gebruiken hetzelfde Apps Script ScriptLock. De code en de bijbehorende casus vormen één opgeslagen aggregaat. De oorspronkelijke invoer wordt met de reservering bewaard, geflusht en teruggelezen vóór de enige POST naar Claude. De netwerkoproep gebeurt buiten de lock; andere aanvragen zien ondertussen de bestaande reservering en kunnen geen tweede POST uitvoeren.
+## Prijzen
 
-Na timeouts, redirects, misvormde antwoorden of fouten blijft de reservering staan. De toepassing probeert niet automatisch opnieuw te starten. Een expliciete weigering blijft eveneens geregistreerd; Randy kan zo nodig een vervangende code maken. Er is geen knop die een onzekere casus opnieuw verstuurt. Beheer kan uitsluitend via een GET een reeds bestaande Claude-sessie controleren en koppelen wanneer `metadata.portal_request_id` overeenkomt. Een Claude-sessie kan niet voor twee codes meetellen.
+| Doelgroep | Exclusief btw | 21% btw | Inclusief btw |
+| --- | ---: | ---: | ---: |
+| Start-up / scale-up | € 1.500 | € 315 | € 1.815 |
+| MKB | € 3.500 | € 735 | € 4.235 |
+| Enterprise | € 12.500 | € 2.625 | € 15.125 |
 
-De casusstatus en verbruikte code staan in dezelfde registratie. Verkoopcijfers volgen die registratie. Lange vragen worden als JSON-strings over acht cellen verdeeld, zodat ook Unicode, regeleinden en mogelijke spreadsheetformules letterlijk behouden blijven. Het register wordt niet openbaar gedeeld. Bewaar een back-up van register én Script Properties veilig samen; wijzig de app-secret niet terwijl codes actief zijn.
+Alle bedragen worden servermatig in gehele centen berekend. Alleen Nederlandse factuuradressen met reguliere Nederlandse btw worden ondersteund; afwijkingen gaan naar een persoonlijke offerte. Geen verplicht KvK-nummer voor starters. De klant kiest zelf zakelijk of particulier, onafhankelijk van doelgroep.
 
-## Toegang en geheimen
+## Registratie en eenmalige uitvoering
 
-Wachtwoorden worden in de browser met PBKDF2-HMAC-SHA256 (600.000 iteraties) afgeleid. Alleen een HMAC met een servergeheim wordt opgeslagen. Aanmeldpogingen zijn per account beperkt tot vijf per kwartier; sessies duren acht uur en worden bij intrekken of resetten onmiddellijk ongeldig. Activatie- en sessiecodes hebben 256 willekeurige bits. Klantcodes bevatten 120 onvoorspelbare bits en zijn alleen voor de juiste verkoper zichtbaar. De eerste browserclaim duurt maximaal 24 uur.
+`Bestellingen` wordt als aparte privé tab aan hetzelfde register toegevoegd zodra de eerste toegestane conceptbestelling wordt bewaard. Bestaande `Codes` en `Gebruikers` blijven behouden. Elk orderrecord bevat prijs-, factuur-, invoer-, voorwaarden- en akkoordmomentopnamen, één factuurtaak en een duurzame verzendwachtrij. De oorspronkelijke vraag blijft verdeeld over acht JSON-cellen; er worden geen spreadsheetformules uitgevoerd.
 
-API-sleutel, app-secret en register-ID staan in Script Properties, niet in broncode of browser. Het gebruikersregister bevat geen platte wachtwoorden. Klantvragen en providerfouten worden niet gelogd. Serverfuncties zijn privé, behalve `doGet` en de autoriserende `rpc`-ingang. Elke beheerfunctie controleert de rol opnieuw.
+De browser maakt een herhaalbare indieningssleutel. Een concept is dertig minuten geldig; aanpassen begint een nieuwe samenvatting. Een definitieve opdracht wordt onder dezelfde globale lock opgeslagen, geflusht en teruggelezen. Pas nadat de orderbevestiging door de maildienst is geaccepteerd, wordt de bestaande centrale casusreservering gebruikt. Daarna volgt hoogstens één POST naar Claude. Ontbrekend of onzeker antwoord geeft geen automatische herstart. Bestaande sessies kunnen uitsluitend door de beheerder met een GET en overeenkomende `portal_request_id` worden gekoppeld.
 
-Apps Script kent quota. Deze inrichting is bedoeld voor de eerste beperkte verkoopstroom; het register stopt bij 5.000 rijen en vraagt dan onderhoud. Google is de uitvoerder en opslagpartij voor het portaal; de bestaande Claude/Drive-keten blijft de onderzoeksomgeving. Eigenaarstoestemming voor Google Sheets, externe HTTPS-aanroepen en e-mailidentiteit is vereist. Er wordt geen Gmail- of mailverzendtoegang gevraagd.
+Online bestellingen hebben geen verkoper en worden niet meegenomen in verkoperscommissies. De factuurtaak is een administratieve opdracht voor Randy, geen uitgegeven fiscale factuur. Randy kan een werkelijk uitgereikt factuurnummer registreren. Bij een herroepingsverzoek gaat de factuurtaak op `on_hold` voor persoonlijke beoordeling; eventuele kosten of correcties worden buiten de automatisering vastgesteld.
 
-## Plaatsen en controleren
+Een geheim token geeft toegang tot één bestelstatus en bevestiging; e-mailadressen zijn geen toegangssleutels. De statuslink gebruikt een URL-fragment. Deel die link niet openbaar. De bijgewerkte GitHub-doorverwijspagina bewaart alleen de gevalideerde statusfragmenten, zonder ze aan querystrings of logging toe te voegen.
 
-1. Combineer `Core.gs` en `Code.gs` in `Portal.gs`; plaats deze als het scriptbestand en `Page.html` als HTML-bestand `Page`.
-2. Gebruik de expliciete `appsscript.json`-scopes. Publiceer als webapp, uitvoeren als eigenaar, toegang Iedereen. Werk de bestaande implementatie bij om dezelfde URL te behouden.
-3. Laat Randy de Google-toestemmingen zelf bekijken en bevestigen. Vervolgens kiest hij in het HTTPS-portaal zelf zijn beheerderswachtwoord. Er wordt een nieuw privé register aangemaakt; bestaande Drive-bestanden blijven staan.
-4. Randy voert de Claude API-sleutel uitsluitend in het beveiligde beheerformulier in. Opslaan doet een GET op de agentversie. Casusstarts staan aanvankelijk uit.
-5. Test bereikbaarheid zonder Google-login. Laat Randy zelf een klantcode maken en zijn eigen testcasus indienen. Controleer precies één juiste verkoopregistratie, de agentversie en daarna de Drive-uitvoer. De geautomatiseerde tests starten geen externe sessies of berichten.
-6. Voeg pas na die controles een ingang vanaf de bestaande GitHub-website toe. Wijzig geen hoofddomein-, www-, mail- of hostinginstellingen om dit te bereiken.
+## Directe uitvoering en herroeping
 
-## Tests
+Zakelijke opdrachtgevers bevestigen hun bevoegdheid en een definitieve opdracht tot directe uitvoering, met uitsluiting van annulering behoudens wettelijke rechten.
 
-`test.mjs` bevat 20 scenario's voor rechten, activatie, sessie-intrekking, browserbinding, uitgifteherhaling, exacte invoer, dubbele verzending, crashes, onzekere uitkomsten, definitieve weigering, herstel, sessieuniekheid en echte adapteropslag. Ook de server- en browserscript-syntaxis wordt gecontroleerd. De tests gebruiken lokale geheugenadapters en geen externe diensten.
+Consumenten hebben een afzonderlijke keuze voor onmiddellijke of uitgestelde uitvoering. Onmiddellijk uitvoeren vereist drie afzonderlijke, niet vooraf aangevinkte bevestigingen: uitdrukkelijk verzoek om te starten, informatie over evenredige kosten bij herroeping, en erkenning van verval van het herroepingsrecht **na volledige uitvoering**. Alleen de start veroorzaakt geen verval. Volledige uitvoering wordt pas na werkelijk gecontroleerde en geleverde dienstverlening handmatig vastgelegd.
+
+Zonder onmiddellijke uitvoering begint het werk na de veertiendaagse bedenktijd. De laatste dag wordt waar nodig verlengd voor weekend- en Nederlandse feestdagen; de datumgrens volgt Europe/Amsterdam, inclusief zomertijd. Koop ongedaan maken vereist geen account. Een verzoek wordt duurzaam met datum en referentie opgeslagen en bevestigd; nog niet gestart werk wordt geblokkeerd. Ook late verzoeken worden bewaard voor handmatige beoordeling.
+
+Bronnen voor de conceptinrichting: [ACM bedenktijd](https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd), [termijnen en feestdagen](https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/zijn-feestdagen-van-invloed-op-een-termijn-waarbinnen-ik-moet-reageren-of-betalen). Bedrijfsgegevens: [TWOC contact](https://twoc.nl/contact/index.html), [oude TWOC-voorwaarden met KvK-nummer](https://twoc.nl/media/filer_public/1b/fe/1bfebac2-a3cc-414f-aaaa-83adbb4e511b/algemene_voorwaarden_twoc_2013.pdf). De oude voorwaarden zijn niet overgenomen of geactiveerd.
+
+## Achtergrondtaak en mail
+
+Eén gedeelde vijfminutentrigger `processInvoiceQueue_` verwerkt maximaal één order per uitvoering. Hij herstelt bevestigde opdrachten na een gesloten browser en ontbrekende startmeldingen na een crash. Onderzoek zelf blijft buiten Apps Script in Claude doorlopen. Definitieve POST-reserveringen worden nooit opnieuw verstuurd.
+
+Mailverzending gebruikt vaste gebeurtenissleutels en onveranderlijke berichtinhoud. De Resend-adapter herhaalt alleen binnen minder dan 24 uur met dezelfde idempotentiesleutel; daarna is handmatige controle nodig. Een provideracceptatie is geen bewijs van inboxaflevering. Orderbevestigingen bevatten de volledige contractteksten, oorspronkelijke vraag, verklaringen en het modelformulier. Geen onderzoeksresultaten worden per mail verstuurd. De afzender moet eerst geverifieerd zijn; sleutels blijven uitsluitend in Script Properties.
+
+## Bouwen, testen en plaatsen
+
+```sh
+node apps/casus-google/build.mjs
+node --test apps/casus-google/test.mjs apps/casus-google/orders.test.mjs
+```
+
+De oorspronkelijke twintig code-route-scenario's en de nieuwe order-/hostscenario's gebruiken uitsluitend geheugenadapters en stubs. Ze verifiëren onder meer prijsberekening, rechten, herhaalde indiening, onzekere start, consumententoestemmingen, bedenktijd, herroeping, gescheiden registratie, mail-idempotentie en herstel door de periodieke taak. Er zijn geen externe sessies of berichten verstuurd. Browserweergave en echte mailaflevering moeten nog worden gecontroleerd.
+
+`build.mjs` combineert `Core.gs`, `Code.gs`, `OrderPolicy.gs`, `Orders.gs` en `OrderHost.gs` tot `Portal.gs`. `Page.base.html` en `OrderUI.js` vormen `Page.html`. Bewerk de bronbestanden; genereer daarna de twee publicatiebestanden opnieuw.
+
+Voor plaatsing: bewaar een veilige back-up van broncode én register. Plaats `Portal.gs` als het bestaande Apps Script-bestand `Code.gs` en `Page.html` als `Page`. Voeg de modules niet óók als losse bestanden toe. Behoud alle bestaande Script Properties, vooral `APP_SECRET`, `REGISTER_ID`, `CLAUDE_API_KEY`, `AGENT_VERSION=9` en `LIVE`. Gebruik nooit opnieuw de installatieprocedure bij deze update.
+
+Het manifest voegt alleen de scope voor beheer van de gedeelde trigger toe. Laat de eigenaar die nieuwe toestemming zelf bekijken en bevestigen. Werk dezelfde bestaande implementatie bij zodat de publieke URL gelijk blijft. Zet de nieuwe route nog niet openbaar aan. Voer eerst een besloten proef uit en controleer daarbij dat de bestaande code-ingang bereikbaar blijft. Plaats `casus-index.html` als `/casus/index.html` om beveiligde statusfragmenten door te geven. Wijzig geen hoofdpagina, hosting of DNS.
+
+Voor live activering: sla de gecontroleerde bedrijfsgegevens op, laat Randy de resulterende teksten goedkeuren, verifieer mailaflevering en installeer één gedeelde trigger. Het beheerformulier controleert de exacte teksthash opnieuw vóór inschakelen. Als teksten of bedrijfsgegevens wijzigen, is een nieuwe goedkeuring vereist. Oude orders behouden hun aanvaarde momentopnamen. Gebruik een echte betaalde Claude-test alleen als Randy die zelf uitvoert of expliciet toestaat.
