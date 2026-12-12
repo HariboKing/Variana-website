@@ -191,3 +191,8 @@ test('only a successful scheduled run refreshes queue health, which expires afte
   delete values.ORDER_QUEUE_LAST_OK;vm.runInContext('processInvoiceQueue_({triggerUid:123456789012345})',ctx);assert.equal(vm.runInContext('queueHealth_()',ctx).ready,true);
   values.ORDER_QUEUE_LAST_OK=String(Date.now()-1200001);assert.equal(vm.runInContext('queueHealth_()',ctx).ready,false);
 });
+test('public trigger entry rejects anonymous invocations even when a caller forges a trigger ID',()=>{
+  const saved=vm.runInContext('processInvoiceQueue_',ctx);let calls=0;ctx.processInvoiceQueue_=()=>calls++;ctx.owner_=()=>false;ctx.PortalError_=Error;
+  assert.throws(()=>vm.runInContext('orderQueueTrigger({triggerUid:"123456789012345"})',ctx));assert.equal(calls,0);
+  ctx.owner_=()=>true;vm.runInContext('orderQueueTrigger({triggerUid:"123456789012345"})',ctx);assert.equal(calls,1);ctx.processInvoiceQueue_=saved;
+});

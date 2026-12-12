@@ -11,6 +11,11 @@ function ownerLogin_() {
     return p.session(u);
   });
 }
+// Apps Script's trigger picker lists public function names. Browser invocations must still be owner-authenticated.
+function orderQueueTrigger(event) {
+  if(!owner_())throw new PortalError_('Alleen de bestaande Google-eigenaar kan de achtergrondtaak uitvoeren.');
+  return processInvoiceQueue_(event);
+}
 function orderInfrastructure_() {
   return !!props_().getProperty('ORDER_MAIL_API_KEY')&&queueHealth_().ready;
 }
