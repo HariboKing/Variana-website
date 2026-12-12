@@ -333,7 +333,11 @@ function ownerLogin_() {
   });
 }
 function orderInfrastructure_() {
-  return !!props_().getProperty('ORDER_MAIL_API_KEY')&&props_().getProperty('ORDER_TRIGGER_READY')==='true';
+  return !!props_().getProperty('ORDER_MAIL_API_KEY')&&queueHealth_().ready;
+}
+function queueHealth_() {
+  const lastOk=Number(props_().getProperty('ORDER_QUEUE_LAST_OK')||0);
+  return {ready:lastOk>0&&Date.now()-lastOk>=0&&Date.now()-lastOk<1200000,lastOk:lastOk||null};
 }
 function orderCore_() {
   const c=orderConfig_();
@@ -396,7 +400,7 @@ function processOneOrder_(id) {
   const pending=lock_(()=>orderCore_().find(id).order.outbox.filter(e=>e.type!=='confirmation'&&!['accepted','manual_review'].includes(e.state)).map(e=>e.type));
   for(const type of pending)processOrderMail_(id,type);
 }
-function processInvoiceQueue_() {
+function processInvoiceQueue_(event) {
   // One shared five-minute job, at most one order per run. Never replay a reserved Claude POST.
   const id=lock_(()=>{
     const p=orderCore_(),now=Date.now();
@@ -412,13 +416,9 @@ function processInvoiceQueue_() {
     const v=candidates[0];v.order.lastProcessedAt=now;p.s.saveVoucher(v);return v.id;
   });
   if(id)processOneOrder_(id);
-}
-function installInvoiceTrigger_(token) {
-  lock_(()=>core_().actor(token,true));
-  const triggers=ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='processInvoiceQueue_');
-  if(!triggers.length)ScriptApp.newTrigger('processInvoiceQueue_').timeBased().everyMinutes(5).create();
-  for(const trigger of triggers.slice(1))ScriptApp.deleteTrigger(trigger);
-  props_().setProperty('ORDER_TRIGGER_READY','true');return {installed:true};
+  // Only an actual scheduled execution reports health. Ordinary browser/status calls cannot do so.
+  const uid=event&&event.triggerUid;
+  if(['string','number'].includes(typeof uid)&&/^\d+$/.test(String(uid)))props_().setProperty('ORDER_QUEUE_LAST_OK',String(Date.now()));
 }
 function orderMailProof_(data) {
   const reserved=lock_(()=>{
@@ -468,7 +468,7 @@ function orderSettings_(data) {
 }
 function orderAdminSettings_(token) {
   core_().actor(token,true);const c=orderConfig_(),policy=new OrderCore_(core_(),c).policy();
-  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:props_().getProperty('ORDER_TRIGGER_READY')==='true',available:orderCore_().ready()};
+  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:queueHealth_().ready,queueLastOk:queueHealth_().lastOk,available:orderCore_().ready()};
 }
 function orderRpc_(data) {
   try{
@@ -483,7 +483,7 @@ function orderRpc_(data) {
       value=lock_(()=>orderCore_().withdraw(data));
       try{processOrderMail_(value.id,'withdrawal');}catch(_){console.error('withdrawal_mail_pending:'+value.id);}
     }else if(data.action==='orderSettings')value=orderSettings_(data);
-    else if(data.action==='orderInstallTrigger')value=installInvoiceTrigger_(data.token);
+    else if(data.action==='orderQueueCheck')value=lock_(()=>{core_().actor(data.token,true);return queueHealth_();});
     else if(data.action==='orderOwnerLogin')value=ownerLogin_();
     else if(data.action==='orderMailProof')value=orderMailProof_(data);
     else value=lock_(()=>{

@@ -183,3 +183,11 @@ test('mail proof sends no case/order data and cannot be invoked by sellers or du
   ctx.request={token:f.seller,proofId:cryptoAdapter.id('prf')};assert.throws(()=>vm.runInContext('orderMailProof_(request)',ctx));
   ctx.request={token:f.admin,proofId:cryptoAdapter.id('prf')};assert.equal(vm.runInContext('orderMailProof_(request)',ctx).state,'accepted');assert.equal(vm.runInContext('orderMailProof_(request)',ctx).state,'accepted');assert.equal(calls.length,1);assert.equal(calls[0].to[0],'randy@variana.nl');assert.ok(!calls[0].text.includes(input.description));assert.ok(!JSON.stringify(values.ORDER_MAIL_PROOFS).includes('synthetic-mail-key'));
 });
+test('only a successful scheduled run refreshes queue health, which expires after twenty minutes',()=>{
+  const f=setup(),values={};ctx.orderCore_=()=>f.o;ctx.core_=()=>f.p;ctx.lock_=fn=>fn();ctx.props_=()=>({getProperty:k=>values[k]||null,setProperty:(k,v)=>values[k]=v});
+  vm.runInContext('processInvoiceQueue_()',ctx);assert.equal(values.ORDER_QUEUE_LAST_OK,undefined);
+  vm.runInContext('processInvoiceQueue_({triggerUid:"manual"})',ctx);assert.equal(values.ORDER_QUEUE_LAST_OK,undefined);
+  vm.runInContext('processInvoiceQueue_({triggerUid:"123456789012345"})',ctx);assert.equal(vm.runInContext('queueHealth_()',ctx).ready,true);
+  delete values.ORDER_QUEUE_LAST_OK;vm.runInContext('processInvoiceQueue_({triggerUid:123456789012345})',ctx);assert.equal(vm.runInContext('queueHealth_()',ctx).ready,true);
+  values.ORDER_QUEUE_LAST_OK=String(Date.now()-1200001);assert.equal(vm.runInContext('queueHealth_()',ctx).ready,false);
+});
