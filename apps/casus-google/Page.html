@@ -42,6 +42,13 @@ const money=c=>'€ '+(c/100).toLocaleString('nl-NL',{minimumFractionDigits:2,ma
 const dateTime=t=>new Intl.DateTimeFormat('nl-NL',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Amsterdam'}).format(new Date(t));
 const checkField=(name,text,extra='')=>'<label class="field"><input type="checkbox" name="'+name+'" '+extra+'> '+text+'</label>';
 function downloadText(name,text){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+let confirmationFileUrl=null;
+function showConfirmationFile(name,text){
+  if(confirmationFileUrl)URL.revokeObjectURL(confirmationFileUrl);
+  confirmationFileUrl=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  $('#detailContent').innerHTML='<h2>Jouw bestelbevestiging</h2><p>Bewaar deze bevestiging bij je administratie. Hieronder staat de volledige tekst, inclusief de voorwaarden en je oorspronkelijke vraag.</p><p><a class="button" href="'+esc(confirmationFileUrl)+'" download="'+esc(name)+'" target="_blank">Bewaar als tekstbestand</a></p><pre>'+esc(text)+'</pre>';
+  $('#detail').showModal();
+}
 function orderLocation(orderId,accessToken){
   save('order',JSON.stringify({orderId,accessToken}));
   google.script.history.replace({}, {}, 'order='+encodeURIComponent(orderId)+'&token='+encodeURIComponent(accessToken));
@@ -111,7 +118,7 @@ document.addEventListener('click',async e=>{
       case 'downloadPolicy':downloadText('Variana-voorwaarden.txt',orderDraft.policy.terms+'\n\n'+orderDraft.policy.privacy);break;
       case 'refresh':await orderReceipt(await api({action:'orderStatus',...savedOrder()}));break;
       case 'copyStatus':await navigator.clipboard.writeText('https://variana.nl/casus/#order='+encodeURIComponent(savedOrder().orderId)+'&token='+encodeURIComponent(savedOrder().accessToken));message('Beveiligde statuslink gekopieerd.');break;
-      case 'downloadContract':{const d=await api({action:'orderContract',...savedOrder()});downloadText('Variana-'+savedOrder().orderId+'.txt',d.text);break;}
+      case 'downloadContract':{const d=await api({action:'orderContract',...savedOrder()});showConfirmationFile('Variana-'+savedOrder().orderId+'.txt',d.text);break;}
       case 'withdraw':html('<section class="card narrow"><h1>Koop ongedaan maken</h1><p>Je herroept bestelling <strong>'+esc(savedOrder().orderId)+'</strong>. Voor nog niet gestart werk wordt de uitvoering geblokkeerd. Als werk al is verricht, of de bedenktijd voorbij is, beoordeelt Variana het verzoek en eventuele kosten persoonlijk.</p><button data-order-action="withdrawConfirm">Herroeping bevestigen</button> <button class="secondary" data-order-action="refresh">Terug naar mijn bestelling</button></section>');break;
       case 'withdrawConfirm':await orderReceipt(await api({action:'orderWithdraw',...savedOrder()}));break;
       case 'ownerLogin':setSession(await api({action:'orderOwnerLogin'}));await ordersAdmin();break;
