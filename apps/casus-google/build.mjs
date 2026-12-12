@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const here=new URL('./',import.meta.url);
+const sources=['Core.gs','Code.gs','OrderPolicy.gs','Orders.gs','OrderHost.gs'];
+const parts=await Promise.all(sources.map(f=>readFile(new URL(f,here),'utf8')));
+await writeFile(new URL('Portal.gs',here),parts.join('\n\n'));
+const template=await readFile(new URL('Page.base.html',here),'utf8');
+const ui=await readFile(new URL('OrderUI.js',here),'utf8');
+if(!template.includes('/* ORDER_UI */'))throw Error('Missing UI insertion point');
+await writeFile(new URL('Page.html',here),template.replace('/* ORDER_UI */',ui));
+console.log('Built Portal.gs and Page.html from modular sources.');
