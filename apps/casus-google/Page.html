@@ -128,7 +128,10 @@ document.addEventListener('click',async e=>{
   }catch(error){message(error.message,true);}finally{if(b.isConnected)b.disabled=false;}
 });
 const originalHome=home;
-home=function(){originalHome();if(boot.ordersAvailable)$('#app').insertAdjacentHTML('beforeend','<section class="card narrow"><h2>Direct een bedrijfsplan bestellen</h2><p>Geen toegangscode? Kies je doelgroep, vul je vraagstuk en factuurgegevens in en geef online opdracht. De factuur volgt achteraf.</p><button data-order-action="begin">Bedrijfsplan bestellen</button></section>');};
+home=function(){
+  originalHome();
+  $('#app').insertAdjacentHTML('afterbegin','<section class="card narrow"><div class="eyebrow">Bestellen zonder toegangscode</div><h1>Bedrijfsplan en blauwdruk</h1><p>Kies je doelgroep, vul je vraagstuk en factuurgegevens in en geef online opdracht. De factuur volgt achteraf.</p><button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Bedrijfsplan bestellen</button>'+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is nog niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
+};
 const originalAdmin=admin;
 admin=async function(){await originalAdmin();$('#app').insertAdjacentHTML('afterbegin','<p><button data-order-action="admin">Online bestellingen en factuurtaken</button></p>');};
 async function restoreOrder(){
