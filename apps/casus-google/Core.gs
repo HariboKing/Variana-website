@@ -29,7 +29,29 @@ class PortalCore_ {
   receipt(v){return {voucherId:v.id,id:v.case.id,state:v.case.state,createdAt:v.case.createdAt};}
   status(voucherId,browser){const v=this.claimed(voucherId,browser);return v.case?this.receipt(v):{voucherId:v.id,state:v.state};}
   prepare(voucherId,browser,requestId,data){this.id(requestId,'req');const input=this.input(data),v=this.claimed(voucherId,browser),payloadHash=this.hash('payload',JSON.stringify(input));if(v.case){if(v.case.requestId===requestId&&!this.eq(v.case.payloadHash,payloadHash))this.fail('Deze aanvraag is eerder met andere gegevens verstuurd. Neem contact op met Variana.');return {fresh:false,receipt:this.receipt(v)};}if(v.state!=='claimed')this.fail('Deze toegangscode is niet beschikbaar.');if(!this.c.live)this.fail('Nieuwe casussen zijn tijdelijk uitgeschakeld. Je code is niet verbruikt.');v.case={id:this.k.id('VAR'),requestId,payloadHash,state:'submitting',createdAt:this.now,updatedAt:this.now,agentId:this.c.agentId,agentVersion:this.c.agentVersion,customerName:input.customerName,customerEmail:input.customerEmail,organisation:input.organisation,title:input.title,sessionId:null};v.description=input.description;v.state='submitting';this.s.saveVoucher(v);const saved=this.s.fullVoucher(v.id);if(!saved||!saved.case||saved.case.requestId!==requestId||saved.case.payloadHash!==payloadHash||saved.description!==input.description)throw Error('reservation_verification_failed');return {fresh:true,voucher:v,receipt:this.receipt(v)};}
-  finish(voucherId,response){const v=this.s.vouchers().find(x=>x.id===voucherId);if(!v||!v.case)throw Error('missing_reservation');if(v.case.state==='started')return this.receipt(v);if(!['submitting','uncertain'].includes(v.case.state))this.fail('Deze aanvraag kan niet worden bevestigd.');const session=response.data&&response.data.id;if(response.status>=200&&response.status<300&&typeof session==='string'&&/^sesn_[A-Za-z0-9]+$/.test(session)){const collision=this.s.vouchers().find(x=>x.id!==v.id&&x.case&&x.case.sessionId===session);if(collision)throw Error('session_already_registered');v.case.state='started';v.case.sessionId=session;v.case.startedAt=this.now;}else{v.case.state=[400,401,403,404,413,422,429].includes(response.status)?'rejected':'uncertain';}v.state=v.case.state;v.case.updatedAt=this.now;v.case.providerRequestId=response.requestId||null;this.s.saveVoucher(v);return this.receipt(v);}
+  finish(voucherId,response){
+    const v=this.s.vouchers().find(x=>x.id===voucherId);if(!v||!v.case)throw Error('missing_reservation');
+    if(v.case.state==='started')return this.receipt(v);
+    if(!['submitting','uncertain'].includes(v.case.state))this.fail('Deze aanvraag kan niet worden bevestigd.');
+    const c=v.case,session=response.data&&response.data.id,error=response.data&&response.data.error;
+    // Keep diagnostics without persisting provider messages that could echo private input.
+    c.providerStatus=Number.isInteger(response.status)?response.status:0;
+    c.providerErrorType=error&&/^[a-z_]{1,60}$/.test(error.type||'')?error.type:null;
+    c.providerFailure=null;
+    if(response.status>=200&&response.status<300&&typeof session==='string'&&/^sesn_[A-Za-z0-9]+$/.test(session)){
+      const collision=this.s.vouchers().find(x=>x.id!==v.id&&x.case&&x.case.sessionId===session);if(collision)throw Error('session_already_registered');
+      c.state='started';c.sessionId=session;c.startedAt=this.now;
+      if(c.creditRecovery){c.creditRecovery.active=false;c.creditRecovery.resolvedAt=this.now;}
+    }else{
+      // Only this explicit pre-execution HTTP rejection is safe to retry automatically.
+      const lowCredit=v.source==='internet'&&!session&&!c.sessionId&&response.status===400&&error&&error.type==='invalid_request_error'&&/^Your credit balance is too low to access the (?:Anthropic|Claude) API(?:[.!]|$)/i.test(String(error.message||'').trim());
+      c.state=lowCredit?'waiting_credit':[400,401,403,404,413,422,429].includes(response.status)?'rejected':'uncertain';
+      c.providerFailure=lowCredit?'insufficient_credit':c.state==='rejected'?'http_rejection':'unconfirmed';
+      if(lowCredit)c.creditRecovery={...(c.creditRecovery||{}),active:true,verified:true,firstRejectedAt:c.creditRecovery&&c.creditRecovery.firstRejectedAt||this.now,nextAttemptAt:this.now+300000};
+      else if(c.creditRecovery)c.creditRecovery.active=false;
+    }
+    v.state=c.state;c.updatedAt=this.now;c.providerRequestId=response.requestId||null;this.s.saveVoucher(v);return this.receipt(v);
+  }
   revoke(token,id,release){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||v.case||!['available','claimed'].includes(v.state))this.fail('Deze code heeft al een aanvraag of is ingetrokken.');v.state=release?'available':'revoked';v.claimHash=null;v.claimUntil=0;this.s.saveVoucher(v);return true;}
   reconcile(token,id,response){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||!v.case||response.status!==200||!response.data||!/^sesn_[A-Za-z0-9]+$/.test(response.data.id||'')||(response.data.metadata||{}).portal_request_id!==v.case.id)this.fail('De bestaande Claude-sessie komt niet overeen met deze aanvraag.');return this.finish(id,response);}
   admin(token){this.actor(token,true);const users=this.s.users().map(u=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));const vouchers=this.s.vouchers().filter(v=>v.source!=='internet');return {users,sales:users.map(u=>({id:u.id,name:u.name,count:vouchers.filter(v=>v.sellerId===u.id&&v.case&&v.case.state==='started').length})),vouchers:vouchers.map(v=>({id:v.id,sellerId:v.sellerId,state:v.state,createdAt:v.createdAt,case:v.case?{id:v.case.id,state:v.case.state,title:v.case.title,customerName:v.case.customerName,customerEmail:v.case.customerEmail,createdAt:v.case.createdAt,sessionId:v.case.sessionId}:null}))};}

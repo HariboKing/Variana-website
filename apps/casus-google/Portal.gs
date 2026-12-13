@@ -29,7 +29,29 @@ class PortalCore_ {
   receipt(v){return {voucherId:v.id,id:v.case.id,state:v.case.state,createdAt:v.case.createdAt};}
   status(voucherId,browser){const v=this.claimed(voucherId,browser);return v.case?this.receipt(v):{voucherId:v.id,state:v.state};}
   prepare(voucherId,browser,requestId,data){this.id(requestId,'req');const input=this.input(data),v=this.claimed(voucherId,browser),payloadHash=this.hash('payload',JSON.stringify(input));if(v.case){if(v.case.requestId===requestId&&!this.eq(v.case.payloadHash,payloadHash))this.fail('Deze aanvraag is eerder met andere gegevens verstuurd. Neem contact op met Variana.');return {fresh:false,receipt:this.receipt(v)};}if(v.state!=='claimed')this.fail('Deze toegangscode is niet beschikbaar.');if(!this.c.live)this.fail('Nieuwe casussen zijn tijdelijk uitgeschakeld. Je code is niet verbruikt.');v.case={id:this.k.id('VAR'),requestId,payloadHash,state:'submitting',createdAt:this.now,updatedAt:this.now,agentId:this.c.agentId,agentVersion:this.c.agentVersion,customerName:input.customerName,customerEmail:input.customerEmail,organisation:input.organisation,title:input.title,sessionId:null};v.description=input.description;v.state='submitting';this.s.saveVoucher(v);const saved=this.s.fullVoucher(v.id);if(!saved||!saved.case||saved.case.requestId!==requestId||saved.case.payloadHash!==payloadHash||saved.description!==input.description)throw Error('reservation_verification_failed');return {fresh:true,voucher:v,receipt:this.receipt(v)};}
-  finish(voucherId,response){const v=this.s.vouchers().find(x=>x.id===voucherId);if(!v||!v.case)throw Error('missing_reservation');if(v.case.state==='started')return this.receipt(v);if(!['submitting','uncertain'].includes(v.case.state))this.fail('Deze aanvraag kan niet worden bevestigd.');const session=response.data&&response.data.id;if(response.status>=200&&response.status<300&&typeof session==='string'&&/^sesn_[A-Za-z0-9]+$/.test(session)){const collision=this.s.vouchers().find(x=>x.id!==v.id&&x.case&&x.case.sessionId===session);if(collision)throw Error('session_already_registered');v.case.state='started';v.case.sessionId=session;v.case.startedAt=this.now;}else{v.case.state=[400,401,403,404,413,422,429].includes(response.status)?'rejected':'uncertain';}v.state=v.case.state;v.case.updatedAt=this.now;v.case.providerRequestId=response.requestId||null;this.s.saveVoucher(v);return this.receipt(v);}
+  finish(voucherId,response){
+    const v=this.s.vouchers().find(x=>x.id===voucherId);if(!v||!v.case)throw Error('missing_reservation');
+    if(v.case.state==='started')return this.receipt(v);
+    if(!['submitting','uncertain'].includes(v.case.state))this.fail('Deze aanvraag kan niet worden bevestigd.');
+    const c=v.case,session=response.data&&response.data.id,error=response.data&&response.data.error;
+    // Keep diagnostics without persisting provider messages that could echo private input.
+    c.providerStatus=Number.isInteger(response.status)?response.status:0;
+    c.providerErrorType=error&&/^[a-z_]{1,60}$/.test(error.type||'')?error.type:null;
+    c.providerFailure=null;
+    if(response.status>=200&&response.status<300&&typeof session==='string'&&/^sesn_[A-Za-z0-9]+$/.test(session)){
+      const collision=this.s.vouchers().find(x=>x.id!==v.id&&x.case&&x.case.sessionId===session);if(collision)throw Error('session_already_registered');
+      c.state='started';c.sessionId=session;c.startedAt=this.now;
+      if(c.creditRecovery){c.creditRecovery.active=false;c.creditRecovery.resolvedAt=this.now;}
+    }else{
+      // Only this explicit pre-execution HTTP rejection is safe to retry automatically.
+      const lowCredit=v.source==='internet'&&!session&&!c.sessionId&&response.status===400&&error&&error.type==='invalid_request_error'&&/^Your credit balance is too low to access the (?:Anthropic|Claude) API(?:[.!]|$)/i.test(String(error.message||'').trim());
+      c.state=lowCredit?'waiting_credit':[400,401,403,404,413,422,429].includes(response.status)?'rejected':'uncertain';
+      c.providerFailure=lowCredit?'insufficient_credit':c.state==='rejected'?'http_rejection':'unconfirmed';
+      if(lowCredit)c.creditRecovery={...(c.creditRecovery||{}),active:true,verified:true,firstRejectedAt:c.creditRecovery&&c.creditRecovery.firstRejectedAt||this.now,nextAttemptAt:this.now+300000};
+      else if(c.creditRecovery)c.creditRecovery.active=false;
+    }
+    v.state=c.state;c.updatedAt=this.now;c.providerRequestId=response.requestId||null;this.s.saveVoucher(v);return this.receipt(v);
+  }
   revoke(token,id,release){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||v.case||!['available','claimed'].includes(v.state))this.fail('Deze code heeft al een aanvraag of is ingetrokken.');v.state=release?'available':'revoked';v.claimHash=null;v.claimUntil=0;this.s.saveVoucher(v);return true;}
   reconcile(token,id,response){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||!v.case||response.status!==200||!response.data||!/^sesn_[A-Za-z0-9]+$/.test(response.data.id||'')||(response.data.metadata||{}).portal_request_id!==v.case.id)this.fail('De bestaande Claude-sessie komt niet overeen met deze aanvraag.');return this.finish(id,response);}
   admin(token){this.actor(token,true);const users=this.s.users().map(u=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));const vouchers=this.s.vouchers().filter(v=>v.source!=='internet');return {users,sales:users.map(u=>({id:u.id,name:u.name,count:vouchers.filter(v=>v.sellerId===u.id&&v.case&&v.case.state==='started').length})),vouchers:vouchers.map(v=>({id:v.id,sellerId:v.sellerId,state:v.state,createdAt:v.createdAt,case:v.case?{id:v.case.id,state:v.case.state,title:v.case.title,customerName:v.case.customerName,customerEmail:v.case.customerEmail,createdAt:v.case.createdAt,sessionId:v.case.sessionId}:null}))};}
@@ -67,7 +89,7 @@ function legacyBoot_(){return lock_(()=>{secret_();let salt=props_().getProperty
 function setup_(data){return lock_(()=>{if(!owner_()||props_().getProperty('INSTALLED')==='true')throw new PortalError_('Deze inrichting is niet beschikbaar.');if(!/^[a-f0-9]{64}$/.test(data.proof||''))throw new PortalError_('Kies een nieuw beheerderswachtwoord.');let registerId=props_().getProperty('REGISTER_ID');if(!registerId){const book=SpreadsheetApp.create('Variana – casus- en verkoopregister');book.getSheets()[0].setName('Gebruikers');book.getSheetByName('Gebruikers').getRange(1,1,1,2).setValues([['ID','Registratie']]);book.insertSheet('Codes').getRange(1,1,1,10).setValues([['ID','Registratie','Vraag 1','Vraag 2','Vraag 3','Vraag 4','Vraag 5','Vraag 6','Vraag 7','Vraag 8']]);book.getSheets().forEach(s=>s.setFrozenRows(1));registerId=book.getId();props_().setProperty('REGISTER_ID',registerId);}const store=new SheetStore_();if(store.users().length)throw new PortalError_('De inrichting bevat al accounts. Laat deze eerst controleren.');const salt=props_().getProperty('SETUP_SALT');store.saveUser({id:id_('usr'),email:'randy@variana.nl',name:'Randy',role:'admin',active:true,salt,passwordHash:hash_('password',data.proof),sessions:[]});store.saveUser({id:id_('usr'),email:'simone@variana.nl',name:'Simone',role:'seller',active:true,salt:id_('salt').slice(5),passwordHash:null,sessions:[]});props_().setProperties({INSTALLED:'true',LIVE:'false',AGENT_VERSION:'9'});return core_().login('randy@variana.nl',data.proof);});}
 function claude_(method,path,body,keyOverride){const key=keyOverride||props_().getProperty('CLAUDE_API_KEY');if(!key)return {status:0,data:null,requestId:null};try{const options={method,headers:{Authorization:'Bearer '+key,'anthropic-version':'2026-10-21','anthropic-beta':'managed-agents-2026-04-01'},contentType:'application/json',muteHttpExceptions:true,followRedirects:false};if(body!==undefined)options.payload=JSON.stringify(body);const response=UrlFetchApp.fetch('https://api.anthropic.com'+path,options);let data=null;try{data=JSON.parse(response.getContentText());}catch(_){}const headers=response.getAllHeaders();return {status:response.getResponseCode(),data,requestId:headers['request-id']||headers['Request-Id']||null};}catch(_){return {status:0,data:null,requestId:null};}}
 function submit_(data){const reserved=lock_(()=>core_().prepare(data.voucherId,data.browser,data.requestId,data.input||{}));return startReserved_(reserved);}
-function startReserved_(reserved){if(!reserved.fresh)return reserved.receipt;const v=reserved.voucher,c=v.case;const response=reserved.test?{status:201,data:{id:'sesn_TEST'+c.id.slice(4)}}:claude_('post','/v1/sessions',{agent:{type:'agent',id:c.agentId,version:c.agentVersion},environment_id:'env_01QH9WHg6xpZEaqVaWR1PRWU',vault_ids:['vlt_011Chr7o3bG2EgHR9LsGv94M'],title:c.title,initial_events:[{type:'user.message',content:[{type:'text',text:v.description}]}],metadata:{portal_request_id:c.id}});return lock_(()=>core_().finish(v.id,response));}
+function startReserved_(reserved){if(!reserved.fresh)return reserved.receipt;const v=reserved.voucher,c=v.case;const response=reserved.test?{status:201,data:{id:'sesn_TEST'+c.id.slice(4)}}:claude_('post','/v1/sessions',{agent:{type:'agent',id:c.agentId,version:c.agentVersion},environment_id:'env_01QH9WHg6xpZEaqVaWR1PRWU',vault_ids:['vlt_011Chr7o3bG2EgHR9LsGv94M'],title:c.title,initial_events:[{type:'user.message',content:[{type:'text',text:v.description}]}],metadata:{portal_request_id:c.id}});return lock_(()=>{const receipt=core_().finish(v.id,response);if(v.source==='internet'&&!reserved.test){if(receipt.state==='waiting_credit')props_().setProperty('ORDER_CLAUDE_CREDIT_HOLD','true');else if(receipt.state==='started')props_().deleteProperty('ORDER_CLAUDE_CREDIT_HOLD');}return receipt;});}
 function settings_(data){lock_(()=>core_().actor(data.token,true));const version=Number(data.version);if(!Number.isInteger(version)||version<1||version>999)throw new PortalError_('Controleer de agentversie.');const supplied=String(data.apiKey||'').trim();if(supplied&&(!/^[!-~]{20,500}$/.test(supplied)||supplied.includes('...')))throw new PortalError_('Voer de volledige API-sleutel in.');const key=supplied||props_().getProperty('CLAUDE_API_KEY');const result=claude_('get','/v1/agents/'+encodeURIComponent(AGENT_ID_)+'?version='+version,undefined,key);if(result.status!==200||!result.data||result.data.id!==AGENT_ID_)throw new PortalError_('De verbinding met deze agentversie is niet bevestigd. De instellingen zijn niet gewijzigd.');return lock_(()=>{core_().actor(data.token,true);if(supplied)props_().setProperty('CLAUDE_API_KEY',supplied);props_().setProperties({AGENT_VERSION:String(version),LIVE:data.live===true?'true':'false'});return {checked:true,version,live:data.live===true};});}
 function rpc(data){if(data&&typeof data.action==='string'&&data.action.startsWith('order'))return orderRpc_(data);try{if(!data||typeof data!=='object'||JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');lock_(publicLimit_);let value;if(data.action==='boot')value=boot_();else if(data.action==='anonymousCheck')value=anonymousCheck_(data.token);else if(data.action==='setup')value=setup_(data);else if(data.action==='submit')value=submit_(data);else if(data.action==='settings')value=settings_(data);else if(data.action==='reconcile'){lock_(()=>core_().actor(data.token,true));if(!/^sesn_[A-Za-z0-9]+$/.test(data.sessionId||''))throw new PortalError_('Controleer het Claude-sessienummer.');const response=claude_('get','/v1/sessions/'+data.sessionId);value=lock_(()=>core_().reconcile(data.token,data.voucherId,response));}else value=lock_(()=>{const p=core_();switch(data.action){case 'loginInfo':return p.loginInfo(data.email);case 'login':return p.login(data.email,data.proof);case 'activate':return p.activate(data.email,data.activation,data.proof);case 'logout':return p.logout(data.token);case 'me':{const u=p.actor(data.token);return {id:u.id,email:u.email,name:u.name,role:u.role};}case 'issue':return p.issue(data.token,data.issueId);case 'voucher':return p.sellerVoucher(data.token,data.voucherId);case 'claim':return p.claim(data.code,data.browser);case 'status':return p.status(data.voucherId,data.browser);case 'admin':return Object.assign(p.admin(data.token),{settings:{version:p.c.agentVersion,live:p.c.live,hasKey:!!props_().getProperty('CLAUDE_API_KEY')}});case 'detail':return p.detail(data.token,data.voucherId);case 'invite':return p.invite(data.token,data.email,data.name);case 'sellerActive':return p.toggleSeller(data.token,data.userId,data.active);case 'revoke':return p.revoke(data.token,data.voucherId,data.release===true);default:throw new PortalError_('Deze functie bestaat niet.');}});return {ok:true,data:value};}catch(error){if(error instanceof PortalError_)return {ok:false,error:error.message};const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bewaar je gegevens en laat Randy deze aanvraag controleren. Referentie: '+ref};}}
 
@@ -258,18 +280,32 @@ class OrderCore_ {
     if(!o.acceptedAt||o.invoice.customerType!=='consumer')this.fail('Deze functie is bestemd voor particuliere bestellingen. Neem voor deze opdracht contact op met Variana.');
     if(o.withdrawal)return this.view(v);
     const ended=this.now>=o.withdrawalEnd||!!o.fulfilledAt&&o.consents.acknowledgeFullPerformance;
-    o.withdrawal={receivedAt:this.now,reference:'W-'+v.id,reviewRequired:ended||!!v.case,workHadStarted:!!v.case,reason:ended?'outside_standard_right':v.case?'work_already_reserved':'within_cooling_off'};
+    const workMayHaveStarted=!!v.case&&!['waiting_credit','rejected'].includes(v.case.state);
+    o.withdrawal={receivedAt:this.now,reference:'W-'+v.id,reviewRequired:ended||workMayHaveStarted,workHadStarted:workMayHaveStarted,reason:ended?'outside_standard_right':workMayHaveStarted?'work_already_reserved':'within_cooling_off'};
     // Every request stops further automatic execution, also when the legal assessment is manual.
-    if(!v.case)v.state='withdrawal_received';
+    if(!workMayHaveStarted)v.state='withdrawal_received';
     o.invoiceTask.state='on_hold';this.event(v,'withdrawal');this.s.saveVoucher(v);
     return this.view(v);
   }
   reserve(id) {
     let v=this.find(id),o=v.order;
     if(!o.acceptedAt||o.withdrawal||o.fulfilledAt||o.startAfter>this.now)return null;
-    if(o.mode==='live'&&!this.ready())return null;
     if(!o.outbox.some(x=>x.type==='confirmation'&&x.state==='accepted'))return null;
-    if(v.case)return {fresh:false,receipt:this.p.receipt(v)}; // never repeat an uncertain POST
+    if(v.case){
+      const c=v.case,recovery=c.creditRecovery;
+      if(c.state!=='waiting_credit'||!recovery||recovery.active!==true)return {fresh:false,receipt:this.p.receipt(v)};
+      if(o.mode!=='live'||!this.p.c.live||recovery.nextAttemptAt>this.now)return null;
+      if(!recovery.verified&&!recovery.authorizedAt)this.fail('Deze hervatting is niet bevestigd.');
+      v=this.s.fullVoucher(v.id);
+      v.case.state='submitting';v.state='submitting';v.case.updatedAt=this.now;
+      v.case.creditRecovery.attempts=(v.case.creditRecovery.attempts||0)+1;
+      v.case.creditRecovery.lastAttemptAt=this.now;
+      this.s.saveVoucher(v);
+      const saved=this.s.fullVoucher(v.id);
+      if(!saved||saved.state!=='submitting'||saved.case.id!==c.id||saved.case.creditRecovery.attempts!==v.case.creditRecovery.attempts||saved.description!==v.description)throw Error('credit_retry_reservation_verification_failed');
+      return {fresh:true,voucher:saved,receipt:this.p.receipt(saved),test:false};
+    }
+    if(o.mode==='live'&&!this.ready())return null;
     v=this.s.fullVoucher(v.id);
     const internalBrowser=this.p.hash('order-internal-claim',v.id);
     v.claimHash=this.p.browser(internalBrowser);v.claimUntil=this.now+3600000;v.state='claimed';this.s.saveVoucher(v);
@@ -313,6 +349,13 @@ class OrderCore_ {
     }else if(data.operation==='fulfilled'){
       if(!v.case||v.case.state!=='started'||o.withdrawal||data.delivered!==true)this.fail('Bevestig dat de volledige dienst werkelijk is uitgevoerd, gecontroleerd en aan de klant is geleverd.');
       o.fulfilledAt=o.fulfilledAt||this.now;
+    }else if(data.operation==='creditRecovery'){
+      if(o.mode!=='live'||!v.case||!o.acceptedAt||o.withdrawal||o.fulfilledAt||data.authorized!==true)this.fail('Bevestig de hervatting van deze bestaande bestelling na controle van het Claude-tegoed.');
+      if(v.case.state==='waiting_credit'&&v.case.creditRecovery&&v.case.creditRecovery.active)return this.view(v);
+      // Legacy records did not retain the HTTP status. An explicit owner action may authorize one verification attempt.
+      if(v.case.state!=='rejected'||v.case.sessionId||v.case.providerStatus!==undefined)this.fail('Deze start kan niet veilig als tegoedwachtrij worden ingesteld.');
+      v.case.creditRecovery={active:true,verified:false,authorizedAt:this.now,authorizedBy:this.p.actor(data.token,true).id,attempts:0,nextAttemptAt:this.now};
+      v.case.state='waiting_credit';v.state='waiting_credit';
     }else this.fail('Deze beheeractie bestaat niet.');
     this.s.saveVoucher(v);return this.view(v);
   }
@@ -346,7 +389,7 @@ function queueHealth_() {
 }
 function orderCore_() {
   const c=orderConfig_();
-  if(c.mode==='live'&&!orderInfrastructure_())c.enabled=false;
+  if(c.mode==='live'&&(!orderInfrastructure_()||props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true'))c.enabled=false;
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
@@ -413,8 +456,9 @@ function processInvoiceQueue_(event) {
       const o=v.order;if(!o.acceptedAt)return false;
       const mail=o.outbox.some(e=>!['accepted','manual_review'].includes(e.state)&&(!e.lastAttempt||now-e.lastAttempt>=120000));
       const start=!v.case&&!o.withdrawal&&o.startAfter<=now&&(o.mode==='test'||p.ready())&&o.outbox.some(e=>e.type==='confirmation'&&e.state==='accepted');
+      const credit=v.case&&v.case.state==='waiting_credit'&&v.case.creditRecovery&&v.case.creditRecovery.active&&v.case.creditRecovery.nextAttemptAt<=now&&o.mode==='live'&&p.p.c.live&&!o.withdrawal&&!o.fulfilledAt;
       const needsStartEvent=v.case&&v.case.state==='started'&&!o.outbox.some(e=>e.type==='started');
-      return mail||start||needsStartEvent;
+      return mail||start||credit||needsStartEvent;
     });
     candidates.sort((a,b)=>(a.order.lastProcessedAt||0)-(b.order.lastProcessedAt||0));
     if(!candidates.length)return null;
@@ -473,7 +517,7 @@ function orderSettings_(data) {
 }
 function orderAdminSettings_(token) {
   core_().actor(token,true);const c=orderConfig_(),policy=new OrderCore_(core_(),c).policy();
-  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:queueHealth_().ready,queueLastOk:queueHealth_().lastOk,available:orderCore_().ready()};
+  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:queueHealth_().ready,queueLastOk:queueHealth_().lastOk,creditHold:props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true',available:orderCore_().ready()};
 }
 function orderRpc_(data) {
   try{
@@ -499,7 +543,7 @@ function orderRpc_(data) {
         case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}
         case 'orderAdmin':return {orders:p.admin(data.token),settings:orderAdminSettings_(data.token)};
         case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,case:v.case};}
-        case 'orderAdminAction':return p.adminAction(data);
+        case 'orderAdminAction':{const result=p.adminAction(data);if(data.operation==='creditRecovery')props_().setProperty('ORDER_CLAUDE_CREDIT_HOLD','true');return result;}
         default:throw new PortalError_('Deze bestelfunctie bestaat niet.');
       }
     });

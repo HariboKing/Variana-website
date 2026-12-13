@@ -4,6 +4,8 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import legacy,{fixture,cryptoAdapter,clone} from './test.mjs';
 
+const creditFailure={status:400,data:{type:'error',error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}},requestId:'req_provider_credit'};
+
 const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
 const ctx=vm.createContext({console,Date,JSON,Intl});new vm.Script(files.join('\n\n')).runInContext(ctx);
 const Orders=vm.runInContext('OrderCore_',ctx),defaults=vm.runInContext('defaultOrderConfig_',ctx);
@@ -195,4 +197,77 @@ test('public trigger entry rejects anonymous invocations even when a caller forg
   const saved=vm.runInContext('processInvoiceQueue_',ctx);let calls=0;ctx.processInvoiceQueue_=()=>calls++;ctx.owner_=()=>false;ctx.PortalError_=Error;
   assert.throws(()=>vm.runInContext('orderQueueTrigger({triggerUid:"123456789012345"})',ctx));assert.equal(calls,0);
   ctx.owner_=()=>true;vm.runInContext('orderQueueTrigger({triggerUid:"123456789012345"})',ctx);assert.equal(calls,1);ctx.processInvoiceQueue_=saved;
+});
+
+test('only an explicit credit-balance rejection queues an online order; other errors never auto-retry',()=>{
+  for(const response of [creditFailure,{status:401,data:creditFailure.data},{status:429,data:creditFailure.data},{status:0,data:creditFailure.data},{status:500,data:creditFailure.data},{status:400,data:{error:{type:'invalid_request_error',message:'Invalid environment'}}},{status:201,data:{}},{status:400,data:{...creditFailure.data,id:'sesn_unexpected'}}]){
+    const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,response);
+    const v=f.store.fullVoucher(r.id);assert.equal(v.case.state==='waiting_credit',response===creditFailure);assert.equal(v.case.providerStatus,response.status);
+    assert.ok(!JSON.stringify(v.case).includes('Please go to Plans'));
+  }
+  const f=setup(),code=f.p.issue(f.admin,cryptoAdapter.id('iss')),opened=f.p.claim(code.code,browser);f.p.prepare(opened.voucherId,browser,cryptoAdapter.id('req'),input);assert.equal(f.p.finish(opened.voucherId,creditFailure).state,'rejected');
+});
+
+test('credit recovery preserves the original order, case, input, price and single invoice task and reserves once',()=>{
+  const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);const first=f.o.reserve(r.id),before=f.store.fullVoucher(r.id);f.p.finish(r.id,creditFailure);
+  assert.equal(f.o.status({orderId:r.id,accessToken:r.accessToken}).state,'waiting_credit');assert.equal(f.o.reserve(r.id),null);
+  f.p.now+=300000;f.o.now=f.p.now;f.c.enabled=false;const retry=f.o.reserve(r.id);assert.equal(retry.fresh,true);assert.equal(retry.voucher.case.id,first.voucher.case.id);assert.equal(retry.voucher.description,input.description);assert.equal(f.o.reserve(r.id).fresh,false);
+  assert.equal(f.store.fullVoucher(r.id).order.invoiceTask.id,before.order.invoiceTask.id);assert.equal(f.store.fullVoucher(r.id).order.acceptedAt,before.order.acceptedAt);assert.equal(f.store.fullVoucher(r.id).order.offer.grossCents,before.order.offer.grossCents);
+  f.p.finish(r.id,{status:201,data:{id:'sesn_recovered'}});f.o.sync(r.id);f.o.sync(r.id);assert.equal(f.store.fullVoucher(r.id).case.creditRecovery.active,false);assert.equal(f.store.fullVoucher(r.id).order.outbox.filter(e=>e.type==='confirmation').length,1);assert.equal(f.store.fullVoucher(r.id).order.outbox.filter(e=>e.type==='started').length,1);assert.equal(f.vouchers.length,1);
+});
+
+test('a failed connection or non-credit rejection after a credit retry stops all automatic retries',()=>{
+  for(const response of [{status:0,data:null},{status:500,data:null},{status:400,data:{error:{type:'invalid_request_error',message:'Invalid agent'}}}]){
+    const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,creditFailure);f.p.now+=300000;f.o.now=f.p.now;f.o.reserve(r.id);f.p.finish(r.id,response);f.p.now+=3600000;f.o.now=f.p.now;
+    assert.equal(f.o.reserve(r.id).fresh,false);assert.equal(f.store.fullVoucher(r.id).case.creditRecovery.active,false);assert.notEqual(f.store.fullVoucher(r.id).case.state,'waiting_credit');
+  }
+});
+
+test('only an admin with explicit authorization can queue an old rejected record without recorded HTTP diagnostics',()=>{
+  const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,{status:400,data:null});
+  const action={token:f.admin,orderId:r.id,operation:'creditRecovery',authorized:true};assert.throws(()=>f.o.adminAction(action));
+  const v=f.store.fullVoucher(r.id);delete v.case.providerStatus;f.store.saveVoucher(v);
+  assert.throws(()=>f.o.adminAction({...action,token:f.seller}));assert.throws(()=>f.o.adminAction({...action,authorized:false}));
+  assert.equal(f.o.adminAction(action).state,'waiting_credit');const saved=f.store.fullVoucher(r.id);assert.equal(saved.case.creditRecovery.verified,false);assert.equal(saved.case.creditRecovery.authorizedBy,f.p.actor(f.admin,true).id);assert.equal(f.o.adminAction(action).state,'waiting_credit');
+  f.config.live=false;assert.equal(f.o.reserve(r.id),null);
+});
+
+test('an uncertain legacy start, an existing session, or withdrawal cannot be placed in the credit queue',()=>{
+  for(const state of ['uncertain','started','rejected']){
+    const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);f.o.reserve(r.id);const v=f.store.fullVoucher(r.id);v.state=state;v.case.state=state;v.case.sessionId=state==='rejected'?'sesn_existing':null;f.store.saveVoucher(v);
+    assert.throws(()=>f.o.adminAction({token:f.admin,orderId:r.id,operation:'creditRecovery',authorized:true}));
+  }
+});
+
+test('the real shared job retries credit-only rejections with the same case metadata and clears the public hold on success',()=>{
+  const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);const properties=new Map(),posts=[],mails=[];
+  const clock=class extends Date {static now(){return f.o.now;}};
+  const host=vm.createContext({console,JSON,Intl,Date:clock,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);
+  host.orderCore_=()=>f.o;host.core_=()=>f.p;host.lock_=fn=>fn();host.props_=()=>({getProperty:k=>properties.get(k)||null,setProperty:(k,v)=>properties.set(k,v),deleteProperty:k=>properties.delete(k)});
+  host.claude_=(method,path,payload)=>{posts.push({method,path,payload:clone(payload)});return posts.length<3?clone(creditFailure):{status:201,data:{id:'sesn_jobRecovered'}};};
+  host.sendOrderMail_=claim=>{mails.push(claim.event.type);return {accepted:true,id:'mail-'+claim.event.type};};
+  vm.runInContext('processInvoiceQueue_()',host);assert.equal(posts.length,1);assert.equal(f.store.fullVoucher(r.id).state,'waiting_credit');assert.equal(properties.get('ORDER_CLAUDE_CREDIT_HOLD'),'true');
+  f.c.enabled=false;vm.runInContext('processInvoiceQueue_()',host);assert.equal(posts.length,1);
+  for(let n=0;n<2;n++){f.p.now+=300000;f.o.now=f.p.now;vm.runInContext('processInvoiceQueue_()',host);}
+  assert.equal(posts.length,3);assert.equal(f.store.fullVoucher(r.id).state,'started');assert.equal(properties.has('ORDER_CLAUDE_CREDIT_HOLD'),false);assert.equal(new Set(posts.map(p=>p.payload.metadata.portal_request_id)).size,1);assert.ok(posts.every(p=>p.payload.initial_events[0].content[0].text===input.description));assert.deepEqual(mails,['started']);
+  vm.runInContext('processInvoiceQueue_()',host);assert.equal(posts.length,3);assert.equal(f.vouchers.length,1);
+});
+
+test('a crash after reserving a credit retry never produces another scheduled POST',()=>{
+  const f=setup(true),r=draft(f);confirm(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,creditFailure);f.p.now+=300000;f.o.now=f.p.now;f.o.reserve(r.id);f.p.now+=3600000;f.o.now=f.p.now;
+  assert.equal(f.o.reserve(r.id).fresh,false);assert.equal(f.store.fullVoucher(r.id).state,'submitting');
+});
+
+test('consumer withdrawal while waiting for credit blocks retries and records that work had not started',()=>{
+  const f=setup(true),r=draft(f,{invoice:{...invoice,customerType:'consumer'}});confirm(f,r,consumerNow);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,creditFailure);
+  const result=f.o.withdraw({orderId:r.id,accessToken:r.accessToken});assert.equal(result.withdrawal.workHadStarted,false);assert.equal(result.withdrawal.reviewRequired,false);f.p.now+=300000;f.o.now=f.p.now;assert.equal(f.o.reserve(r.id),null);assert.equal(f.store.fullVoucher(r.id).order.invoiceTask.state,'on_hold');
+});
+
+test('credit hold temporarily hides public ordering without removing the approved live configuration',()=>{
+  const f=setup(true),now=Date.now(),properties=new Map([['ORDER_CONFIG',JSON.stringify(f.c)],['ORDER_MAIL_API_KEY','synthetic-mail-key'],['ORDER_QUEUE_LAST_OK',String(now)]]);
+  const host=vm.createContext({console,JSON,Intl,Date,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);
+  host.core_=()=>f.p;host.props_=()=>({getProperty:k=>properties.get(k)||null});
+  assert.equal(vm.runInContext('orderCore_().ready()',host),true);properties.set('ORDER_CLAUDE_CREDIT_HOLD','true');assert.equal(vm.runInContext('orderCore_().ready()',host),false);
+  assert.equal(JSON.parse(properties.get('ORDER_CONFIG')).enabled,true);assert.equal(JSON.parse(properties.get('ORDER_CONFIG')).approvedPolicyHash,f.c.approvedPolicyHash);
+  properties.delete('ORDER_CLAUDE_CREDIT_HOLD');assert.equal(vm.runInContext('orderCore_().ready()',host),true);
 });

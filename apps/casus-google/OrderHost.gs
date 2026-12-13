@@ -25,7 +25,7 @@ function queueHealth_() {
 }
 function orderCore_() {
   const c=orderConfig_();
-  if(c.mode==='live'&&!orderInfrastructure_())c.enabled=false;
+  if(c.mode==='live'&&(!orderInfrastructure_()||props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true'))c.enabled=false;
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
@@ -92,8 +92,9 @@ function processInvoiceQueue_(event) {
       const o=v.order;if(!o.acceptedAt)return false;
       const mail=o.outbox.some(e=>!['accepted','manual_review'].includes(e.state)&&(!e.lastAttempt||now-e.lastAttempt>=120000));
       const start=!v.case&&!o.withdrawal&&o.startAfter<=now&&(o.mode==='test'||p.ready())&&o.outbox.some(e=>e.type==='confirmation'&&e.state==='accepted');
+      const credit=v.case&&v.case.state==='waiting_credit'&&v.case.creditRecovery&&v.case.creditRecovery.active&&v.case.creditRecovery.nextAttemptAt<=now&&o.mode==='live'&&p.p.c.live&&!o.withdrawal&&!o.fulfilledAt;
       const needsStartEvent=v.case&&v.case.state==='started'&&!o.outbox.some(e=>e.type==='started');
-      return mail||start||needsStartEvent;
+      return mail||start||credit||needsStartEvent;
     });
     candidates.sort((a,b)=>(a.order.lastProcessedAt||0)-(b.order.lastProcessedAt||0));
     if(!candidates.length)return null;
@@ -152,7 +153,7 @@ function orderSettings_(data) {
 }
 function orderAdminSettings_(token) {
   core_().actor(token,true);const c=orderConfig_(),policy=new OrderCore_(core_(),c).policy();
-  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:queueHealth_().ready,queueLastOk:queueHealth_().lastOk,available:orderCore_().ready()};
+  return {config:c,policy,hasMailKey:!!props_().getProperty('ORDER_MAIL_API_KEY'),triggerReady:queueHealth_().ready,queueLastOk:queueHealth_().lastOk,creditHold:props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true',available:orderCore_().ready()};
 }
 function orderRpc_(data) {
   try{
@@ -178,7 +179,7 @@ function orderRpc_(data) {
         case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}
         case 'orderAdmin':return {orders:p.admin(data.token),settings:orderAdminSettings_(data.token)};
         case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,case:v.case};}
-        case 'orderAdminAction':return p.adminAction(data);
+        case 'orderAdminAction':{const result=p.adminAction(data);if(data.operation==='creditRecovery')props_().setProperty('ORDER_CLAUDE_CREDIT_HOLD','true');return result;}
         default:throw new PortalError_('Deze bestelfunctie bestaat niet.');
       }
     });

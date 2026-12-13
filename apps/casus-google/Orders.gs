@@ -119,18 +119,32 @@ class OrderCore_ {
     if(!o.acceptedAt||o.invoice.customerType!=='consumer')this.fail('Deze functie is bestemd voor particuliere bestellingen. Neem voor deze opdracht contact op met Variana.');
     if(o.withdrawal)return this.view(v);
     const ended=this.now>=o.withdrawalEnd||!!o.fulfilledAt&&o.consents.acknowledgeFullPerformance;
-    o.withdrawal={receivedAt:this.now,reference:'W-'+v.id,reviewRequired:ended||!!v.case,workHadStarted:!!v.case,reason:ended?'outside_standard_right':v.case?'work_already_reserved':'within_cooling_off'};
+    const workMayHaveStarted=!!v.case&&!['waiting_credit','rejected'].includes(v.case.state);
+    o.withdrawal={receivedAt:this.now,reference:'W-'+v.id,reviewRequired:ended||workMayHaveStarted,workHadStarted:workMayHaveStarted,reason:ended?'outside_standard_right':workMayHaveStarted?'work_already_reserved':'within_cooling_off'};
     // Every request stops further automatic execution, also when the legal assessment is manual.
-    if(!v.case)v.state='withdrawal_received';
+    if(!workMayHaveStarted)v.state='withdrawal_received';
     o.invoiceTask.state='on_hold';this.event(v,'withdrawal');this.s.saveVoucher(v);
     return this.view(v);
   }
   reserve(id) {
     let v=this.find(id),o=v.order;
     if(!o.acceptedAt||o.withdrawal||o.fulfilledAt||o.startAfter>this.now)return null;
-    if(o.mode==='live'&&!this.ready())return null;
     if(!o.outbox.some(x=>x.type==='confirmation'&&x.state==='accepted'))return null;
-    if(v.case)return {fresh:false,receipt:this.p.receipt(v)}; // never repeat an uncertain POST
+    if(v.case){
+      const c=v.case,recovery=c.creditRecovery;
+      if(c.state!=='waiting_credit'||!recovery||recovery.active!==true)return {fresh:false,receipt:this.p.receipt(v)};
+      if(o.mode!=='live'||!this.p.c.live||recovery.nextAttemptAt>this.now)return null;
+      if(!recovery.verified&&!recovery.authorizedAt)this.fail('Deze hervatting is niet bevestigd.');
+      v=this.s.fullVoucher(v.id);
+      v.case.state='submitting';v.state='submitting';v.case.updatedAt=this.now;
+      v.case.creditRecovery.attempts=(v.case.creditRecovery.attempts||0)+1;
+      v.case.creditRecovery.lastAttemptAt=this.now;
+      this.s.saveVoucher(v);
+      const saved=this.s.fullVoucher(v.id);
+      if(!saved||saved.state!=='submitting'||saved.case.id!==c.id||saved.case.creditRecovery.attempts!==v.case.creditRecovery.attempts||saved.description!==v.description)throw Error('credit_retry_reservation_verification_failed');
+      return {fresh:true,voucher:saved,receipt:this.p.receipt(saved),test:false};
+    }
+    if(o.mode==='live'&&!this.ready())return null;
     v=this.s.fullVoucher(v.id);
     const internalBrowser=this.p.hash('order-internal-claim',v.id);
     v.claimHash=this.p.browser(internalBrowser);v.claimUntil=this.now+3600000;v.state='claimed';this.s.saveVoucher(v);
@@ -174,6 +188,13 @@ class OrderCore_ {
     }else if(data.operation==='fulfilled'){
       if(!v.case||v.case.state!=='started'||o.withdrawal||data.delivered!==true)this.fail('Bevestig dat de volledige dienst werkelijk is uitgevoerd, gecontroleerd en aan de klant is geleverd.');
       o.fulfilledAt=o.fulfilledAt||this.now;
+    }else if(data.operation==='creditRecovery'){
+      if(o.mode!=='live'||!v.case||!o.acceptedAt||o.withdrawal||o.fulfilledAt||data.authorized!==true)this.fail('Bevestig de hervatting van deze bestaande bestelling na controle van het Claude-tegoed.');
+      if(v.case.state==='waiting_credit'&&v.case.creditRecovery&&v.case.creditRecovery.active)return this.view(v);
+      // Legacy records did not retain the HTTP status. An explicit owner action may authorize one verification attempt.
+      if(v.case.state!=='rejected'||v.case.sessionId||v.case.providerStatus!==undefined)this.fail('Deze start kan niet veilig als tegoedwachtrij worden ingesteld.');
+      v.case.creditRecovery={active:true,verified:false,authorizedAt:this.now,authorizedBy:this.p.actor(data.token,true).id,attempts:0,nextAttemptAt:this.now};
+      v.case.state='waiting_credit';v.state='waiting_credit';
     }else this.fail('Deze beheeractie bestaat niet.');
     this.s.saveVoucher(v);return this.view(v);
   }
