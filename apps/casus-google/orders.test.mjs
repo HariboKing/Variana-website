@@ -263,11 +263,22 @@ test('consumer withdrawal while waiting for credit blocks retries and records th
   const result=f.o.withdraw({orderId:r.id,accessToken:r.accessToken});assert.equal(result.withdrawal.workHadStarted,false);assert.equal(result.withdrawal.reviewRequired,false);f.p.now+=300000;f.o.now=f.p.now;assert.equal(f.o.reserve(r.id),null);assert.equal(f.store.fullVoucher(r.id).order.invoiceTask.state,'on_hold');
 });
 
-test('credit hold temporarily hides public ordering without removing the approved live configuration',()=>{
+test('known credit shortage keeps public ordering available and announces the processing queue',()=>{
   const f=setup(true),now=Date.now(),properties=new Map([['ORDER_CONFIG',JSON.stringify(f.c)],['ORDER_MAIL_API_KEY','synthetic-mail-key'],['ORDER_QUEUE_LAST_OK',String(now)]]);
   const host=vm.createContext({console,JSON,Intl,Date,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);
   host.core_=()=>f.p;host.props_=()=>({getProperty:k=>properties.get(k)||null});
-  assert.equal(vm.runInContext('orderCore_().ready()',host),true);properties.set('ORDER_CLAUDE_CREDIT_HOLD','true');assert.equal(vm.runInContext('orderCore_().ready()',host),false);
+  assert.equal(vm.runInContext('orderCore_().ready()',host),true);properties.set('ORDER_CLAUDE_CREDIT_HOLD','true');assert.equal(vm.runInContext('orderCore_().ready()',host),true);assert.equal(vm.runInContext('orderCore_().catalog(false).processingDelayed',host),true);
   assert.equal(JSON.parse(properties.get('ORDER_CONFIG')).enabled,true);assert.equal(JSON.parse(properties.get('ORDER_CONFIG')).approvedPolicyHash,f.c.approvedPolicyHash);
   properties.delete('ORDER_CLAUDE_CREDIT_HOLD');assert.equal(vm.runInContext('orderCore_().ready()',host),true);
+});
+
+test('a known processing queue requires active customer acceptance and is preserved in the confirmation',()=>{
+  const f=setup(true);f.c.processingDelayed=true;const r=draft(f);assert.equal(r.processingDelayed,true);assert.throws(()=>confirm(f,r));assert.equal(f.store.fullVoucher(r.id).order.acceptedAt,undefined);
+  confirm(f,r,{...business,acknowledgeQueue:true});const v=f.store.fullVoucher(r.id);assert.equal(v.order.processingDelayedAtAcceptance,true);assert.equal(v.order.consents.acknowledgeQueue,true);
+  ctx.queueRecord=v;const first=vm.runInContext('orderContractText_(queueRecord)',ctx);assert.match(first,/wachtrij uitdrukkelijk aanvaard/);
+  f.c.processingDelayed=false;assert.equal(f.o.status({orderId:r.id,accessToken:r.accessToken}).processingDelayed,true);assert.equal(vm.runInContext('orderContractText_(queueRecord)',ctx),first);
+});
+
+test('a queue that appears after the summary cannot be silently accepted by a stale form',()=>{
+  const f=setup(true),r=draft(f);assert.equal(r.processingDelayed,false);f.c.processingDelayed=true;assert.throws(()=>confirm(f,r));assert.equal(f.store.fullVoucher(r.id).order.invoiceTask,null);
 });

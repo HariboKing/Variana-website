@@ -201,7 +201,7 @@ class OrderCore_ {
   }
   catalog(preview,token) {
     const mode=this.access(preview,token),policy=this.policy();
-    return {mode,merchant:this.c.merchant,deliveryHours:this.c.deliveryHours,paymentTermDays:this.c.paymentTermDays,policy,packages:this.c.packages.map(p=>this.offer(p.id))};
+    return {mode,merchant:this.c.merchant,deliveryHours:this.c.deliveryHours,paymentTermDays:this.c.paymentTermDays,processingDelayed:this.c.processingDelayed===true,policy,packages:this.c.packages.map(p=>this.offer(p.id))};
   }
   offer(packageId) {
     const p=this.c.packages.find(x=>x.id===packageId);
@@ -251,17 +251,20 @@ class OrderCore_ {
     if(v.state!=='draft'||o.expiresAt<=this.now||!this.p.eq(data.policyHash,o.policy.hash)||!this.p.eq(o.policy.hash,this.policy().hash))this.fail('De samenvatting is verlopen of aangepast. Controleer een nieuwe samenvatting.');
     const a=data.consents||{},consumer=o.invoice.customerType==='consumer';
     if(a.terms!==true||a.obligation!==true)this.fail('Ga actief akkoord met de voorwaarden en de betalingsverplichting.');
+    if(this.c.processingDelayed===true&&a.acknowledgeQueue!==true)this.fail('De verwerking heeft nu een wachtrij. Controleer je bestelling opnieuw en bevestig dat de uitvoering wacht tot verwerking beschikbaar is.');
     if(!consumer&&(a.authority!==true||a.businessDirect!==true))this.fail('Bevestig je bevoegdheid en de definitieve opdracht tot directe uitvoering.');
     if(consumer&&!['immediate','deferred'].includes(a.startChoice))this.fail('Kies wanneer de uitvoering mag beginnen.');
     if(consumer&&a.startChoice==='immediate'&&(a.requestImmediate!==true||a.acknowledgeCosts!==true||a.acknowledgeFullPerformance!==true))this.fail('Bevestig het verzoek om direct te starten, de informatie over evenredige kosten en het vervallen van het herroepingsrecht na volledige uitvoering.');
     if(o.mode==='live'&&this.all().filter(x=>x.order.mode==='live'&&x.order.acceptedAt&&nlDate_(x.order.acceptedAt)===nlDate_(this.now)).length>=this.c.dailyLimit)this.fail('Er worden vandaag geen nieuwe online opdrachten aangenomen. Neem contact op met Variana. Er is nog geen bestelling geplaatst.');
     v=this.s.fullVoucher(v.id); o=v.order;
     o.acceptedAt=this.now;
+    o.processingDelayedAtAcceptance=this.c.processingDelayed===true;
     o.sender=this.c.mailFrom;
     o.consents={terms:true,obligation:true,authority:!consumer&&a.authority===true,businessDirect:!consumer&&a.businessDirect===true,startChoice:consumer?a.startChoice:'immediate',requestImmediate:consumer&&a.startChoice==='immediate'&&a.requestImmediate===true,acknowledgeCosts:consumer&&a.startChoice==='immediate'&&a.acknowledgeCosts===true,acknowledgeFullPerformance:consumer&&a.startChoice==='immediate'&&a.acknowledgeFullPerformance===true};
     o.withdrawalEnd=consumer?withdrawalEnd_(this.now):null;
     o.startAfter=consumer&&a.startChoice==='deferred'?o.withdrawalEnd:this.now;
     o.invoiceTask={id:'inv_'+v.id,state:o.mode==='test'?'test':'to_invoice',createdAt:this.now,amountCents:o.offer.grossCents,invoiceNumber:null};
+    o.consents.acknowledgeQueue=o.processingDelayedAtAcceptance&&a.acknowledgeQueue===true;
     v.state='order_confirmed'; this.event(v,'confirmation'); this.s.saveVoucher(v);
     const saved=this.s.fullVoucher(v.id);
     if(!saved||saved.order.acceptedAt!==this.now||saved.description!==v.description)throw Error('order_acceptance_verification_failed');
@@ -270,6 +273,7 @@ class OrderCore_ {
   view(v,includeToken=false) {
     const o=v.order;
     const result={id:v.id,mode:o.mode,state:v.state,offer:o.offer,invoice:o.invoice,input:o.input,policy:o.policy,acceptedAt:o.acceptedAt||null,startAfter:o.startAfter||null,withdrawalEnd:o.withdrawalEnd||null,withdrawal:o.withdrawal||null,fulfilledAt:o.fulfilledAt||null,caseId:v.case?v.case.id:null,mail:o.outbox.map(x=>({type:x.type,state:x.state})),invoiceState:o.invoiceTask?o.invoiceTask.state:null,canWithdraw:o.invoice.customerType==='consumer'&&!!o.acceptedAt&&!o.withdrawal};
+    result.processingDelayed=o.acceptedAt?o.processingDelayedAtAcceptance===true:this.c.processingDelayed===true;
     if(includeToken)result.accessToken=this.accessToken(v);
     return result;
   }
@@ -365,7 +369,7 @@ class OrderCore_ {
 function boot_() {
   const boot=legacyBoot_();let available=false;
   if(boot.ready)try{available=orderCore_().ready();}catch(_){console.error('order_configuration_unavailable');}
-  return Object.assign(boot,{ordersAvailable:available,canOwnerLogin:boot.ready&&owner_()});
+  return Object.assign(boot,{ordersAvailable:available,ordersDelayed:props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true',canOwnerLogin:boot.ready&&owner_()});
 }
 function ownerLogin_() {
   return lock_(()=>{
@@ -389,7 +393,8 @@ function queueHealth_() {
 }
 function orderCore_() {
   const c=orderConfig_();
-  if(c.mode==='live'&&(!orderInfrastructure_()||props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true'))c.enabled=false;
+  c.processingDelayed=props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true';
+  if(c.mode==='live'&&!orderInfrastructure_())c.enabled=false;
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
@@ -402,7 +407,7 @@ function orderContractText_(v) {
     'Totaal '+euroText_(p.grossCents)+' inclusief btw. Exclusief btw '+euroText_(p.netCents)+'. Btw (21%) '+euroText_(p.vatCents)+'.',
     'Facturatie achteraf. Betalingstermijn: '+p.paymentTermDays+' kalenderdagen na factuurdatum.',
     'Factuurgegevens:\n'+[b.name,b.company,b.email,b.street,b.postalCode+' '+b.city,'Nederland',b.kvk?'KvK '+b.kvk:'',b.vatId?'Btw-id '+b.vatId:''].filter(Boolean).join('\n'),
-    'Startkeuze: '+(a.startChoice==='immediate'?'directe uitvoering':'na de bedenktijd, niet voor '+new Date(o.startAfter).toISOString())+'. Levertijd: binnen '+p.deliveryHours+' uur na de start.',
+    'Startkeuze: '+(a.startChoice==='immediate'?(o.processingDelayedAtAcceptance?'uitvoering zodra de verwerking weer beschikbaar is (wachtrij uitdrukkelijk aanvaard)':'directe uitvoering'):'na de bedenktijd, niet voor '+new Date(o.startAfter).toISOString()+(o.processingDelayedAtAcceptance?'; eventuele wachtrij uitdrukkelijk aanvaard':''))+'. Levertijd: binnen '+p.deliveryHours+' uur na de start.',
     'Akkoord met voorwaarden en betalingsverplichting: ja.',
     b.customerType==='business'?'Bevoegdheid en definitieve zakelijke opdracht tot directe uitvoering, met uitsluiting van annulering behoudens wettelijke rechten: bevestigd.':'Verzoek om direct te starten: '+(a.requestImmediate?'ja':'nee')+'. Informatie over evenredige kosten bij herroeping: '+(a.acknowledgeCosts?'bevestigd':'uitvoering na bedenktijd')+'. Erkenning verval herroepingsrecht na volledige uitvoering: '+(a.acknowledgeFullPerformance?'ja':'nee')+'.',
     'Oorspronkelijke casus:\n'+o.input.title+'\n\n'+v.description,
@@ -537,7 +542,7 @@ function orderRpc_(data) {
     else if(data.action==='orderMailProof')value=orderMailProof_(data);
     else value=lock_(()=>{
       const p=orderCore_();switch(data.action){
-        case 'orderCatalog':return p.catalog(data.preview,data.token);
+        case 'orderCatalog':return Object.assign(p.catalog(data.preview,data.token),{processingDelayed:props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true'});
         case 'orderDraft':return p.draft(data);
         case 'orderStatus':return p.status(data);
         case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}

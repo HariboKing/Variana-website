@@ -1,7 +1,7 @@
 function boot_() {
   const boot=legacyBoot_();let available=false;
   if(boot.ready)try{available=orderCore_().ready();}catch(_){console.error('order_configuration_unavailable');}
-  return Object.assign(boot,{ordersAvailable:available,canOwnerLogin:boot.ready&&owner_()});
+  return Object.assign(boot,{ordersAvailable:available,ordersDelayed:props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true',canOwnerLogin:boot.ready&&owner_()});
 }
 function ownerLogin_() {
   return lock_(()=>{
@@ -25,7 +25,8 @@ function queueHealth_() {
 }
 function orderCore_() {
   const c=orderConfig_();
-  if(c.mode==='live'&&(!orderInfrastructure_()||props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true'))c.enabled=false;
+  c.processingDelayed=props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true';
+  if(c.mode==='live'&&!orderInfrastructure_())c.enabled=false;
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
@@ -38,7 +39,7 @@ function orderContractText_(v) {
     'Totaal '+euroText_(p.grossCents)+' inclusief btw. Exclusief btw '+euroText_(p.netCents)+'. Btw (21%) '+euroText_(p.vatCents)+'.',
     'Facturatie achteraf. Betalingstermijn: '+p.paymentTermDays+' kalenderdagen na factuurdatum.',
     'Factuurgegevens:\n'+[b.name,b.company,b.email,b.street,b.postalCode+' '+b.city,'Nederland',b.kvk?'KvK '+b.kvk:'',b.vatId?'Btw-id '+b.vatId:''].filter(Boolean).join('\n'),
-    'Startkeuze: '+(a.startChoice==='immediate'?'directe uitvoering':'na de bedenktijd, niet voor '+new Date(o.startAfter).toISOString())+'. Levertijd: binnen '+p.deliveryHours+' uur na de start.',
+    'Startkeuze: '+(a.startChoice==='immediate'?(o.processingDelayedAtAcceptance?'uitvoering zodra de verwerking weer beschikbaar is (wachtrij uitdrukkelijk aanvaard)':'directe uitvoering'):'na de bedenktijd, niet voor '+new Date(o.startAfter).toISOString()+(o.processingDelayedAtAcceptance?'; eventuele wachtrij uitdrukkelijk aanvaard':''))+'. Levertijd: binnen '+p.deliveryHours+' uur na de start.',
     'Akkoord met voorwaarden en betalingsverplichting: ja.',
     b.customerType==='business'?'Bevoegdheid en definitieve zakelijke opdracht tot directe uitvoering, met uitsluiting van annulering behoudens wettelijke rechten: bevestigd.':'Verzoek om direct te starten: '+(a.requestImmediate?'ja':'nee')+'. Informatie over evenredige kosten bij herroeping: '+(a.acknowledgeCosts?'bevestigd':'uitvoering na bedenktijd')+'. Erkenning verval herroepingsrecht na volledige uitvoering: '+(a.acknowledgeFullPerformance?'ja':'nee')+'.',
     'Oorspronkelijke casus:\n'+o.input.title+'\n\n'+v.description,
@@ -173,7 +174,7 @@ function orderRpc_(data) {
     else if(data.action==='orderMailProof')value=orderMailProof_(data);
     else value=lock_(()=>{
       const p=orderCore_();switch(data.action){
-        case 'orderCatalog':return p.catalog(data.preview,data.token);
+        case 'orderCatalog':return Object.assign(p.catalog(data.preview,data.token),{processingDelayed:props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true'});
         case 'orderDraft':return p.draft(data);
         case 'orderStatus':return p.status(data);
         case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}
