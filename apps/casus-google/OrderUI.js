@@ -75,6 +75,8 @@ document.addEventListener('click',async e=>{
     if(b.dataset.orderDetail){await orderAdminDetail(b.dataset.orderDetail);return;}
     switch(b.dataset.orderAction){
       case 'begin':await orderForm(false);break;
+      case 'resumeOrder':await orderReceipt(await api({action:'orderStatus',...savedOrder()}));break;
+      case 'resumeCase':intake(await api({action:'status',voucherId:load('voucher'),browser}));break;
       case 'preview':orderInput=null;await orderForm(true);break;
       case 'admin':await ordersAdmin();break;
       case 'edit':await orderForm(orderPreview);break;
@@ -94,12 +96,13 @@ const originalHome=home;
 home=function(){
   originalHome();
   $('#app').insertAdjacentHTML('afterbegin','<section class="card narrow"><div class="eyebrow">Bestellen zonder toegangscode</div><h1>Bedrijfsplan en blauwdruk</h1><p>Kies je doelgroep, vul je vraagstuk en factuurgegevens in en geef online opdracht. De factuur volgt achteraf.</p><button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Bedrijfsplan bestellen</button>'+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is nog niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
+  if(savedOrder()||load('voucher'))$('#app').insertAdjacentHTML('beforeend','<section class="card narrow"><h2>Eerder begonnen op dit apparaat?</h2><p>Bekijk de status van je eerdere aanvraag of ga verder met je geopende casus.</p><div class="row">'+(savedOrder()?'<button class="secondary" data-order-action="resumeOrder">Vorige bestelling bekijken</button>':'')+(load('voucher')?'<button class="secondary" data-order-action="resumeCase">Eerdere casus openen</button>':'')+'</div></section>');
 };
 const originalAdmin=admin;
 admin=async function(){await originalAdmin();$('#app').insertAdjacentHTML('afterbegin','<p><button data-order-action="admin">Online bestellingen en factuurtaken</button></p>');};
 async function restoreOrder(){
   const location=await new Promise(resolve=>google.script.url.getLocation(resolve)),params=new URLSearchParams(location.hash||'');
-  let link=savedOrder();if(params.has('order')&&params.has('token')){link={orderId:params.get('order'),accessToken:params.get('token')};orderLocation(link.orderId,link.accessToken);}
+  let link=null;if(params.has('order')&&params.has('token')){link={orderId:params.get('order'),accessToken:params.get('token')};orderLocation(link.orderId,link.accessToken);}
   if(!link)return false;
   try{const r=await api({action:'orderStatus',...link});if(!r.acceptedAt)return false;await orderReceipt(r);return true;}catch(error){if(params.has('order')){message(error.message,true);return true;}return false;}
 }
