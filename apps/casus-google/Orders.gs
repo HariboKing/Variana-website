@@ -31,7 +31,7 @@ class OrderCore_ {
   policy() { const policy=orderPolicy_(this.c); return Object.assign(policy,{hash:this.p.hash('order-policy',JSON.stringify(policy))}); }
   ready() {
     const m=this.c.merchant||{};
-    return this.p.c.live===true&&this.c.enabled===true&&this.c.mode==='live'&&m.confirmed===true&&/^NL\d{9}B\d{2}$/.test(m.vat||'')&&!!m.name&&!!m.address&&/^\d{8}$/.test(m.kvk||'')&&this.p.eq(this.c.approvedPolicyHash,this.policy().hash);
+    return (this.c.checkoutVersion===2||this.p.c.live===true)&&this.c.enabled===true&&this.c.mode==='live'&&m.confirmed===true&&/^NL\d{9}B\d{2}$/.test(m.vat||'')&&!!m.name&&!!m.address&&/^\d{8}$/.test(m.kvk||'')&&(this.c.checkoutVersion===2||this.p.eq(this.c.approvedPolicyHash,this.policy().hash));
   }
   access(preview, token) {
     if(preview===true){this.p.actor(token,true);return 'test';}
@@ -99,7 +99,7 @@ class OrderCore_ {
     const a=data.consents||{},consumer=o.invoice.customerType!=='business',newFlow=o.checkoutVersion===2;
     if(newFlow){if(a.termsAndCosts!==true||a.directWaiver!==true)this.fail('Vink beide verklaringen over voorwaarden, kosten, directe uitvoering en afstand van herroeping actief aan.');}
     else if(a.terms!==true||a.obligation!==true)this.fail('Ga actief akkoord met de voorwaarden en de betalingsverplichting.');
-    if(this.c.processingDelayed===true&&a.acknowledgeQueue!==true)this.fail('De verwerking heeft nu een wachtrij. Controleer je bestelling opnieuw en bevestig dat de uitvoering wacht tot verwerking beschikbaar is.');
+    if(!newFlow&&this.c.processingDelayed===true&&a.acknowledgeQueue!==true)this.fail('De verwerking heeft nu een wachtrij. Controleer je bestelling opnieuw en bevestig dat de uitvoering wacht tot verwerking beschikbaar is.');
     if(!newFlow&&!consumer&&(a.authority!==true||a.businessDirect!==true))this.fail('Bevestig je bevoegdheid en de definitieve opdracht tot directe uitvoering.');
     if(!newFlow&&consumer&&!['immediate','deferred'].includes(a.startChoice))this.fail('Kies wanneer de uitvoering mag beginnen.');
     if(!newFlow&&consumer&&a.startChoice==='immediate'&&(a.requestImmediate!==true||a.acknowledgeCosts!==true||a.acknowledgeFullPerformance!==true))this.fail('Bevestig het verzoek om direct te starten, de informatie over evenredige kosten en het vervallen van het herroepingsrecht na volledige uitvoering.');
@@ -114,7 +114,7 @@ class OrderCore_ {
     o.startAfter=!newFlow&&consumer&&a.startChoice==='deferred'?o.withdrawalEnd:this.now;
     o.invoiceTask={id:'inv_'+v.id,state:o.mode==='test'?'test':'to_invoice',createdAt:this.now,amountCents:o.offer.grossCents,invoiceNumber:null};
     o.consents.acknowledgeQueue=o.processingDelayedAtAcceptance&&a.acknowledgeQueue===true;
-    if(newFlow)o.consents.acknowledgeQueue=(o.processingDelayedAtQuote===true||o.processingDelayedAtAcceptance)&&a.acknowledgeQueue===true;
+    if(newFlow)o.consents.acknowledgeQueue=false;
     v.state='order_confirmed'; this.event(v,'confirmation');
     if(newFlow){o.internalNotification={version:1,recipient:'info@variana.nl',subject:o.offer.productId==='specialist'?'Specialistische module besteld':o.offer.productId==='analyses'?'Marktanalyses besteld':'Bedrijfsplan / blauwdruk besteld'};this.event(v,'internal_order');}
     this.s.saveVoucher(v);

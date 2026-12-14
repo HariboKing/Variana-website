@@ -26,7 +26,7 @@ function queueHealth_() {
 function orderCore_() {
   const c=orderConfig_();
   c.processingDelayed=props_().getProperty('ORDER_CLAUDE_CREDIT_HOLD')==='true';
-  if(c.mode==='live'&&!orderInfrastructure_())c.enabled=false;
+  // Availability follows the owner's explicit switch; infrastructure health never turns it off.
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
@@ -144,7 +144,7 @@ function orderSettings_(data) {
     c.mailFrom='Variana <'+c.merchant.email+'>';
     const key=String(data.mailKey||'').trim();if(key&&!/^re_[A-Za-z0-9_\-]{10,250}$/.test(key))p.fail('Controleer de volledige mail-API-sleutel.');
     // Enabling is a separate action against the exact policy hash displayed by the last saved preview.
-    c.enabled=false;c.mode='test';c.approvedPolicyHash='';
+    c.enabled=old.enabled;c.mode=old.mode;c.approvedPolicyHash=old.approvedPolicyHash; // Preserve activation unless explicitly changed by the owner.
     const preview=new OrderCore_(p,c),policy=preview.policy();
     if(data.enable===true){
       if(data.approvePolicy!==true||!p.eq(data.policyHash,policy.hash)||data.companyConfirmed!==true||!c.merchant.vat)p.fail('Bewaar eerst de bedrijfsgegevens, controleer de conceptteksten en geef daarna akkoord op precies die versie.');

@@ -5,7 +5,7 @@ const money=c=>'€ '+(c/100).toLocaleString('nl-NL',{minimumFractionDigits:2,ma
 const dateTime=t=>new Intl.DateTimeFormat('nl-NL',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Amsterdam'}).format(new Date(t));
 const checkField=(name,text,extra='')=>'<label class="field"><input type="checkbox" name="'+name+'" '+extra+'> '+text+'</label>';
 function downloadText(name,text){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-const processingQueueNotice='<p class="notice">Je kunt bestellen. Je bestelling wordt bewaard en start automatisch zodra de verwerking weer beschikbaar is. De levertijd is twee werkdagen (48 uur gerekend op werkdagen) na de daadwerkelijke start. Weekenden en Nederlandse feestdagen tellen niet mee.</p>';
+const processingQueueNotice='';
 let confirmationFileUrl=null;
 function showConfirmationFile(name,text){
   if(confirmationFileUrl)URL.revokeObjectURL(confirmationFileUrl);
@@ -18,11 +18,11 @@ function orderLocation(orderId,accessToken){
   google.script.history.replace({}, {}, 'order='+encodeURIComponent(orderId)+'&token='+encodeURIComponent(accessToken));
 }
 function savedOrder(){try{return JSON.parse(load('order')||'null');}catch{return null;}}
-function orderLabel(s){return ({draft:'samenvatting klaar',order_confirmed:'besteld; start wordt voorbereid',claimed:'start wordt voorbereid',started:'casus gestart',submitting:'start wordt gecontroleerd',uncertain:'startstatus onzeker — niet opnieuw bestellen',rejected:'niet gestart — Variana controleert dit',waiting_credit:'ontvangen — wacht op verwerking',withdrawal_received:'herroepingsverzoek ontvangen'})[s]||s;}
+function orderLabel(s){return ({draft:'samenvatting klaar',order_confirmed:'besteld; start wordt voorbereid',claimed:'start wordt voorbereid',started:'casus gestart',submitting:'start wordt gecontroleerd',uncertain:'startstatus onzeker — niet opnieuw bestellen',rejected:'niet gestart — Variana controleert dit',waiting_credit:'aanvraag ontvangen',withdrawal_received:'herroepingsverzoek ontvangen'})[s]||s;}
 /* CHECKOUT_UI */
 async function orderReceipt(r){
   const pending=['submitting','uncertain','rejected'].includes(r.state);
-  html('<section class="card narrow"><div class="eyebrow">'+(r.mode==='test'?'Proefbestelling · geen kosten':'Bestelstatus')+'</div><h1>'+esc(orderLabel(r.state))+'</h1><p class="code">'+esc(r.id)+'</p><p>'+esc(r.offer.product)+' · '+esc(r.offer.targetGroup)+'<br><strong>'+money(r.offer.netCents)+' exclusief btw</strong> · '+(r.mode==='test'?'geen betaalverplichting':'factuur achteraf')+'</p>'+(r.acceptedAt?'<p>Besteld: '+dateTime(r.acceptedAt)+'<br>Start: '+(r.startAfter>r.acceptedAt?'niet voor '+dateTime(r.startAfter):r.state==='waiting_credit'?'automatisch zodra de verwerking beschikbaar is':'direct na de bevestiging')+'<br>Levertijd: '+deliveryCopy(r.offer)+'.</p>':'')+(r.state==='waiting_credit'?'<p class="notice">Je bestelling is bewaard en staat in de wachtrij. De casus start automatisch zodra de verwerking weer beschikbaar is. Je hoeft niet opnieuw te bestellen. Je ontvangt een bericht zodra de casus is gestart.</p>':'')+(pending?'<p class="notice">Variana controleert deze start. Bestel dezelfde casus niet opnieuw.</p>':'')+(r.caseId?'<p>Casusreferentie: '+esc(r.caseId)+'</p>':'')+(r.withdrawal?'<p class="notice">Herroepingsverzoek ontvangen op '+dateTime(r.withdrawal.receivedAt)+'. Referentie '+esc(r.withdrawal.reference)+'. '+(r.withdrawal.reviewRequired?'Variana beoordeelt het verzoek en eventuele kosten persoonlijk.':'Nog niet gestart werk is geblokkeerd.')+'</p>':'')+'<p>Bewaar je beveiligde statuslink. Deze geeft toegang tot je bestelling. Deel hem alleen met personen die je bestelling mogen bekijken.</p><div class="row"><button data-order-action="refresh">Status vernieuwen</button><button class="secondary" data-view="home">Andere casus starten</button><button class="secondary" data-order-action="copyStatus">Statuslink kopiëren</button>'+(r.acceptedAt?'<button class="secondary" data-order-action="downloadContract">Bestelbevestiging downloaden</button>':'')+'</div>'+(r.canWithdraw?'<p style="margin-top:24px"><button class="plain" data-order-action="withdraw">Koop ongedaan maken</button></p>':'')+'<p style="margin-top:20px">Vragen? <a href="mailto:'+esc(r.policy.contact)+'">'+esc(r.policy.contact)+'</a></p></section>');
+  html('<section class="card narrow"><div class="eyebrow">'+(r.mode==='test'?'Proefbestelling · geen kosten':'Bestelstatus')+'</div><h1>'+esc(orderLabel(r.state))+'</h1><p class="code">'+esc(r.id)+'</p><p>'+esc(r.offer.product)+' · '+esc(r.offer.targetGroup)+'<br><strong>'+money(r.offer.netCents)+' exclusief btw</strong> · '+(r.mode==='test'?'proef':'aanvraag ontvangen')+'</p>'+(r.acceptedAt?'<p>Besteld: '+dateTime(r.acceptedAt)+'<br>Start: '+(r.startAfter>r.acceptedAt?'niet voor '+dateTime(r.startAfter):r.state==='waiting_credit'?'aangevraagd bij indiening':'direct na de bevestiging')+'<br>Levertijd: '+deliveryCopy(r.offer)+'.</p>':'')+(pending?'<p class="notice">Variana controleert deze start. Bestel dezelfde casus niet opnieuw.</p>':'')+(r.caseId?'<p>Casusreferentie: '+esc(r.caseId)+'</p>':'')+(r.withdrawal?'<p class="notice">Herroepingsverzoek ontvangen op '+dateTime(r.withdrawal.receivedAt)+'. Referentie '+esc(r.withdrawal.reference)+'. '+(r.withdrawal.reviewRequired?'Variana beoordeelt het verzoek en eventuele kosten persoonlijk.':'Nog niet gestart werk is geblokkeerd.')+'</p>':'')+'<p>Bewaar je beveiligde statuslink. Deze geeft toegang tot je bestelling. Deel hem alleen met personen die je bestelling mogen bekijken.</p><div class="row"><button data-order-action="refresh">Status vernieuwen</button><button class="secondary" data-view="home">Andere casus starten</button><button class="secondary" data-order-action="copyStatus">Statuslink kopiëren</button>'+(r.acceptedAt?'<button class="secondary" data-order-action="downloadContract">Bestelbevestiging downloaden</button>':'')+'</div>'+(r.canWithdraw?'<p style="margin-top:24px"><button class="plain" data-order-action="withdraw">Koop ongedaan maken</button></p>':'')+'<p style="margin-top:20px">Vragen? <a href="mailto:'+esc(r.policy.contact)+'">'+esc(r.policy.contact)+'</a></p></section>');
 }
 async function ordersAdmin(){
   const data=await api({action:'orderAdmin',token}),c=data.settings.config,s=data.settings;
@@ -48,9 +48,9 @@ document.addEventListener('submit',async e=>{
   const f=new FormData(form),action=form.dataset.orderForm;
   try{
     if(action==='audience'){
-      const id=f.get('packageId');if(!orderCatalog.audiences.some(a=>a.id===id))throw Error('Kies je doelgroep.');checkoutChoice.packageId=id;orderSubmission=uid('sub');orderProducts();
+      const id=f.get('packageId');if(!orderCatalog.audiences.some(a=>a.id===id))throw Error('Kies de aanvraagcomplexiteit.');checkoutChoice.packageId=id;orderSubmission=uid('sub');orderProducts();
     }else if(action==='product'){
-      checkoutChoice.productId=f.get('productId');checkoutChoice.moduleType=f.get('moduleType')||null;checkoutChoice.moduleName=checkoutChoice.moduleType==='other'?String(f.get('moduleName')||'').trim():null;orderSubmission=uid('sub');orderConcept();
+      checkoutChoice.productId=f.get('productId');checkoutChoice.moduleType=checkoutChoice.productId==='specialist'?'other':null;checkoutChoice.moduleName=checkoutChoice.productId==='specialist'?'Specifieke vraag':null;orderSubmission=uid('sub');orderConcept();
     }else if(action==='concept'){
       orderConceptInput=Object.fromEntries(f);orderSubmission=uid('sub');orderDetails();
     }else if(action==='draft'){
@@ -84,8 +84,8 @@ document.addEventListener('click',async e=>{
       case 'edit':orderSubmission=uid('sub');orderDetails();break;
       case 'editConcept':orderSubmission=uid('sub');orderConcept();break;
       case 'backConcept':rememberOrderDetails();orderConcept();break;
-      case 'backAudience':rememberOrderConcept();rememberOrderDetails();orderAudience();break;
-      case 'backProducts':rememberOrderConcept();rememberOrderDetails();orderSubmission=uid('sub');orderProducts();break;
+      case 'backAudience':rememberCheckoutChoices();orderAudience();break;
+      case 'backProducts':rememberCheckoutChoices();orderSubmission=uid('sub');orderProducts();break;
       case 'viewTerms':showOrderPolicy('terms');break;
       case 'viewPrivacy':showOrderPolicy('privacy');break;
       case 'downloadPolicy':downloadText('Variana-voorwaarden.txt',orderDraft.policy.terms+'\n\n'+orderDraft.policy.privacy);break;
@@ -104,7 +104,7 @@ const originalHome=home;
 home=function(){
   originalHome();
   $('#app').insertAdjacentHTML('afterbegin','<section class="portal-intro"><div class="eyebrow">Van vraag naar uitwerking</div><h1>Start je Variana-casus.</h1><p>Laat je vraag uitwerken of gebruik je persoonlijke toegangscode.</p></section>');
-  $('.portal-intro').insertAdjacentHTML('afterend','<section class="card narrow order-entry"><div class="eyebrow">Bestellen zonder toegangscode</div><h2>Kies je uitwerking</h2><p>Kies je doelgroep en neem een marktanalyses-pakket, bedrijfsplan / blauwdruk of specialistische module af. De factuur volgt achteraf.</p><button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Direct afnemen</button>'+(boot.ordersDelayed?processingQueueNotice:'')+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is tijdelijk niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
+  $('.portal-intro').insertAdjacentHTML('afterend','<section class="card narrow order-entry"><div class="eyebrow">Bestellen zonder toegangscode</div><h2>Kies je uitwerking</h2><p>Kies de complexiteit en uitwerking van je aanvraag, of dien een specifieke vraag in.</p><button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Direct afnemen</button>'+(boot.ordersDelayed?processingQueueNotice:'')+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is tijdelijk niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
   if(savedOrder()||load('voucher'))$('#app').insertAdjacentHTML('beforeend','<section class="card narrow recent-case"><h2>Eerder begonnen op dit apparaat?</h2><p>Bekijk de status van je eerdere aanvraag of ga verder met je geopende casus.</p><div class="row">'+(savedOrder()?'<button class="secondary" data-order-action="resumeOrder">Vorige bestelling bekijken</button>':'')+(load('voucher')?'<button class="secondary" data-order-action="resumeCase">Eerdere casus openen</button>':'')+'</div></section>');
 };
 const originalAdmin=admin;

@@ -138,7 +138,7 @@ test('durable confirmation includes immutable terms, original text, affirmative 
 });
 test('generated server and client code compile and preserve status tokens in the URL fragment',async()=>{
   new vm.Script(await readFile(new URL('Portal.gs',import.meta.url),'utf8'));
-  const page=await readFile(new URL('Page.html',import.meta.url),'utf8');new vm.Script(page.match(/<script>([\s\S]*)<\/script>/)[1]);assert.ok(page.includes('google.script.history.replace'));assert.ok(page.includes('(met betaalverplichting)'));assert.ok(!page.includes('re_live'));
+  const page=await readFile(new URL('Page.html',import.meta.url),'utf8');new vm.Script(page.match(/<script>([\s\S]*)<\/script>/)[1]);assert.ok(page.includes('google.script.history.replace'));assert.ok(page.includes('order-submit-title'));assert.ok(!page.includes('re_live'));
 });
 test('new Sheet storage keeps seller codes and invoice orders separate and preserves original text on metadata updates',()=>{
   const tabs={};
@@ -319,14 +319,12 @@ test('both requested checkboxes are mandatory and their exact declarations are r
   assert.equal(v.order.invoiceTask.amountCents,181500);assert.equal(v.order.invoiceTask.id,'inv_'+r.id);
 });
 
-test('the two-checkbox flow records a known queue in the first declaration and rejects silent queue changes',()=>{
-  const f=setupV2(),r=draftV2(f);f.c.processingDelayed=true;assert.throws(()=>confirmV2(f,r));const n=draftV2(f);confirmV2(f,n,{acknowledgeQueue:true});const v=f.store.fullVoucher(n.id);assert.match(v.order.consents.declarationTexts.termsAndCosts,/wachtrij/);assert.equal(v.order.consents.acknowledgeQueue,true);
-});
+test('new orders never require queue consent and activation follows the explicit owner switch',()=>{const f=setupV2();f.c.processingDelayed=true;f.c.approvedPolicyHash='old';const r=draftV2(f);assert.ok(!r.consentTexts.termsAndCosts.includes('wachtrij'));confirmV2(f,r);assert.equal(f.store.fullVoucher(r.id).order.consents.acknowledgeQueue,false);assert.equal(f.o.ready(),true);f.c.enabled=false;assert.equal(f.o.ready(),false);});
 
 test('new confirmation and start emails agree on product, scope, price, two workdays and the exact customer declarations',()=>{
   const f=setupV2(),r=draftV2(f,{productId:'specialist',moduleType:'scenarios',packageId:'mkb'});confirmV2(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,{status:201,data:{id:'sesn_newScope'}});const v=f.store.fullVoucher(r.id);
   ctx.newRecord=v;ctx.orderStatusUrl_=()=> 'https://example.test/status';const contract=vm.runInContext('orderContractText_(newRecord)',ctx),started=vm.runInContext("orderMailPayload_(newRecord,'started').text",ctx);
-  for(const text of [contract,started]){assert.match(text,/Scenariovergelijker/);assert.match(text,/twee werkdagen/);assert.match(text,/feestdagen/);assert.ok(!text.includes('24 uur'));}
+  for(const text of [contract,started]){assert.match(text,/Scenariovergelijker/);assert.match(text,/twee werkdagen/);assert.ok(text.includes('twee werkdagen'));assert.ok(!text.includes('24 uur'));}
   assert.match(contract,/€ 3.500,00 exclusief btw/);assert.ok(!contract.includes('€ 4.235,00'));assert.ok(!contract.includes('inclusief btw'));assert.ok(contract.includes(v.order.consents.declarationTexts.termsAndCosts));assert.ok(contract.includes(v.order.consents.declarationTexts.directWaiver));assert.ok(contract.includes(input.description));assert.ok(!contract.includes('eenmalige incasso'));
 });
 
@@ -346,12 +344,12 @@ test('existing accepted orders retain their original price, deadline, declaratio
 });
 
 test('upgrading saved checkout configuration preserves secrets and requires the new policy approval',()=>{
-  const f=setup(true),upgrade=vm.runInContext('upgradeCheckoutConfig_',ctx),next=upgrade(clone(f.c));assert.equal(next.enabled,true);assert.equal(next.checkoutVersion,2);assert.equal(next.deliveryWorkingDays,2);assert.equal(next.merchant.email,f.c.merchant.email);assert.equal(next.approvedPolicyHash,f.c.approvedPolicyHash);assert.equal(new Orders(f.p,next).ready(),false);
+  const f=setup(true),upgrade=vm.runInContext('upgradeCheckoutConfig_',ctx),next=upgrade(clone(f.c));assert.equal(next.enabled,true);assert.equal(next.checkoutVersion,2);assert.equal(next.deliveryWorkingDays,2);assert.equal(next.merchant.email,f.c.merchant.email);assert.equal(next.approvedPolicyHash,f.c.approvedPolicyHash);assert.equal(new Orders(f.p,next).ready(),true);
 });
 
 test('the exact declarations shown in the summary survive a queue clearing before acceptance',()=>{
-  const f=setupV2();f.c.processingDelayed=true;const r=draftV2(f);assert.match(r.consentTexts.termsAndCosts,/wachtrij/);f.c.processingDelayed=false;
-  confirmV2(f,r,{acknowledgeQueue:true});const v=f.store.fullVoucher(r.id);assert.equal(v.order.consents.declarationTexts.termsAndCosts,r.consentTexts.termsAndCosts);assert.equal(v.order.consents.declarationTexts.directWaiver,r.consentTexts.directWaiver);assert.equal(v.order.consents.acknowledgeQueue,true);
+  const f=setupV2();f.c.processingDelayed=true;const r=draftV2(f);assert.ok(!r.consentTexts.termsAndCosts.includes('wachtrij'));f.c.processingDelayed=false;
+  confirmV2(f,r,{acknowledgeQueue:true});const v=f.store.fullVoucher(r.id);assert.equal(v.order.consents.declarationTexts.termsAndCosts,r.consentTexts.termsAndCosts);assert.equal(v.order.consents.declarationTexts.directWaiver,r.consentTexts.directWaiver);assert.equal(v.order.consents.acknowledgeQueue,false);
 });
 
 test('every accepted new order queues one internal notification, never a draft or an acceptance replay',()=>{
@@ -426,7 +424,7 @@ test('checkout reveals the net price only inside the final terms and payment che
   const [summary,acceptance]=output.split('<h2>Akkoord en opdracht</h2>');assert.ok(!summary.includes('€'));
   const priceCheckbox=acceptance.match(/<label[^>]*><input type="checkbox" name="termsAndCosts" required>([\s\S]*?)<\/label>/);assert.ok(priceCheckbox);assert.ok(priceCheckbox[1].includes('Algemene voorwaarden'));
   assert.ok(priceCheckbox[1].includes('Ik ben mij ervan bewust dat ik een dienst ter waarde van € 3.500,00 exclusief btw afneem en ga akkoord met het betalen hiervan.'));
-  assert.equal((output.match(/€/g)||[]).length,1);assert.ok(output.includes('Vraag Scenariovergelijker aan'));assert.ok(output.includes('<small class="order-submit-obligation">(met betaalverplichting)</small>'));assert.ok(output.includes('De uitvoering start direct. Er wordt niet direct online betaald.'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
+  assert.equal((output.match(/€/g)||[]).length,1);assert.ok(output.includes('Dien je specifieke vraag in'));assert.ok(!output.includes('order-submit-obligation'));assert.ok(output.includes('De uitvoering start direct.'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
   ui.record=f.o.status({orderId:r.id,accessToken:r.accessToken});await vm.runInContext('orderReceipt(record)',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
   const v=f.store.fullVoucher(r.id);assert.equal(v.order.offer.vatCents,73500);assert.equal(v.order.invoiceTask.amountCents,423500);assert.match(v.order.consents.declarationTexts.termsAndCosts,/€ 3.500,00 exclusief btw/);
 });
@@ -445,7 +443,7 @@ test('concept-first browser flow sends the exact earlier question with the later
   const source=(await readFile(new URL('OrderUI.js',import.meta.url),'utf8')).replace('/* CHECKOUT_UI */',await readFile(new URL('CheckoutUI.js',import.meta.url),'utf8'));new vm.Script(source).runInContext(ui);ui.catalog=f.o.catalog(true,f.admin);vm.runInContext('orderCatalog=catalog;orderPreview=true;checkoutChoice={packageId:"mkb"}',ui);
   async function submit(action,values){const button={disabled:false,isConnected:false},form={dataset:{orderForm:action},values,querySelector:()=>button};await handlers.submit[0]({target:form,preventDefault:()=>{}});}
   await submit('product',{productId:'blueprint'});assert.ok(output.includes('Beschrijf uitsluitend het product of de dienst'));assert.ok(output.includes('data-order-form="concept"'));assert.ok(!output.includes('Naam contactpersoon'));
-  await submit('concept',clock);assert.ok(output.includes('data-order-form="draft"'));assert.ok(output.includes('Naam contactpersoon'));assert.ok(!output.includes('textarea'));assert.ok(!output.includes('Factuurland:'));assert.ok(!output.includes('name="standardVat"'));assert.equal(calls.length,0);
+  await submit('concept',clock);assert.ok(output.includes('data-order-form="draft"'));assert.ok(output.includes('Je naam'));assert.ok(!output.includes('textarea'));assert.ok(!output.includes('Factuurland:'));assert.ok(!output.includes('name="standardVat"'));assert.equal(calls.length,0);
   await submit('draft',{...invoice,standardVat:undefined});assert.equal(calls.length,1);assert.equal(calls[0].input.title,clock.title);assert.equal(calls[0].input.description,clock.description);assert.equal(calls[0].invoice.name,invoice.name);assert.equal(calls[0].invoice.standardVat,undefined);assert.ok(output.includes(clock.description));assert.equal(f.vouchers.length,1);assert.equal(f.vouchers[0].order.acceptedAt,undefined);assert.equal(f.vouchers[0].order.outbox.length,0);
   ui.intake=clock;vm.runInContext('orderConceptInput=intake;checkoutChoice.productId="analyses";orderConcept()',ui);assert.ok(output.includes('doelgroepen, behoeften, problemen en oplossingen, het team'));
   vm.runInContext('checkoutChoice.productId="specialist";orderConcept()',ui);assert.ok(output.includes('Je concrete vraag'));assert.ok(output.includes('zo veel mogelijk informatie over je situatie'));

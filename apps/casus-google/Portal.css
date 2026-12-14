@@ -168,3 +168,12 @@ dialog form { margin:24px 0; }
   dialog { padding:22px 18px; }
 }
 @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
+
+.checkout-steps button { padding:3px 0; min-height:28px; background:transparent; color:inherit; border:0; text-decoration:underline; font-size:13px; }
+.compact-details { padding:22px; }
+.compact-details h1 { font-size:28px; margin-bottom:12px; }
+.compact-details .eyebrow { margin-bottom:8px; }
+.compact-details .grid { gap:8px 18px; }
+.compact-details .field { margin-bottom:9px; }
+.compact-details input { min-height:40px; margin-top:4px; padding:8px 11px; }
+.optional-company { padding:12px; }

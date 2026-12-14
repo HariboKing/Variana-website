@@ -40,3 +40,9 @@ Iedere nieuwe definitieve bestelling krijgt daarnaast één interne bestelmail a
 De interne mail is een eigen duurzaam outbox-event met dezelfde lease, Resend-idempotentiesleutel en payloadcontrole als de bestaande klantmails. Een tijdelijke verzendfout wordt via de gedeelde vijfminutentaak hervat zonder de klantbevestiging of Claude-start te herhalen. Permanente fouten en pogingen buiten het veilige herhaalvenster worden zichtbaar als `manual_review` in het beheer. Een mailstoring blokkeert de aanvaarde onderzoeksopdracht niet. De afgeschermde proefbestelling gebruikt voor alle drie de mailtypen uitsluitend een stub. Reeds aanvaarde bestellingen krijgen niet achteraf een nieuwe mail of aangepaste bevestiging.
 
 `Checkout.gs` bevat de catalogus, prijsberekening, verklaringsteksten en nieuwe bevestiging. `CheckoutUI.js` bevat de vier stappen. De build combineert die met de bestaande modules. Een nieuwe beleidsgoedkeuring is nodig voordat de nieuwe afneemroute live kan worden gebruikt; de bestaande beheerder doet dit via hetzelfde beveiligde beheerformulier.
+
+## Aanpassing navigatie en klantteksten
+
+Vaste afspraak: niets uitschakelen zonder expliciete opdracht van Randy (zie USER-PREFERENCES.md). De openbare route volgt de expliciete activeringsinstelling; achtergrondgezondheid en een gewijzigde teksthash schakelen deze niet uit. Verwerking blijft tegen dubbele starts beschermd.
+
+Eerdere stappen zijn bovenaan aanklikbaar en bewaren ook nog niet verstuurde invoer. Aanvraagcomplexiteit vervangt doelgroep als aanduiding voor de complexiteitskeuze. De derde productkeuze heet Dien een specifieke vraag in, zonder extra modulekeuzelijst. De compacte gegevenspagina heet Naar wie kunnen we het opsturen?; optionele organisatiegegevens zijn ingeklapt. Betalingsinformatie staat tijdens de aanvraag alleen in de akkoordverklaring; wachtrijmeldingen staan niet meer in de klantflow.
