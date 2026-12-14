@@ -53,6 +53,7 @@ function orderStatusUrl_(v) {
 }
 function orderMailPayload_(v,type) {
   const o=v.order,base={from:o.sender,to:[o.invoice.email]};
+  if(type==='internal_order')return checkoutInternalMail_(v);
   if(type==='started'&&o.checkoutVersion===2)return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nDoelgroep: '+o.offer.targetGroup+'\nUitwerking: '+o.offer.product+'\nScope: '+o.offer.scope.join('; ')+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering '+checkoutDeliveryText_(o.offer)+'. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus:\n'+orderStatusUrl_(v)});
   if(type==='confirmation')return Object.assign(base,{subject:'Variana — bestelbevestiging '+v.id,text:orderContractText_(v)+'\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
   if(type==='started')return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering binnen '+o.offer.deliveryHours+' uur na de start. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
@@ -81,10 +82,11 @@ function processOrderMail_(id,type) {
 function processOneOrder_(id) {
   // Only short acceptance/start work; Claude's research does not run inside this execution.
   processOrderMail_(id,'confirmation');
+  processOrderMail_(id,'internal_order');
   const reservation=lock_(()=>orderCore_().reserve(id));
   if(reservation)startReserved_(reservation);
   lock_(()=>orderCore_().sync(id));
-  const pending=lock_(()=>orderCore_().find(id).order.outbox.filter(e=>e.type!=='confirmation'&&!['accepted','manual_review'].includes(e.state)).map(e=>e.type));
+  const pending=lock_(()=>orderCore_().find(id).order.outbox.filter(e=>!['confirmation','internal_order'].includes(e.type)&&!['accepted','manual_review'].includes(e.state)).map(e=>e.type));
   for(const type of pending)processOrderMail_(id,type);
 }
 function processInvoiceQueue_(event) {
@@ -181,7 +183,7 @@ function orderRpc_(data) {
         case 'orderStatus':return p.status(data);
         case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}
         case 'orderAdmin':return {orders:p.admin(data.token),settings:orderAdminSettings_(data.token)};
-        case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,case:v.case};}
+        case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,internalNotification:v.order.internalNotification?checkoutInternalMail_(v):null,case:v.case};}
         case 'orderAdminAction':{const result=p.adminAction(data);if(data.operation==='creditRecovery')props_().setProperty('ORDER_CLAUDE_CREDIT_HOLD','true');return result;}
         default:throw new PortalError_('Deze bestelfunctie bestaat niet.');
       }

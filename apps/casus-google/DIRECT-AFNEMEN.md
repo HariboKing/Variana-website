@@ -4,7 +4,7 @@ Route: Direct afnemen → doelgroep → uitwerking → gegevens → akkoord en b
 
 ## Vast bevestigde tarieven
 
-Alle bedragen exclusief 21% btw, per losse opdracht. Betaling achteraf per factuur, termijn veertien kalenderdagen. Geen online betaling of incasso.
+Alle bedragen exclusief 21% btw, per losse opdracht. Productkeuze, gegevenspagina, samenvatting, definitieve bestelknop, akkoordtekst, bestelstatus en nieuwe klantbevestigingen tonen uitsluitend het bedrag exclusief btw. De server bewaart de btw en het bedrag inclusief btw voor de latere factuurtaak. Betaling achteraf per factuur, termijn veertien kalenderdagen. Geen online betaling of incasso.
 
 | Doelgroep | Marktanalyses | Bedrijfsplan / blauwdruk | Specialistische module |
 | --- | ---: | ---: | ---: |
@@ -27,6 +27,10 @@ De link Algemene voorwaarden opent de huidige daadwerkelijk beschikbare bestelvo
 
 Nieuwe orders vermelden twee werkdagen na de daadwerkelijke start: 48 uur gerekend op werkdagen, exclusief weekenden en Nederlandse feestdagen. De samenvatting, bestelstatus, duurzame bestelbevestiging en startmail gebruiken dezelfde opgeslagen prijs, doelgroep, product, scope en termijn. Reeds aanvaarde orders worden niet achteraf gewijzigd; hun oorspronkelijke mailinhoud blijft onveranderd voor verzend-idempotentie.
 
-Nieuwe Claude-starts ontvangen de gekozen uitwerking en scope als aparte tekstcontext. De oorspronkelijke klantvraag blijft exact bewaard en wordt ongewijzigd in een eigen tekstblok verzonden. De bestaande agentversie, credential vault, omgeving en bescherming tegen dubbele starts blijven behouden. De tegoedwachtrij blijft bestaan.
+Nieuwe Claude-starts genereren altijd het volledige bedrijfsplan / de blauwdruk. De gekozen klantuitwerking en scope worden als aandachtspunten meegestuurd, met de expliciete opdracht geen afzonderlijke specialistische module te genereren. Variana werkt specialistische opdrachten handmatig af vanuit de blauwdruk. Deze interne werkwijze staat niet in de klantbevestiging. De oorspronkelijke klantvraag blijft exact bewaard en wordt ongewijzigd in een eigen tekstblok verzonden. De bestaande agentversie, credential vault, omgeving en bescherming tegen dubbele starts blijven behouden. De tegoedwachtrij blijft bestaan. Dit geldt ook voor een nog niet gestarte aanvraag met een oudere onderzoekscontext; een onzekere start wordt niet opnieuw gestart.
+
+Iedere nieuwe definitieve bestelling krijgt daarnaast één interne bestelmail aan **info@variana.nl**. Bij een specialistische opdracht luidt het onderwerp exact **Specialistische module besteld**; de andere onderwerpen zijn **Marktanalyses besteld** en **Bedrijfsplan / blauwdruk besteld**. De interne mail bevat doelgroep, product, modulekeuze, scope, prijs exclusief btw, alle contact- en factuurvelden, volledige oorspronkelijke casus en exacte klantakkoorden. Alleen het bestaande beheer kan deze interne mail vooraf/in de registratie bekijken.
+
+De interne mail is een eigen duurzaam outbox-event met dezelfde lease, Resend-idempotentiesleutel en payloadcontrole als de bestaande klantmails. Een tijdelijke verzendfout wordt via de gedeelde vijfminutentaak hervat zonder de klantbevestiging of Claude-start te herhalen. Permanente fouten en pogingen buiten het veilige herhaalvenster worden zichtbaar als `manual_review` in het beheer. Een mailstoring blokkeert de aanvaarde onderzoeksopdracht niet. De afgeschermde proefbestelling gebruikt voor alle drie de mailtypen uitsluitend een stub. Reeds aanvaarde bestellingen krijgen niet achteraf een nieuwe mail of aangepaste bevestiging.
 
 `Checkout.gs` bevat de catalogus, prijsberekening, verklaringsteksten en nieuwe bevestiging. `CheckoutUI.js` bevat de vier stappen. De build combineert die met de bestaande modules. Een nieuwe beleidsgoedkeuring is nodig voordat de nieuwe afneemroute live kan worden gebruikt; de bestaande beheerder doet dit via hetzelfde beveiligde beheerformulier.

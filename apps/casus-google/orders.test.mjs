@@ -327,13 +327,13 @@ test('new confirmation and start emails agree on product, scope, price, two work
   const f=setupV2(),r=draftV2(f,{productId:'specialist',moduleType:'scenarios',packageId:'mkb'});confirmV2(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,{status:201,data:{id:'sesn_newScope'}});const v=f.store.fullVoucher(r.id);
   ctx.newRecord=v;ctx.orderStatusUrl_=()=> 'https://example.test/status';const contract=vm.runInContext('orderContractText_(newRecord)',ctx),started=vm.runInContext("orderMailPayload_(newRecord,'started').text",ctx);
   for(const text of [contract,started]){assert.match(text,/Scenariovergelijker/);assert.match(text,/twee werkdagen/);assert.match(text,/feestdagen/);assert.ok(!text.includes('24 uur'));}
-  assert.match(contract,/€ 4.235,00/);assert.ok(contract.includes(v.order.consents.declarationTexts.termsAndCosts));assert.ok(contract.includes(v.order.consents.declarationTexts.directWaiver));assert.ok(contract.includes(input.description));assert.ok(!contract.includes('eenmalige incasso'));
+  assert.match(contract,/€ 3.500,00 exclusief btw/);assert.ok(!contract.includes('€ 4.235,00'));assert.ok(!contract.includes('inclusief btw'));assert.ok(contract.includes(v.order.consents.declarationTexts.termsAndCosts));assert.ok(contract.includes(v.order.consents.declarationTexts.directWaiver));assert.ok(contract.includes(input.description));assert.ok(!contract.includes('eenmalige incasso'));
 });
 
-test('new research receives the chosen scope in a separate text block and preserves the exact original question',()=>{
+test('new research always requests the full blueprint, with chosen scope and the unchanged original question in separate text blocks',()=>{
   const f=setupV2(),r=draftV2(f,{productId:'analyses'});confirmV2(f,r);mail(f,r.id);const reserved=f.o.reserve(r.id),sent=[];
   const host=vm.createContext({console,Date,JSON,Intl,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);host.core_=()=>f.p;host.lock_=fn=>fn();host.props_=()=>({deleteProperty:()=>{}});host.claude_=(m,path,payload)=>{sent.push(payload);return {status:201,data:{id:'sesn_selectedResearch'}};};host.reserved=reserved;vm.runInContext('startReserved_(reserved)',host);
-  assert.equal(sent.length,1);assert.equal(sent[0].initial_events[0].content.length,2);assert.match(sent[0].initial_events[0].content[0].text,/SWOT-analyse/);assert.equal(sent[0].initial_events[0].content[1].text,input.description);assert.equal(f.store.fullVoucher(r.id).description,input.description);assert.equal(sent[0].metadata.portal_request_id,reserved.voucher.case.id);
+  assert.equal(sent.length,1);assert.equal(sent[0].initial_events[0].content.length,2);assert.match(sent[0].initial_events[0].content[0].text,/Genereer altijd het volledige bedrijfsplan/);assert.match(sent[0].initial_events[0].content[0].text,/Genereer nu geen afzonderlijke specialistische module/);assert.match(sent[0].initial_events[0].content[0].text,/SWOT-analyse/);assert.equal(sent[0].initial_events[0].content[1].text,input.description);assert.equal(f.store.fullVoucher(r.id).description,input.description);assert.equal(sent[0].metadata.portal_request_id,reserved.voucher.case.id);
 });
 
 test('new direct orders retain withdrawal registration without treating a checkbox as proof of full performance',()=>{
@@ -352,4 +352,77 @@ test('upgrading saved checkout configuration preserves secrets and requires the 
 test('the exact declarations shown in the summary survive a queue clearing before acceptance',()=>{
   const f=setupV2();f.c.processingDelayed=true;const r=draftV2(f);assert.match(r.consentTexts.termsAndCosts,/wachtrij/);f.c.processingDelayed=false;
   confirmV2(f,r,{acknowledgeQueue:true});const v=f.store.fullVoucher(r.id);assert.equal(v.order.consents.declarationTexts.termsAndCosts,r.consentTexts.termsAndCosts);assert.equal(v.order.consents.declarationTexts.directWaiver,r.consentTexts.directWaiver);assert.equal(v.order.consents.acknowledgeQueue,true);
+});
+
+test('every accepted new order queues one internal notification, never a draft or an acceptance replay',()=>{
+  for(const productId of ['analyses','blueprint','specialist']){
+    const f=setupV2(),r=draftV2(f,{productId,moduleType:productId==='specialist'?'advice':null});
+    assert.equal(f.store.fullVoucher(r.id).order.outbox.length,0);confirmV2(f,r);confirmV2(f,r);
+    const v=f.store.fullVoucher(r.id),e=v.order.outbox.filter(x=>x.type==='internal_order');
+    assert.equal(e.length,1);assert.equal(e[0].key,r.id+':internal_order');assert.equal(e[0].state,'queued');
+    ctx.teamRecord=v;const payload=vm.runInContext("orderMailPayload_(teamRecord,'internal_order')",ctx);
+    assert.deepEqual(Array.from(payload.to),['info@variana.nl']);assert.equal(payload.from,'Variana <randy@variana.nl>');
+    assert.equal(payload.subject,productId==='specialist'?'Specialistische module besteld':productId==='analyses'?'Marktanalyses besteld':'Bedrijfsplan / blauwdruk besteld');
+    assert.equal(v.order.invoiceTask.amountCents,v.order.offer.grossCents);
+  }
+});
+
+test('the internal mail includes every entered field, selection and exact declaration without exposing the internal workflow to customers',()=>{
+  const f=setupV2(),details={...invoice,customerType:undefined,kvk:'12345678',vatId:'NL123456789B01'},r=draftV2(f,{productId:'specialist',moduleType:'other',moduleName:'Capaciteitsanalyse',packageId:'enterprise',invoice:details});
+  confirmV2(f,r);ctx.teamRecord=f.store.fullVoucher(r.id);ctx.orderStatusUrl_=()=> 'https://example.test/status';
+  const internal=vm.runInContext("orderMailPayload_(teamRecord,'internal_order')",ctx),customer=vm.runInContext("orderMailPayload_(teamRecord,'confirmation')",ctx);
+  for(const key of ['name','email','company','kvk','vatId','street','postalCode','city','country'])assert.ok(internal.text.includes(details[key]),key);
+  for(const value of [input.title,input.description,'Enterprise','Capaciteitsanalyse','€ 7.500,00 exclusief btw','Nederlandse btw-behandeling (21%): bevestigd',ctx.teamRecord.order.consents.declarationTexts.termsAndCosts,ctx.teamRecord.order.consents.declarationTexts.directWaiver])assert.ok(internal.text.includes(value),value);
+  assert.ok(internal.text.includes('handmatig'));assert.ok(!customer.text.includes('handmatig'));assert.ok(!customer.text.includes('INTERNE UITVOERING'));assert.ok(!customer.text.includes('€ 9.075,00'));
+});
+
+test('internal mail retry keeps its exact payload and key after a start, configuration changes and withdrawal',()=>{
+  const f=setupV2(),r=draftV2(f,{productId:'specialist',moduleType:'scenarios'});confirmV2(f,r);ctx.teamRecord=f.store.fullVoucher(r.id);
+  const first=vm.runInContext("orderMailPayload_(teamRecord,'internal_order')",ctx),claim=f.o.mailClaim(r.id,'internal_order');
+  assert.equal(f.o.mailClaim(r.id,'internal_order'),null);f.o.mailFinish(r.id,'internal_order',{accepted:false});
+  mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,{status:201,data:{id:'sesn_internalStable'}});f.o.sync(r.id);f.c.merchant.name='Changed';f.c.mailFrom='Changed <changed@example.test>';f.o.withdraw({orderId:r.id,accessToken:r.accessToken});
+  f.o.now+=120001;const retry=f.o.mailClaim(r.id,'internal_order');assert.equal(retry.event.key,claim.event.key);ctx.teamRecord=f.store.fullVoucher(r.id);
+  assert.equal(JSON.stringify(vm.runInContext("orderMailPayload_(teamRecord,'internal_order')",ctx)),JSON.stringify(first));f.o.mailFinish(r.id,'internal_order',{accepted:true,id:'mail-team'});assert.equal(f.o.mailClaim(r.id,'internal_order'),null);
+});
+
+test('the shared job recovers an internal mail failure without repeating the customer mail or a Claude start',()=>{
+  const f=setupV2(false),r=draftV2(f,{productId:'specialist',moduleType:'advice'});confirmV2(f,r);const attempts=[];
+  const host=vm.createContext({console,Date,JSON,Intl,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);
+  host.orderCore_=()=>f.o;host.core_=()=>f.p;host.lock_=fn=>fn();host.claude_=()=>{throw Error('NO REAL START');};
+  host.sendOrderMail_=claim=>{attempts.push(claim.event.type);return claim.event.type==='internal_order'&&attempts.filter(t=>t==='internal_order').length===1?{accepted:false}:{accepted:true,id:'mail-'+claim.event.type};};
+  vm.runInContext('processOneOrder_("'+r.id+'")',host);assert.equal(f.store.fullVoucher(r.id).state,'started');assert.equal(f.store.fullVoucher(r.id).order.outbox.find(e=>e.type==='internal_order').state,'uncertain');
+  f.o.now+=120001;f.p.now=f.o.now;vm.runInContext('processInvoiceQueue_()',host);
+  assert.equal(f.store.fullVoucher(r.id).order.outbox.find(e=>e.type==='internal_order').state,'accepted');assert.deepEqual(attempts,['confirmation','internal_order','started','internal_order']);assert.equal(f.vouchers.length,1);
+});
+
+test('preview internal notifications never call the real mail provider and a maximum-length question is not duplicated into metadata',()=>{
+  const f=setupV2(false),description='x'.repeat(50000),r=draftV2(f,{input:{...input,description}});confirmV2(f,r);const claim=f.o.mailClaim(r.id,'internal_order');
+  const host=vm.createContext({console,Date,JSON,Intl,UrlFetchApp:{fetch:()=>{throw Error('REAL MAIL FORBIDDEN');}}});new vm.Script(files.join('\n\n')).runInContext(host);host.claim=claim;
+  assert.equal(vm.runInContext('sendOrderMail_(claim)',host).accepted,true);
+  const v=f.store.fullVoucher(r.id),{description:original,...metadata}=v;assert.equal(original.length,50000);assert.ok(JSON.stringify(metadata).length<50000);ctx.teamRecord=v;assert.ok(vm.runInContext("orderMailPayload_(teamRecord,'internal_order').text",ctx).includes(description));
+});
+
+test('already accepted v2 confirmation emails remain byte-identical with their original gross price and no retrospective internal event',()=>{
+  const f=setupV2(),r=draftV2(f);confirmV2(f,r);const v=f.store.fullVoucher(r.id);delete v.order.priceDisplay;delete v.order.internalNotification;v.order.outbox=v.order.outbox.filter(e=>e.type!=='internal_order');
+  v.order.consents.declarationTexts.termsAndCosts=v.order.consents.declarationTexts.termsAndCosts.replace('€ 1.500,00 exclusief btw','€ 1.815,00 inclusief btw');f.store.saveVoucher(v);ctx.teamRecord=v;
+  const before=vm.runInContext('orderContractText_(teamRecord)',ctx);assert.match(before,/€ 1.815,00 inclusief btw/);confirmV2(f,r);assert.equal(f.store.fullVoucher(r.id).order.outbox.some(e=>e.type==='internal_order'),false);ctx.teamRecord=f.store.fullVoucher(r.id);assert.equal(vm.runInContext('orderContractText_(teamRecord)',ctx),before);
+});
+
+test('an accepted specialist order awaiting its first start uses the blueprint directive even when its old context requested only a specialist result',()=>{
+  const f=setupV2(),r=draftV2(f,{productId:'specialist',moduleType:'scenarios'});confirmV2(f,r);mail(f,r.id);const v=f.store.fullVoucher(r.id);v.order.researchContext='OLD — generate only a specialist module';f.store.saveVoucher(v);const reserved=f.o.reserve(r.id),sent=[];
+  const host=vm.createContext({console,Date,JSON,Intl,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);host.core_=()=>f.p;host.lock_=fn=>fn();host.props_=()=>({deleteProperty:()=>{}});host.claude_=(m,path,payload)=>{sent.push(payload);return {status:201,data:{id:'sesn_blueprintOnly'}};};host.reserved=reserved;vm.runInContext('startReserved_(reserved)',host);
+  const blocks=sent[0].initial_events[0].content;assert.match(blocks[0].text,/Genereer altijd het volledige bedrijfsplan/);assert.match(blocks[0].text,/Scenariovergelijker/);assert.ok(!blocks[0].text.includes('OLD'));assert.equal(blocks[1].text,input.description);
+  host.reserved=f.o.reserve(r.id);vm.runInContext('startReserved_(reserved)',host);assert.equal(sent.length,1);
+});
+
+test('all new checkout price displays, the binding acceptance and the receipt show net amounts only while invoicing retains VAT',async()=>{
+  const f=setupV2(),catalog=f.o.catalog(false),r=draftV2(f,{productId:'specialist',moduleType:'scenarios',packageId:'mkb'});confirmV2(f,r);
+  let output='';const ui=vm.createContext({console,Date,JSON,Intl,uid:()=> 'synthetic',home:()=>{},admin:()=>{},document:{addEventListener:()=>{},querySelector:()=>null},html:s=>output=s,esc:s=>String(s),field:()=>'',checkField:(name,text)=>'<label>'+text+'</label>',orderCatalog:catalog});
+  const source=(await readFile(new URL('OrderUI.js',import.meta.url),'utf8')).replace('/* CHECKOUT_UI */',await readFile(new URL('CheckoutUI.js',import.meta.url),'utf8'));new vm.Script(source).runInContext(ui);ui.catalog=catalog;ui.record=r;ui.details={description:input.description};
+  vm.runInContext('orderCatalog=catalog;checkoutChoice={packageId:"mkb",productId:"specialist",moduleType:null};orderInput=details;orderProducts()',ui);
+  assert.ok(output.includes('€ 2.500,00 exclusief btw'));assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
+  vm.runInContext('checkoutChoice.moduleType="scenarios";orderInput=null;orderDetails()',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
+  vm.runInContext('orderInput=details;orderSummary(record)',ui);assert.ok(output.includes('Bestel met betalingsverplichting — € 3.500,00 exclusief btw'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
+  ui.record=f.o.status({orderId:r.id,accessToken:r.accessToken});await vm.runInContext('orderReceipt(record)',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
+  const v=f.store.fullVoucher(r.id);assert.equal(v.order.offer.vatCents,73500);assert.equal(v.order.invoiceTask.amountCents,423500);assert.match(v.order.consents.declarationTexts.termsAndCosts,/€ 3.500,00 exclusief btw/);
 });

@@ -82,7 +82,7 @@ class OrderCore_ {
     if(old){if(old.order.mode!==mode||!this.p.eq(old.order.browserHash,browserHash)||!this.p.eq(old.order.payloadHash,payloadHash))this.fail('Deze bestelsessie bevat al andere gegevens. Begin een nieuwe bestelsessie.');return this.view(old,true);}
     if(this.all().filter(v=>v.order.mode===mode&&v.createdAt>this.now-3600000).length>=40)this.fail('Er zijn veel bestelsessies. Neem contact op met Variana.');
     const v={id:this.p.k.id('ord'),source:'internet',sellerId:null,issueId:data.submissionKey,codeHash:null,state:'draft',createdAt:this.now,claimHash:null,claimUntil:0,case:null,description:input.description,order:{checkoutVersion:this.c.checkoutVersion===2?2:1,mode,browserHash,payloadHash,expiresAt:this.now+1800000,offer,invoice,input:{...input,description:undefined},policy,outbox:[],invoiceTask:null}};
-    if(v.order.checkoutVersion===2){v.order.researchContext=checkoutResearchContext_(offer);v.order.processingDelayedAtQuote=this.c.processingDelayed===true;v.order.declarationTexts=checkoutConsentTexts_(offer,v.order.processingDelayedAtQuote);}
+    if(v.order.checkoutVersion===2){v.order.priceDisplay='net';v.order.researchContext=checkoutResearchContext_(offer);v.order.processingDelayedAtQuote=this.c.processingDelayed===true;v.order.declarationTexts=checkoutConsentTexts_(offer,v.order.processingDelayedAtQuote);}
     v.order.accessHash=this.p.hash('order-access-token',this.accessToken(v));
     this.s.saveVoucher(v);
     const saved=this.s.fullVoucher(v.id);
@@ -114,7 +114,9 @@ class OrderCore_ {
     o.invoiceTask={id:'inv_'+v.id,state:o.mode==='test'?'test':'to_invoice',createdAt:this.now,amountCents:o.offer.grossCents,invoiceNumber:null};
     o.consents.acknowledgeQueue=o.processingDelayedAtAcceptance&&a.acknowledgeQueue===true;
     if(newFlow)o.consents.acknowledgeQueue=(o.processingDelayedAtQuote===true||o.processingDelayedAtAcceptance)&&a.acknowledgeQueue===true;
-    v.state='order_confirmed'; this.event(v,'confirmation'); this.s.saveVoucher(v);
+    v.state='order_confirmed'; this.event(v,'confirmation');
+    if(newFlow){o.internalNotification={version:1,recipient:'info@variana.nl',subject:o.offer.productId==='specialist'?'Specialistische module besteld':o.offer.productId==='analyses'?'Marktanalyses besteld':'Bedrijfsplan / blauwdruk besteld'};this.event(v,'internal_order');}
+    this.s.saveVoucher(v);
     const saved=this.s.fullVoucher(v.id);
     if(!saved||saved.order.acceptedAt!==this.now||saved.description!==v.description)throw Error('order_acceptance_verification_failed');
     return this.view(saved);
@@ -192,7 +194,7 @@ class OrderCore_ {
   }
   admin(token) {
     this.p.actor(token,true);
-    return this.all().filter(v=>v.order.acceptedAt).map(v=>({id:v.id,mode:v.order.mode,state:v.state,title:v.order.input.title,email:v.order.invoice.email,amountCents:v.order.offer.grossCents,acceptedAt:v.order.acceptedAt,invoiceTask:v.order.invoiceTask,withdrawal:v.order.withdrawal||null,mail:v.order.outbox.map(e=>({type:e.type,state:e.state})),caseId:v.case?v.case.id:null}));
+    return this.all().filter(v=>v.order.acceptedAt).map(v=>({id:v.id,mode:v.order.mode,state:v.state,title:v.order.input.title,email:v.order.invoice.email,amountCents:v.order.offer.grossCents,netCents:v.order.offer.netCents,acceptedAt:v.order.acceptedAt,invoiceTask:v.order.invoiceTask,withdrawal:v.order.withdrawal||null,mail:v.order.outbox.map(e=>({type:e.type,state:e.state})),caseId:v.case?v.case.id:null}));
   }
   adminAction(data) {
     this.p.actor(data.token,true);const v=this.find(data.orderId),o=v.order;
