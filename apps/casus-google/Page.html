@@ -1,11 +1,160 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Variana · Casusomgeving</title>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#081322"><title>Variana · Casusomgeving</title><link rel="icon" type="image/png" href="https://variana.nl/assets/images/variana-mark.png">
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#142936;background:#f1f5f6;font-size:16px;line-height:1.55}*{box-sizing:border-box}body{margin:0}header{background:#102e3d;color:#fff;padding:22px max(22px,calc((100vw - 1060px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}header strong{font-size:1.3rem;letter-spacing:.13em}header small{display:block;color:#b9d1da;font-size:.9rem}main{max-width:1060px;margin:36px auto;padding:0 20px}h1{font-size:2rem;line-height:1.2;margin:5px 0 16px}h2{font-size:1.25rem;margin:0 0 16px}p{margin:0 0 18px}.eyebrow{font-size:.85rem;letter-spacing:.09em;text-transform:uppercase;color:#217268;font-weight:bold}.card{background:white;border:1px solid #d5e0e5;border-radius:12px;padding:28px;margin-bottom:22px;box-shadow:0 8px 26px #14293605}.narrow{max-width:620px;margin:0 auto}.muted{color:#536b78}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.field{display:block;margin-bottom:18px;font-weight:bold}input,textarea,select{display:block;width:100%;margin-top:7px;padding:12px;font:inherit;color:#142936;background:#fff;border:1px solid #91a8b4;border-radius:6px}input[type=radio],input[type=checkbox]{display:inline;width:auto;margin:0 8px 0 0}textarea{min-height:220px;resize:vertical;font-weight:normal}button,.button{font:inherit;font-weight:bold;background:#086e65;color:white;padding:11px 18px;border:0;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.55;cursor:wait}.secondary{background:#e8f0f3;color:#193e51}.plain{padding:4px 0;color:#086e65;background:none;text-decoration:underline}a{color:#086e65}header a{color:#fff}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.notice{padding:15px 18px;border-radius:7px;background:#fff4db;color:#624800;margin-bottom:22px;white-space:pre-wrap}.error{background:#fff0ee;color:#8b2e23}.success{background:#e6f4ee;color:#215b44}.code{font:1.35rem ui-monospace,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;padding:16px;background:#edf5f5;border-radius:7px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #d9e3e7;vertical-align:top}th{color:#536b78;font-size:.85rem}td button{font-size:.85rem;padding:6px 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f2f6f7;padding:18px;border-radius:6px}footer{max-width:1060px;padding:20px;margin:0 auto;display:flex;gap:20px;justify-content:space-between;font-size:.9rem}dialog{border:1px solid #b8cbd3;border-radius:10px;max-width:850px;width:calc(100% - 32px);max-height:90vh;padding:26px}dialog::backdrop{background:#102e3d99}:focus-visible{outline:3px solid #cf861a;outline-offset:3px}.counter{font-size:2rem;font-weight:bold}.sr{position:absolute;left:-10000px}@media(max-width:680px){.grid{grid-template-columns:1fr}main{margin-top:22px}.card{padding:21px}h1{font-size:1.65rem}header{padding:18px 20px}footer{display:block}footer button{margin-top:10px}}
+/* Variana: tokens from assets/css/styles.css and the interactive-pearl.css form palette. */
+:root {
+  --bg:#081322; --bg-deep:#060f1c; --surface:#0d1d30; --panel:#11253a;
+  --line:#26394c; --line-soft:#1b2c3e; --text:#f2f6fa; --muted:#a8bacb;
+  --teal:#3bb3be; --teal-bright:#7bcdd3;
+  --font:'Segoe UI','Aptos',Arial,sans-serif; --mono:Consolas,'Courier New',monospace;
+  --pearl-ink:#18313e; --pearl-muted:#38525e; --pearl-accent:#235759;
+  --pearl-line:#afc4cd; --pearl-card:#e8f0f4; --pearl-hover:#dce8ed;
+  --pearl-selected:#bfd9cd; --interface-navy:#102738; --interface-navy-hover:#1b3a4c;
+  --interface-background:radial-gradient(ellipse at 96% 1%,#d6e6f0a6 0%,transparent 48%),radial-gradient(ellipse at 1% 100%,#adc9c8b8 0%,transparent 58%),linear-gradient(120deg,#c6d7e0 0%,#bed1d9 46%,#d1e0e7 100%);
+  color-scheme:dark; font:16px/1.65 var(--font); color:var(--text); background:var(--bg);
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-padding-top:110px; }
+body { margin:0; min-height:100vh; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; }
+::selection { background:#2f6f76; color:#fff; }
+[hidden] { display:none!important; }
+img { max-width:100%; vertical-align:middle; }
+a { color:var(--teal-bright); text-underline-offset:4px; }
+a:hover { color:var(--text); }
+button,input,textarea,select { font:inherit; }
+button,summary { cursor:pointer; }
+:focus-visible { outline:3px solid var(--teal-bright); outline-offset:4px; }
+.site-container { width:min(1280px,calc(100% - 96px)); margin-inline:auto; }
+.skip-link { position:fixed; z-index:100; top:12px; left:18px; padding:12px 18px; background:var(--teal); color:#0a2427; transform:translateY(-180%); }
+.skip-link:focus { transform:translateY(0); }
+.site-header { position:sticky; top:0; z-index:20; border-bottom:1px solid #223448; background:#081322f7; backdrop-filter:blur(16px); }
+.header-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; min-height:88px; padding-block:8px; }
+.brand { display:inline-grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:4px 12px; width:300px; max-width:100%; min-width:0; text-decoration:none; color:var(--text); }
+.brand img { width:38px; height:38px; object-fit:contain; }
+.brand-name { font-size:23px; font-weight:500; letter-spacing:.17em; white-space:nowrap; }
+.brand-tagline { grid-column:1/-1; display:block; font:italic 400 11px/1.4 var(--font); color:var(--muted); text-wrap:balance; }
+.header-links { display:flex; align-items:center; gap:26px; flex-wrap:wrap; justify-content:flex-end; }
+.header-links a { font-size:13px; font-weight:500; color:#b9c9d7; text-decoration:none; }
+.header-links a:hover { color:#fff; }
+.header-links .back-link { display:inline-flex; align-items:center; gap:12px; min-height:42px; padding:10px 16px; border:1px solid #3a4e61; border-radius:5px; color:var(--text); }
+.header-links .back-link:hover { background:var(--panel); border-color:#68819a; }
+.portal-main { flex:1; width:min(1120px,calc(100% - 96px)); margin:0 auto; padding:48px 0 64px; }
+.portal-context { display:flex; align-items:center; gap:14px; padding-bottom:18px; margin-bottom:30px; border-bottom:1px solid var(--line); }
+.portal-context p { margin:0; color:var(--muted); font-size:13px; }
+.portal-context span { color:var(--teal-bright); font:600 12px/1.6 var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+h1,h2,h3 { margin:0 0 20px; font-weight:600; line-height:1.18; letter-spacing:-.035em; overflow-wrap:anywhere; }
+h1 { font-size:clamp(34px,4vw,48px); }
+h2 { font-size:28px; }
+h3 { font-size:22px; }
+p { margin:0 0 20px; color:var(--muted); }
+strong { color:var(--text); font-weight:600; }
+.eyebrow { color:var(--teal); font:600 12px/1.6 var(--mono); letter-spacing:.15em; text-transform:uppercase; margin-bottom:18px; }
+.portal-intro { max-width:850px; padding:8px 0 18px; }
+.portal-intro h1 { font-size:clamp(38px,4.8vw,60px); margin-bottom:22px; }
+.portal-intro p { font-size:19px; line-height:1.65; margin:0; max-width:720px; }
+#app:has(>.portal-intro) { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px; align-items:stretch; }
+#app:has(>.portal-intro)>.portal-intro,#app:has(>.portal-intro)>.recent-case { grid-column:1/-1; }
+#app:has(>.portal-intro)>.card { max-width:none; width:100%; margin:0; }
+.card,dialog { --text:var(--pearl-ink); --muted:var(--pearl-muted); color:var(--pearl-ink); color-scheme:light; background:var(--interface-background); border:1px solid var(--pearl-line); border-radius:12px; }
+.card { padding:32px; margin-bottom:24px; box-shadow:0 16px 40px #00000012; }
+.card .eyebrow,dialog .eyebrow { color:var(--pearl-accent); }
+.card h1,dialog h1 { font-size:clamp(28px,3vw,40px); }
+.card h2,dialog h2 { font-size:26px; }
+.card a,dialog a { color:var(--pearl-accent); }
+.card a:hover,dialog a:hover { color:#123e48; }
+.narrow { max-width:760px; margin-inline:auto; }
+.muted { color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.grid>* { min-width:0; }
+.row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.field { display:block; min-width:0; margin-bottom:22px; font-size:13px; font-weight:500; color:var(--text); }
+input,textarea,select { display:block; width:100%; margin-top:8px; min-height:48px; padding:11px 13px; color:var(--pearl-ink); background:var(--pearl-card); border:1px solid #829ca8; border-radius:6px; font-size:16px; font-weight:400; }
+input:hover,textarea:hover,select:hover { border-color:var(--pearl-accent); }
+input::placeholder,textarea::placeholder { color:#4a626f; }
+input:focus-visible,textarea:focus-visible,select:focus-visible,.card :focus-visible,dialog :focus-visible { outline-color:var(--pearl-accent); }
+textarea { min-height:220px; resize:vertical; }
+select option { background:var(--pearl-card); color:var(--pearl-ink); }
+input[type=radio],input[type=checkbox] { display:inline; width:18px; height:18px; min-height:0; margin:4px 10px 0 0; padding:0; accent-color:var(--pearl-accent); flex-shrink:0; }
+.field:has(>input[type=checkbox]),.field:has(>input[type=radio]) { display:flex; align-items:flex-start; font-size:14px; line-height:1.6; font-weight:400; }
+fieldset { margin:22px 0; padding:18px; border:1px solid var(--pearl-line); border-radius:8px; }
+legend { padding:0 8px; font-weight:600; color:var(--text); }
+button,.button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:49px; padding:12px 22px; border:1px solid var(--interface-navy); border-radius:6px; background:var(--interface-navy); color:#fff; font-size:14px; font-weight:600; line-height:1.4; text-align:center; text-decoration:none; transition:background .18s ease,border-color .18s ease; }
+button:not(:disabled):hover,.button:hover { background:var(--interface-navy-hover); border-color:var(--interface-navy-hover); color:#fff; }
+.card .button,dialog .button { color:#fff; }
+button:disabled { opacity:1; background:#d5e3ea; color:var(--pearl-muted); border-color:var(--pearl-line); cursor:default; }
+.secondary { color:var(--pearl-ink); background:var(--pearl-card); border-color:#829ca8; }
+.secondary:not(:disabled):hover { color:#123e48; background:var(--pearl-selected); border-color:var(--pearl-accent); }
+.card .button.secondary { color:var(--pearl-ink); }
+.plain { min-height:36px; padding:5px 0; background:transparent; color:var(--teal-bright); border:0; text-decoration:underline; text-underline-offset:4px; }
+.card .plain,dialog .plain { color:var(--pearl-accent); }
+.plain:not(:disabled):hover { background:transparent; color:inherit; }
+.notice { padding:16px 18px; margin:0 0 24px; border:1px solid #afc4cd; border-left:3px solid var(--pearl-accent); border-radius:8px; background:var(--pearl-card); color:var(--pearl-ink); font-size:14px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+.success { border-color:#90b7a5; background:#dfede6; color:#215440; }
+.error { border-color:#d0a6ad; border-left-color:#913844; background:#f6e5e8; color:#762c37; }
+.code { padding:16px; border:1px solid var(--pearl-line); border-radius:8px; background:var(--pearl-card); color:var(--pearl-ink); font:1.05rem/1.6 var(--mono); letter-spacing:.025em; overflow-wrap:anywhere; }
+.tablewrap { overflow:auto; border:1px solid var(--pearl-line); border-radius:8px; background:var(--pearl-card); }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th,td { text-align:left; padding:14px 12px; border-bottom:1px solid var(--pearl-line); vertical-align:top; }
+th { color:var(--pearl-muted); font:600 12px/1.6 var(--font); background:#dce8ed; }
+tr:last-child td { border-bottom:0; }
+td button { min-height:36px; font-size:12px; padding:8px 12px; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:20px; margin:20px 0; border:1px solid var(--pearl-line); border-radius:8px; background:var(--pearl-card); color:var(--pearl-ink); font:14px/1.75 var(--font); }
+details { margin:14px 0; border:1px solid var(--pearl-line); border-radius:8px; background:var(--pearl-card); overflow:hidden; }
+summary { padding:14px 18px; min-height:48px; font-weight:600; font-size:14px; }
+details pre { border:0; border-top:1px solid var(--pearl-line); border-radius:0; margin:0; }
+dialog { padding:28px; max-width:900px; width:calc(100% - 32px); max-height:90vh; }
+dialog::backdrop { background:#060f1cb8; backdrop-filter:blur(4px); }
+dialog h2 { margin-top:0; }
+dialog form { margin:24px 0; }
+.counter { font-size:40px; font-weight:600; line-height:1.3; color:var(--pearl-ink); }
+.site-footer { margin-top:auto; padding:32px 0 0; border-top:1px solid var(--line); background:var(--bg-deep); }
+.footer-inner { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:24px 40px; padding-bottom:28px; }
+.footer-brand p { font-size:13px; margin:14px 0 0; }
+.footer-brand .brand { width:300px; }
+#nav { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:20px; max-width:600px; }
+#nav .plain { font-size:13px; min-height:44px; }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 24px; padding-block:20px; border-top:1px solid var(--line-soft); color:#90a6bb; font-size:12px; }
+.footer-bottom a { color:#b9c9d7; }
+.sr { position:absolute; left:-10000px; }
+@media(max-width:900px) {
+  .site-container,.portal-main { width:calc(100% - 48px); }
+  .header-links { gap:18px; }
+  .header-links .secondary-link { display:none; }
+  .card { padding:26px; }
+  #app:has(>.portal-intro) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+}
+@media(max-width:680px) {
+  .site-container,.portal-main { width:calc(100% - 36px); }
+  .header-inner { min-height:88px; gap:18px; }
+  .brand { width:220px; column-gap:9px; }
+  .brand img { width:32px; height:32px; }
+  .brand-name { font-size:19px; }
+  .brand-tagline { font-size:10px; }
+  .header-links .back-link { padding:8px 10px; font-size:12px; gap:8px; }
+  .portal-main { padding:30px 0 40px; }
+  .portal-context { margin-bottom:24px; align-items:flex-start; flex-direction:column; gap:4px; padding-bottom:14px; }
+  .portal-context p { font-size:12px; }
+  .portal-intro { padding:2px 0 8px; }
+  .portal-intro h1 { font-size:38px; }
+  .portal-intro p { font-size:17px; }
+  #app:has(>.portal-intro),.grid { grid-template-columns:1fr; }
+  .card { padding:24px 20px; }
+  .card h1 { font-size:30px; }
+  .card h2 { font-size:25px; }
+  .row { align-items:stretch; }
+  .row>button,.row>.button { flex:1 1 200px; }
+  .code { font-size:.9rem; padding:13px; }
+  .footer-inner { flex-direction:column; }
+  #nav { justify-content:flex-start; gap:10px 20px; }
+  .footer-bottom { flex-direction:column; align-items:flex-start; }
+  dialog { padding:22px 18px; }
+}
+@media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
+
 </style></head><body>
-<header><div><strong>VARIANA</strong><small>Casusomgeving</small></div><a href="https://variana.nl/" target="_top">Naar de website</a></header>
-<main><div id="message" role="status" aria-live="polite"></div><div id="app"><section class="card narrow"><h1>Even laden</h1><p>De casusomgeving wordt geopend.</p></section></div></main>
-<footer><span>Variana · <a href="mailto:randy@variana.nl">Contact</a></span><span id="nav"><button class="plain" data-view="login">Verkoper inloggen</button></span></footer>
+<a class="skip-link" href="#main">Ga naar inhoud</a><header class="site-header"><div class="site-container header-inner"><a class="brand" href="https://variana.nl/" target="_top" aria-label="Variana, naar home"><img src="https://variana.nl/assets/images/variana-mark.png" alt="" width="38" height="38" referrerpolicy="no-referrer"><span class="brand-name">VARIANA</span><em class="brand-tagline" lang="en">Virtual Assistant for Research, Intelligence And Navigational Advice</em></a><nav class="header-links" aria-label="Variana-website"><a class="secondary-link" href="https://variana.nl/hoe-het-werkt/" target="_top">Hoe het werkt</a><a class="secondary-link" href="https://variana.nl/samenwerken/#tarieven" target="_top">Tarieven</a><a class="back-link" href="https://variana.nl/" target="_top">Naar de website <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="portal-main"><div class="portal-context"><span>Casusomgeving</span><p>Onderzoek. Ontwikkeling. Besluitvorming.</p></div><div id="message" role="status" aria-live="polite"></div><div id="app"><section class="card narrow"><h1>Even laden</h1><p>De casusomgeving wordt geopend.</p></section></div></main>
+<footer class="site-footer"><div class="site-container footer-inner"><div class="footer-brand"><a class="brand" href="https://variana.nl/" target="_top" aria-label="Variana, naar home"><img src="https://variana.nl/assets/images/variana-mark.png" alt="" width="38" height="38" referrerpolicy="no-referrer"><span class="brand-name">VARIANA</span><em class="brand-tagline" lang="en">Virtual Assistant for Research, Intelligence And Navigational Advice</em></a><p>Een geïntegreerde AI-onderzoeksomgeving.</p></div><nav id="nav" aria-label="Verkopers en beheer"><button class="plain" data-view="login">Verkoper inloggen</button></nav></div><div class="site-container footer-bottom"><span>© 2026 Variana · Casusomgeving</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span><a href="mailto:randy@variana.nl">Contact</a></div></footer>
 <dialog id="detail"><div id="detailContent"></div><button class="secondary" id="closeDetail">Sluiten</button></dialog>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,7 +168,7 @@ function field(name,label,type='text',extra=''){return '<label class="field">'+l
 async function passwordProof(password,salt){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);const result=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:600000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,'0')).join('');}
 function confirmPassword(form){const p=form.get('password');if(p.length<12)throw Error('Kies een wachtwoord van minimaal twaalf tekens.');if(p!==form.get('confirm'))throw Error('De twee wachtwoorden verschillen.');return p;}
 function setSession(result){token=result.token;user=result.user;save('session',token);$('#nav').innerHTML='<button class="plain" data-view="seller">Verkoop</button> '+(user.role==='admin'?'<button class="plain" data-view="admin">Beheer</button> ':'')+'<button class="plain" data-action="logout">Uitloggen</button>';}
-function home(){message('');html('<section class="card narrow"><div class="eyebrow">Jouw onderzoek begint hier</div><h1>Start je Variana-casus</h1><p>Vul de persoonlijke toegangscode in die je van je contactpersoon hebt ontvangen. Eén code geeft toegang tot één casus.</p><form data-form="claim">'+field('code','Jouw toegangscode','text','autocomplete="off" autocapitalize="characters" maxlength="40"')+'<button>Open mijn casus</button></form></section>');}
+function home(){message('');html('<section class="card narrow access-card"><div class="eyebrow">Met een persoonlijke code</div><h2>Ik heb een toegangscode</h2><p>Vul de persoonlijke toegangscode in die je van je contactpersoon hebt ontvangen. Eén code geeft toegang tot één casus.</p><form data-form="claim">'+field('code','Jouw toegangscode','text','autocomplete="off" autocapitalize="characters" maxlength="40"')+'<button>Open mijn casus</button></form></section>');}
 function setup(){html('<section class="card narrow"><div class="eyebrow">Eenmalige inrichting</div><h1>Beheer voor Randy instellen</h1><p>Je beheerlogin wordt <strong>randy@variana.nl</strong>. Kies hieronder je eigen wachtwoord. Klanten hebben geen account nodig.</p><form data-form="setup">'+field('password','Nieuw beheerderswachtwoord','password','autocomplete="new-password" minlength="12"')+field('confirm','Herhaal het wachtwoord','password','autocomplete="new-password" minlength="12"')+'<button>Beheer instellen</button></form><button class="plain" data-action="anonymousCheck">Toegang zonder klantaccount controleren</button><p class="muted">Casusstarts blijven uitgeschakeld totdat de Claude-verbinding is ingesteld.</p></section>');}
 function login(activate=false){message('');html('<section class="card narrow"><div class="eyebrow">Variana verkoop</div><h1>'+(activate?'Activeer je toegang':'Verkoper inloggen')+'</h1><p>Gebruik je eigen Variana-inloggegevens.</p><form data-form="'+(activate?'activate':'login')+'">'+field('email','E-mailadres','email','autocomplete="username"')+(activate?field('activation','Persoonlijke activatiecode','password','autocomplete="off"'):'')+field('password',activate?'Nieuw wachtwoord':'Wachtwoord','password','autocomplete="'+(activate?'new-password':'current-password')+'"')+(activate?field('confirm','Herhaal het nieuwe wachtwoord','password','autocomplete="new-password"'):'')+'<button>'+(activate?'Activeren':'Inloggen')+'</button></form><button class="plain" data-view="'+(activate?'login':'activate')+'">'+(activate?'Terug naar inloggen':'Ik heb een activatiecode')+'</button></section>');}
 function seller(){message('');html('<div class="eyebrow">'+esc(user.name)+' · verkoop</div><h1>Een klant toegang geven</h1><section class="card"><h2>Maak een eenmalige klantcode</h2><p>De code wordt automatisch aan jouw verkopersaccount gekoppeld. De verkoop telt zodra de casus daadwerkelijk is gestart.</p><form data-form="issue"><button>Nieuwe klantcode maken</button></form></section><div id="issued"></div>');if(lastVoucher)showVoucher(lastVoucher);}
@@ -137,8 +286,9 @@ document.addEventListener('click',async e=>{
 const originalHome=home;
 home=function(){
   originalHome();
-  $('#app').insertAdjacentHTML('afterbegin','<section class="card narrow"><div class="eyebrow">Bestellen zonder toegangscode</div><h1>Bedrijfsplan en blauwdruk</h1><p>Kies je doelgroep, vul je vraagstuk en factuurgegevens in en geef online opdracht. De factuur volgt achteraf.</p>'+(boot.ordersDelayed?processingQueueNotice:'')+'<button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Bedrijfsplan bestellen</button>'+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is tijdelijk niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
-  if(savedOrder()||load('voucher'))$('#app').insertAdjacentHTML('beforeend','<section class="card narrow"><h2>Eerder begonnen op dit apparaat?</h2><p>Bekijk de status van je eerdere aanvraag of ga verder met je geopende casus.</p><div class="row">'+(savedOrder()?'<button class="secondary" data-order-action="resumeOrder">Vorige bestelling bekijken</button>':'')+(load('voucher')?'<button class="secondary" data-order-action="resumeCase">Eerdere casus openen</button>':'')+'</div></section>');
+  $('#app').insertAdjacentHTML('afterbegin','<section class="portal-intro"><div class="eyebrow">Van vraag naar uitwerking</div><h1>Start je Variana-casus.</h1><p>Bestel een bedrijfsplan en blauwdruk of gebruik je persoonlijke toegangscode.</p></section>');
+  $('.portal-intro').insertAdjacentHTML('afterend','<section class="card narrow order-entry"><div class="eyebrow">Bestellen zonder toegangscode</div><h2>Bedrijfsplan en blauwdruk</h2><p>Kies je doelgroep, vul je vraagstuk en factuurgegevens in en geef online opdracht. De factuur volgt achteraf.</p>'+(boot.ordersDelayed?processingQueueNotice:'')+'<button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Bedrijfsplan bestellen</button>'+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is tijdelijk niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
+  if(savedOrder()||load('voucher'))$('#app').insertAdjacentHTML('beforeend','<section class="card narrow recent-case"><h2>Eerder begonnen op dit apparaat?</h2><p>Bekijk de status van je eerdere aanvraag of ga verder met je geopende casus.</p><div class="row">'+(savedOrder()?'<button class="secondary" data-order-action="resumeOrder">Vorige bestelling bekijken</button>':'')+(load('voucher')?'<button class="secondary" data-order-action="resumeCase">Eerdere casus openen</button>':'')+'</div></section>');
 };
 const originalAdmin=admin;
 admin=async function(){await originalAdmin();$('#app').insertAdjacentHTML('afterbegin','<p><button data-order-action="admin">Online bestellingen en factuurtaken</button></p>');};

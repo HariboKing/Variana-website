@@ -61,7 +61,7 @@ class PortalCore_ {
 
 const OWNER_GOOGLE_='randykok@outlook.com';
 const AGENT_ID_='agent_015htfm3CssfGBoqBjmYtA5J';
-function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80),googleOwner:owner_()})).setMimeType(ContentService.MimeType.JSON);return HtmlService.createHtmlOutputFromFile('Page').setTitle('Variana · Casusomgeving').addMetaTag('viewport','width=device-width, initial-scale=1');}
+function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80),googleOwner:owner_()})).setMimeType(ContentService.MimeType.JSON);return HtmlService.createHtmlOutputFromFile('Page').setTitle('Variana · Casusomgeving').setFaviconUrl('https://variana.nl/assets/images/variana-mark.png').addMetaTag('viewport','width=device-width, initial-scale=1');}
 function props_(){return PropertiesService.getScriptProperties();}
 function random_(){return (Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'');}
 function id_(prefix){return prefix+'_'+Utilities.getUuid().replace(/-/g,'');}
