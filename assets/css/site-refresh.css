@@ -57,7 +57,9 @@
 
 .client-proof { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 1.75rem 0 2.5rem; text-align: center; }
 .client-proof-title { margin: 0; color: var(--text); font-size: 18px; font-weight: 500; line-height: 1.5; }
+.client-logo-filters { position: absolute; width: 0; height: 0; pointer-events: none; }
 .client-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; width: 100%; }
-.client-logo { display: grid; place-items: center; width: 240px; max-width: 100%; height: 112px; padding: 16px; background: #fff; border-radius: 4px; }
-.client-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.client-logo { display: flex; align-items: center; justify-content: center; width: 240px; max-width: 100%; height: 96px; padding: 8px; }
+.client-logo img { display: block; width: 100%; height: auto; max-height: 80px; object-fit: contain; filter: brightness(0) invert(1); opacity: .85; }
+.client-logo:hover img, .client-logo:focus-visible img { opacity: 1; }
 .client-proof + ol { margin-top: 0; }
