@@ -177,3 +177,7 @@ dialog form { margin:24px 0; }
 .compact-details .field { margin-bottom:9px; }
 .compact-details input { min-height:40px; margin-top:4px; padding:8px 11px; }
 .optional-company { padding:12px; }
+
+/* Keep consent text and its links together as ordinary inline text. */
+.field > .checkbox-copy { display:block; min-width:0; flex:1; }
+.checkbox-copy a { display:inline; white-space:normal; }

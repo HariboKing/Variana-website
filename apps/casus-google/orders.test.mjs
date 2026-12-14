@@ -475,10 +475,10 @@ test('checkout reveals the net price only inside the final terms and payment che
   assert.ok(!output.includes('€'));assert.ok(output.includes('Marktanalyses'));assert.ok(output.includes('Bedrijfsplan / blauwdruk'));
   vm.runInContext('checkoutChoice.moduleType="scenarios";orderInput=null;orderDetails()',ui);assert.ok(!output.includes('€'));
   vm.runInContext('orderConceptInput=details;orderSummary(record)',ui);
-  const [summary,acceptance]=output.split('<h2>Akkoord en opdracht</h2>');assert.ok(!summary.includes('€'));
+  const [summary,acceptance]=output.split('<h2>Klaar om te starten?</h2>');assert.ok(!summary.includes('€'));
   const priceCheckbox=acceptance.match(/<label[^>]*><input type="checkbox" name="termsAndCosts" required>([\s\S]*?)<\/label>/);assert.ok(priceCheckbox);assert.ok(priceCheckbox[1].includes('Algemene voorwaarden'));
   assert.ok(priceCheckbox[1].includes('Ik ben mij ervan bewust dat ik een dienst ter waarde van € 3.500,00 exclusief btw afneem en ga akkoord met het betalen hiervan.'));
-  assert.equal((output.match(/€/g)||[]).length,1);assert.ok(output.includes('Dien je specifieke vraag in'));assert.ok(!output.includes('order-submit-obligation'));assert.ok(output.includes('De uitvoering start direct.'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
+  assert.equal((output.match(/€/g)||[]).length,1);assert.ok(output.includes('Start '+r.offer.product));assert.ok(output.includes('<small class="order-submit-obligation">met betalingsverplichting</small>'));assert.ok(output.includes('De uitvoering start direct.'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
   ui.record=f.o.status({orderId:r.id,accessToken:r.accessToken});await vm.runInContext('orderReceipt(record)',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
   const v=f.store.fullVoucher(r.id);assert.equal(v.order.offer.vatCents,73500);assert.equal(v.order.invoiceTask.amountCents,423500);assert.match(v.order.consents.declarationTexts.termsAndCosts,/€ 3.500,00 exclusief btw/);
 });

@@ -3,7 +3,7 @@ let proofId=uid('prf');
 let orderCatalog=null,orderPreview=false,orderDraft=null,orderInput=null,orderSubmission=null;
 const money=c=>'€ '+(c/100).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 const dateTime=t=>new Intl.DateTimeFormat('nl-NL',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Amsterdam'}).format(new Date(t));
-const checkField=(name,text,extra='')=>'<label class="field"><input type="checkbox" name="'+name+'" '+extra+'> '+text+'</label>';
+const checkField=(name,text,extra='')=>'<label class="field"><input type="checkbox" name="'+name+'" '+extra+'><span class="checkbox-copy">'+text+'</span></label>';
 function downloadText(name,text){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 const processingQueueNotice='';
 let confirmationFileUrl=null;
@@ -71,7 +71,7 @@ document.addEventListener('submit',async e=>{
   const f=new FormData(form),action=form.dataset.orderForm;
   try{
     if(action==='audience'){
-      const id=f.get('packageId');if(!orderCatalog.audiences.some(a=>a.id===id))throw Error('Kies de aanvraagcomplexiteit.');checkoutChoice.packageId=id;orderSubmission=uid('sub');orderProducts();
+      const id=f.get('packageId');if(!orderCatalog.audiences.some(a=>a.id===id))throw Error('Kies de complexiteit van je vraag.');checkoutChoice.packageId=id;orderSubmission=uid('sub');orderProducts();
     }else if(action==='product'){
       checkoutChoice.productId=f.get('productId');checkoutChoice.moduleType=checkoutChoice.productId==='specialist'?'other':null;checkoutChoice.moduleName=checkoutChoice.productId==='specialist'?'Specifieke vraag':null;orderSubmission=uid('sub');orderConcept();
     }else if(action==='concept'){
@@ -139,9 +139,9 @@ document.addEventListener('click',async e=>{
 const originalHome=home;
 home=function(){
   originalHome();
-  $('#app').insertAdjacentHTML('afterbegin','<section class="portal-intro"><div class="eyebrow">Van vraag naar uitwerking</div><h1>Start je Variana-casus.</h1><p>Laat je vraag uitwerken of gebruik je persoonlijke toegangscode.</p></section>');
-  $('.portal-intro').insertAdjacentHTML('afterend','<section class="card narrow order-entry"><div class="eyebrow">Bestellen zonder toegangscode</div><h2>Kies je uitwerking</h2><p>Kies de complexiteit en uitwerking van je aanvraag, of dien een specifieke vraag in.</p><button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Direct afnemen</button>'+(boot.ordersDelayed?processingQueueNotice:'')+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is tijdelijk niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
-  if(savedOrder()||load('voucher'))$('#app').insertAdjacentHTML('beforeend','<section class="card narrow recent-case"><h2>Eerder begonnen op dit apparaat?</h2><p>Bekijk de status van je eerdere aanvraag of ga verder met je geopende casus.</p><div class="row">'+(savedOrder()?'<button class="secondary" data-order-action="resumeOrder">Vorige bestelling bekijken</button>':'')+(load('voucher')?'<button class="secondary" data-order-action="resumeCase">Eerdere casus openen</button>':'')+'</div></section>');
+  $('#app').insertAdjacentHTML('afterbegin','<section class="portal-intro"><div class="eyebrow">Van vraag naar uitwerking</div><h1>Verken je idee of vraag.</h1><p>Laat je vraag uitwerken of gebruik je persoonlijke toegangscode.</p></section>');
+  $('.portal-intro').insertAdjacentHTML('afterend','<section class="card narrow order-entry"><div class="eyebrow">Zonder toegangscode</div><h2>Van idee naar inzicht</h2><p>Vertel waar je over nadenkt en kies welke uitwerking je wilt ontvangen.</p><button data-order-action="begin"'+(boot.ordersAvailable?'':' disabled aria-describedby="orderingAvailability"')+'>Start met je idee of vraag</button>'+(boot.ordersDelayed?processingQueueNotice:'')+(boot.ordersAvailable?'':'<p id="orderingAvailability" class="notice">Online bestellen is tijdelijk niet beschikbaar. Je kunt hier nog geen opdracht indienen. Heb je al een toegangscode? Gebruik dan de code-ingang hieronder.</p>')+'</section>');
+  if(savedOrder()||load('voucher'))$('#app').insertAdjacentHTML('beforeend','<section class="card narrow recent-case"><h2>Eerder begonnen op dit apparaat?</h2><p>Bekijk je eerdere traject of ga verder waar je gebleven was.</p><div class="row">'+(savedOrder()?'<button class="secondary" data-order-action="resumeOrder">Eerder traject bekijken</button>':'')+(load('voucher')?'<button class="secondary" data-order-action="resumeCase">Eerdere casus openen</button>':'')+'</div></section>');
 };
 const originalAdmin=admin;
 admin=async function(){await originalAdmin();$('#app').insertAdjacentHTML('afterbegin','<p><button data-order-action="admin">Online bestellingen en factuurtaken</button></p>');};
