@@ -39,6 +39,7 @@ button,summary { cursor:pointer; }
 .portal-context { display:flex; align-items:center; gap:14px; padding-bottom:18px; margin-bottom:30px; border-bottom:1px solid var(--line); }
 .portal-context p { margin:0; color:var(--muted); font-size:13px; }
 .portal-context span { color:var(--teal-bright); font:600 12px/1.6 var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+.portal-main:has(.portal-intro)>.portal-context { display:none; }
 h1,h2,h3 { margin:0 0 20px; font-weight:600; line-height:1.18; letter-spacing:-.035em; overflow-wrap:anywhere; }
 h1 { font-size:clamp(34px,4vw,48px); }
 h2 { font-size:28px; }
@@ -57,6 +58,8 @@ strong { color:var(--text); font-weight:600; }
 .card .eyebrow,dialog .eyebrow { color:var(--pearl-accent); }
 .card h1,dialog h1 { font-size:clamp(28px,3vw,40px); }
 .card h2,dialog h2 { font-size:26px; }
+.order-entry>button,.access-card form>button { width:100%; }
+.order-entry>button { margin-bottom:20px; }
 .card a,dialog a { color:var(--pearl-accent); }
 .card a:hover,dialog a:hover { color:#123e48; }
 .narrow { max-width:760px; margin-inline:auto; }
