@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Variana · Casusomgeving</title><script>
+const target=new URL('https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec');
+// Copy only the expected status parameters, and keep the secret out of query strings/referrers.
+const fragment=new URLSearchParams(location.hash.slice(1));
+const order=fragment.get('order'),token=fragment.get('token');
+if(/^ord_[a-f0-9]{32}$/.test(order||'')&&/^[a-f0-9]{64}$/.test(token||''))target.hash=new URLSearchParams({order,token}).toString();
+location.replace(target.href);
+</script></head><body><noscript><p><a href="https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec">Open de casusomgeving</a>. Voor het aanvraagformulier is JavaScript nodig.</p></noscript></body></html>

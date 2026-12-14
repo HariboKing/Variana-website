@@ -167,8 +167,8 @@ test('mail payload uses an order-bound fragment link and immutable terms even af
 });
 test('static GitHub entry forwards valid status fragments without exposing them as query parameters',async()=>{
   const index=await readFile(new URL('casus-index.html',import.meta.url),'utf8'),js=index.match(/<script>([\s\S]*)<\/script>/)[1];
-  let destination;const link={href:'https://script.google.com/example/exec'};
-  const c=vm.createContext({URL,URLSearchParams,document:{getElementById:()=>link},location:{hash:'#order=ord_'+ 'a'.repeat(32)+'&token='+'b'.repeat(64),replace:url=>destination=url}});new vm.Script(js).runInContext(c);
+  let destination;
+  const c=vm.createContext({URL,URLSearchParams,location:{hash:'#order=ord_'+ 'a'.repeat(32)+'&token='+'b'.repeat(64),replace:url=>destination=url}});new vm.Script(js).runInContext(c);
   assert.equal(new URL(destination).search,'');assert.equal(new URL(destination).hash,'#order=ord_'+'a'.repeat(32)+'&token='+'b'.repeat(64));
 });
 test('Google owner login uses only the authenticated active Google identity and the existing active admin account',()=>{
