@@ -3,9 +3,11 @@ const ORDER_POLICY_VERSION_ = 'variana-bestelling-2026-12-12-v1';
 function defaultOrderConfig_() {
   return {
     enabled: false,
+    checkoutVersion: 2,
     mode: 'test',
     approvedPolicyHash: '',
-    deliveryHours: 24,
+    deliveryHours: 48,
+    deliveryWorkingDays: 2,
     paymentTermDays: 14,
     dailyLimit: 3,
     merchant: {
@@ -30,6 +32,7 @@ function euroText_(cents) {
 }
 
 function orderPolicy_(config) {
+  if(config.checkoutVersion===2)return checkoutPolicy_(config);
   const m = config.merchant;
   const terms = [
     'BESTELVOORWAARDEN VARIANA — ' + ORDER_POLICY_VERSION_,
@@ -59,5 +62,5 @@ function orderPolicy_(config) {
 
 function orderConfig_() {
   const saved = props_().getProperty('ORDER_CONFIG');
-  return saved ? JSON.parse(saved) : defaultOrderConfig_();
+  return saved ? upgradeCheckoutConfig_(JSON.parse(saved)) : defaultOrderConfig_();
 }

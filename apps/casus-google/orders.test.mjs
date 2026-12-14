@@ -6,7 +6,7 @@ import legacy,{fixture,cryptoAdapter,clone} from './test.mjs';
 
 const creditFailure={status:400,data:{type:'error',error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}},requestId:'req_provider_credit'};
 
-const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
+const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs','Checkout.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
 const ctx=vm.createContext({console,Date,JSON,Intl});new vm.Script(files.join('\n\n')).runInContext(ctx);
 const Orders=vm.runInContext('OrderCore_',ctx),defaults=vm.runInContext('defaultOrderConfig_',ctx);
 const browser='a'.repeat(64),otherBrowser='b'.repeat(64);
@@ -18,7 +18,7 @@ function setup(live=false){
   const f=fixture();f.p.now=Date.parse('2026-12-12T12:00:00Z');
   // Renew only the synthetic local session after moving the clock.
   f.admin=f.p.login('randy@variana.nl','proof').token;
-  const c=defaults();const o=new Orders(f.p,c);
+  const c=defaults();c.checkoutVersion=1;c.deliveryHours=24;delete c.deliveryWorkingDays;const o=new Orders(f.p,c);
   if(live){c.enabled=true;c.mode='live';c.merchant.confirmed=true;c.merchant.vat='NL123456789B01';c.approvedPolicyHash=o.policy().hash;}
   return {...f,c,o};
 }
@@ -27,6 +27,10 @@ function draft(f,overrides={}){
 }
 function confirm(f,r,consents=business){return f.o.confirm({orderId:r.id,accessToken:r.accessToken,policyHash:r.policy.hash,token:f.admin,consents});}
 function mail(f,id,type='confirmation'){const claim=f.o.mailClaim(id,type);assert.ok(claim);f.o.mailFinish(id,type,{accepted:true,id:'mail-test'});}
+
+function setupV2(live=true){const f=setup(live);f.c.checkoutVersion=2;f.c.deliveryHours=48;f.c.deliveryWorkingDays=2;if(live)f.c.approvedPolicyHash=f.o.policy().hash;return f;}
+function draftV2(f,overrides={}){return draft(f,{checkoutVersion:2,productId:'blueprint',invoice:{...invoice,customerType:undefined,company:''},...overrides});}
+function confirmV2(f,r,overrides={}){return confirm(f,r,{termsAndCosts:true,directWaiver:true,...overrides});}
 
 test('all twenty existing seller-code regression scenarios pass',()=>assert.equal(legacy.passed,20));
 test('one product has exactly three authoritative VAT-inclusive prices',()=>{
@@ -266,7 +270,7 @@ test('consumer withdrawal while waiting for credit blocks retries and records th
 test('known credit shortage keeps public ordering available and announces the processing queue',()=>{
   const f=setup(true),now=Date.now(),properties=new Map([['ORDER_CONFIG',JSON.stringify(f.c)],['ORDER_MAIL_API_KEY','synthetic-mail-key'],['ORDER_QUEUE_LAST_OK',String(now)]]);
   const host=vm.createContext({console,JSON,Intl,Date,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);
-  host.core_=()=>f.p;host.props_=()=>({getProperty:k=>properties.get(k)||null});
+  host.core_=()=>f.p;host.orderConfig_=()=>clone(f.c);host.props_=()=>({getProperty:k=>properties.get(k)||null});
   assert.equal(vm.runInContext('orderCore_().ready()',host),true);properties.set('ORDER_CLAUDE_CREDIT_HOLD','true');assert.equal(vm.runInContext('orderCore_().ready()',host),true);assert.equal(vm.runInContext('orderCore_().catalog(false).processingDelayed',host),true);
   assert.equal(JSON.parse(properties.get('ORDER_CONFIG')).enabled,true);assert.equal(JSON.parse(properties.get('ORDER_CONFIG')).approvedPolicyHash,f.c.approvedPolicyHash);
   properties.delete('ORDER_CLAUDE_CREDIT_HOLD');assert.equal(vm.runInContext('orderCore_().ready()',host),true);
@@ -281,4 +285,66 @@ test('a known processing queue requires active customer acceptance and is preser
 
 test('a queue that appears after the summary cannot be silently accepted by a stale form',()=>{
   const f=setup(true),r=draft(f);assert.equal(r.processingDelayed,false);f.c.processingDelayed=true;assert.throws(()=>confirm(f,r));assert.equal(f.store.fullVoucher(r.id).order.invoiceTask,null);
+});
+
+test('direct checkout exposes the three confirmed audiences, three products and all nine fixed prices',()=>{
+  const f=setupV2(),c=f.o.catalog(false);assert.equal(c.checkoutVersion,2);assert.equal(c.audiences.length,3);assert.equal(c.products.length,3);
+  const expected={analyses:{startup_scaleup:50000,mkb:250000,enterprise:500000},blueprint:{startup_scaleup:150000,mkb:350000,enterprise:1250000},specialist:{startup_scaleup:150000,mkb:350000,enterprise:750000}};
+  for(const p of c.products)for(const q of p.offers){assert.equal(q.netCents,expected[p.id][q.packageId]);assert.equal(q.grossCents,q.netCents+Math.round(q.netCents*.21));}
+  assert.equal(c.deliveryWorkingDays,2);assert.equal(c.deliveryHours,48);
+});
+
+test('market analyses are one package containing all five requested analyses',()=>{
+  const f=setupV2(),r=draftV2(f,{productId:'analyses',packageId:'enterprise',grossCents:1});assert.equal(r.offer.scope.length,5);assert.equal(r.offer.netCents,500000);assert.equal(r.offer.grossCents,605000);assert.ok(r.offer.scope.includes('Stakeholderanalyse'));assert.ok(r.offer.scope.includes('Algehele marktanalyse'));
+});
+
+test('every specialist subtype has the confirmed audience price and other modules require a concrete name',()=>{
+  const f=setupV2();for(const moduleType of ['advice','scenarios','other']){const r=draftV2(f,{productId:'specialist',packageId:'enterprise',moduleType,moduleName:moduleType==='other'?'Marketingstrategie':null});assert.equal(r.offer.netCents,750000);assert.equal(r.offer.scope.length,1);}
+  assert.throws(()=>draftV2(f,{productId:'specialist'}));assert.throws(()=>draftV2(f,{productId:'specialist',moduleType:'other',moduleName:' '}));assert.throws(()=>draftV2(f,{productId:'blueprint',moduleType:'advice'}));assert.throws(()=>draftV2(f,{productId:'forged'}));
+});
+
+test('the new route requires product selection and does not infer a legal customer type from audience or company',()=>{
+  const f=setupV2();assert.throws(()=>draft(f));assert.throws(()=>draftV2(f,{productId:undefined}));
+  for(const packageId of ['enterprise','mkb','startup_scaleup']){const r=draftV2(f,{packageId,invoice:{...invoice,customerType:'business'}});assert.equal(r.invoice.customerType,'unspecified');}
+});
+
+test('a repeated draft cannot switch product, module or audience under the same submission key',()=>{
+  const f=setupV2(),key=cryptoAdapter.id('sub'),r=draftV2(f,{submissionKey:key});assert.equal(draftV2(f,{submissionKey:key}).id,r.id);
+  assert.throws(()=>draftV2(f,{submissionKey:key,productId:'analyses'}));assert.throws(()=>draftV2(f,{submissionKey:key,packageId:'enterprise'}));
+});
+
+test('both requested checkboxes are mandatory and their exact declarations are recorded without invented consents',()=>{
+  for(const key of ['termsAndCosts','directWaiver']){const f=setupV2(),r=draftV2(f);assert.throws(()=>confirmV2(f,r,{[key]:false}));assert.equal(f.store.fullVoucher(r.id).order.acceptedAt,undefined);}
+  const f=setupV2(),r=draftV2(f);const result=confirmV2(f,r);const v=f.store.fullVoucher(r.id);assert.equal(v.order.consents.waiverRequested,true);assert.equal(v.order.consents.requestImmediate,true);assert.equal(v.order.consents.acknowledgeFullPerformance,false);assert.equal(v.order.consents.declarationTexts.directWaiver,'Ik wil dat Variana direct na indiening start met de uitvoering en doe daarom vrijwillig afstand van mijn wettelijk recht op herroeping.');assert.equal(result.startAfter,f.o.now);
+  assert.equal(v.order.invoiceTask.amountCents,181500);assert.equal(v.order.invoiceTask.id,'inv_'+r.id);
+});
+
+test('the two-checkbox flow records a known queue in the first declaration and rejects silent queue changes',()=>{
+  const f=setupV2(),r=draftV2(f);f.c.processingDelayed=true;assert.throws(()=>confirmV2(f,r));const n=draftV2(f);confirmV2(f,n,{acknowledgeQueue:true});const v=f.store.fullVoucher(n.id);assert.match(v.order.consents.declarationTexts.termsAndCosts,/wachtrij/);assert.equal(v.order.consents.acknowledgeQueue,true);
+});
+
+test('new confirmation and start emails agree on product, scope, price, two workdays and the exact customer declarations',()=>{
+  const f=setupV2(),r=draftV2(f,{productId:'specialist',moduleType:'scenarios',packageId:'mkb'});confirmV2(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,{status:201,data:{id:'sesn_newScope'}});const v=f.store.fullVoucher(r.id);
+  ctx.newRecord=v;ctx.orderStatusUrl_=()=> 'https://example.test/status';const contract=vm.runInContext('orderContractText_(newRecord)',ctx),started=vm.runInContext("orderMailPayload_(newRecord,'started').text",ctx);
+  for(const text of [contract,started]){assert.match(text,/Scenariovergelijker/);assert.match(text,/twee werkdagen/);assert.match(text,/feestdagen/);assert.ok(!text.includes('24 uur'));}
+  assert.match(contract,/€ 4.235,00/);assert.ok(contract.includes(v.order.consents.declarationTexts.termsAndCosts));assert.ok(contract.includes(v.order.consents.declarationTexts.directWaiver));assert.ok(contract.includes(input.description));assert.ok(!contract.includes('eenmalige incasso'));
+});
+
+test('new research receives the chosen scope in a separate text block and preserves the exact original question',()=>{
+  const f=setupV2(),r=draftV2(f,{productId:'analyses'});confirmV2(f,r);mail(f,r.id);const reserved=f.o.reserve(r.id),sent=[];
+  const host=vm.createContext({console,Date,JSON,Intl,PortalError_:Error});new vm.Script(files.join('\n\n')).runInContext(host);host.core_=()=>f.p;host.lock_=fn=>fn();host.props_=()=>({deleteProperty:()=>{}});host.claude_=(m,path,payload)=>{sent.push(payload);return {status:201,data:{id:'sesn_selectedResearch'}};};host.reserved=reserved;vm.runInContext('startReserved_(reserved)',host);
+  assert.equal(sent.length,1);assert.equal(sent[0].initial_events[0].content.length,2);assert.match(sent[0].initial_events[0].content[0].text,/SWOT-analyse/);assert.equal(sent[0].initial_events[0].content[1].text,input.description);assert.equal(f.store.fullVoucher(r.id).description,input.description);assert.equal(sent[0].metadata.portal_request_id,reserved.voucher.case.id);
+});
+
+test('new direct orders retain withdrawal registration without treating a checkbox as proof of full performance',()=>{
+  const f=setupV2(),r=draftV2(f);confirmV2(f,r);const w=f.o.withdraw({orderId:r.id,accessToken:r.accessToken});assert.ok(w.withdrawal);assert.equal(f.o.reserve(r.id),null);assert.equal(f.store.fullVoucher(r.id).order.invoiceTask.state,'on_hold');
+});
+
+test('existing accepted orders retain their original price, deadline, declarations and immutable mail text after the upgrade',()=>{
+  const f=setup(true),r=draft(f);confirm(f,r);ctx.existingRecord=f.store.fullVoucher(r.id);const before=vm.runInContext('orderContractText_(existingRecord)',ctx);
+  f.c.checkoutVersion=2;f.c.deliveryHours=48;f.c.deliveryWorkingDays=2;ctx.existingRecord=f.store.fullVoucher(r.id);assert.equal(vm.runInContext('orderContractText_(existingRecord)',ctx),before);assert.equal(ctx.existingRecord.order.offer.deliveryHours,24);
+});
+
+test('upgrading saved checkout configuration preserves secrets and requires the new policy approval',()=>{
+  const f=setup(true),upgrade=vm.runInContext('upgradeCheckoutConfig_',ctx),next=upgrade(clone(f.c));assert.equal(next.enabled,true);assert.equal(next.checkoutVersion,2);assert.equal(next.deliveryWorkingDays,2);assert.equal(next.merchant.email,f.c.merchant.email);assert.equal(next.approvedPolicyHash,f.c.approvedPolicyHash);assert.equal(new Orders(f.p,next).ready(),false);
 });

@@ -30,6 +30,7 @@ function orderCore_() {
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
+  if(v.order.checkoutVersion===2)return checkoutContractText_(v);
   const o=v.order,b=o.invoice,a=o.consents,p=o.offer;
   return [
     o.mode==='test'?'TEST — geen betaalverplichting, factuur of echt onderzoek.':'BESTELBEVESTIGING VARIANA',
@@ -52,6 +53,7 @@ function orderStatusUrl_(v) {
 }
 function orderMailPayload_(v,type) {
   const o=v.order,base={from:o.sender,to:[o.invoice.email]};
+  if(type==='started'&&o.checkoutVersion===2)return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nDoelgroep: '+o.offer.targetGroup+'\nUitwerking: '+o.offer.product+'\nScope: '+o.offer.scope.join('; ')+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering '+checkoutDeliveryText_(o.offer)+'. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus:\n'+orderStatusUrl_(v)});
   if(type==='confirmation')return Object.assign(base,{subject:'Variana — bestelbevestiging '+v.id,text:orderContractText_(v)+'\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
   if(type==='started')return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering binnen '+o.offer.deliveryHours+' uur na de start. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
   if(type==='withdrawal')return Object.assign(base,{subject:'Variana — ontvangst herroepingsverzoek '+v.id,text:'Wij hebben je herroepingsverzoek ontvangen.\n\nBestelling: '+v.id+'\nReferentie: '+o.withdrawal.reference+'\nOntvangen: '+new Date(o.withdrawal.receivedAt).toISOString()+'\n'+(o.withdrawal.reviewRequired?'Variana beoordeelt het verzoek en eventuele kosten persoonlijk. Er wordt niet automatisch het gehele bedrag in rekening gebracht als annuleringskosten.':'Nog niet gestart werk is geblokkeerd. De factuurtaak staat stil.')+'\n\nContact: '+o.policy.contact});

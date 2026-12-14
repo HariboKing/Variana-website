@@ -1,5 +1,7 @@
 # Variana — verkoperscodes en bestellen op factuur
 
+**Actuele uitbreiding van 14 december 2026:** [Direct afnemen](DIRECT-AFNEMEN.md) beschrijft de nieuwe doelgroep-/productkeuze, bevestigde negen tarieven, twee werkdagen levertijd en de twee door Randy gevraagde akkoordverklaringen. De oudere bouwbeschrijving hieronder beschrijft ook de oorspronkelijke blauwdrukroute en dient als historie; bestaande aanvaarde orders behouden die oorspronkelijke momentopnamen.
+
 De bestaande website blijft op GitHub Pages. `/casus/` opent dezelfde Apps Script-webapp. De bestaande eenmalige verkoperscodes blijven werken, met dezelfde verkoperstoerekening en zonder nieuwe betaalstap.
 
 Deze uitbreiding voegt één product toe: bedrijfsplan/blauwdruk. De drie doelgroepen hebben verschillende prijzen vanwege de complexiteit. Definitief bestellen schept een betalingsverplichting; facturatie volgt handmatig achteraf. **Geen Mollie, incasso of automatische betaling.** Geen automatische resultaatmail. De agentversie wordt uit de bestaande Script Property gelezen; de fallback voor een nieuwe installatie is 9. De bestaande Claude-startparameters en oorspronkelijke vraag blijven gelijk.
