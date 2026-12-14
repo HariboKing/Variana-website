@@ -82,7 +82,7 @@ class OrderCore_ {
     if(old){if(old.order.mode!==mode||!this.p.eq(old.order.browserHash,browserHash)||!this.p.eq(old.order.payloadHash,payloadHash))this.fail('Deze bestelsessie bevat al andere gegevens. Begin een nieuwe bestelsessie.');return this.view(old,true);}
     if(this.all().filter(v=>v.order.mode===mode&&v.createdAt>this.now-3600000).length>=40)this.fail('Er zijn veel bestelsessies. Neem contact op met Variana.');
     const v={id:this.p.k.id('ord'),source:'internet',sellerId:null,issueId:data.submissionKey,codeHash:null,state:'draft',createdAt:this.now,claimHash:null,claimUntil:0,case:null,description:input.description,order:{checkoutVersion:this.c.checkoutVersion===2?2:1,mode,browserHash,payloadHash,expiresAt:this.now+1800000,offer,invoice,input:{...input,description:undefined},policy,outbox:[],invoiceTask:null}};
-    if(v.order.checkoutVersion===2)v.order.researchContext=checkoutResearchContext_(offer);
+    if(v.order.checkoutVersion===2){v.order.researchContext=checkoutResearchContext_(offer);v.order.processingDelayedAtQuote=this.c.processingDelayed===true;v.order.declarationTexts=checkoutConsentTexts_(offer,v.order.processingDelayedAtQuote);}
     v.order.accessHash=this.p.hash('order-access-token',this.accessToken(v));
     this.s.saveVoucher(v);
     const saved=this.s.fullVoucher(v.id);
@@ -108,11 +108,12 @@ class OrderCore_ {
     o.processingDelayedAtAcceptance=this.c.processingDelayed===true;
     o.sender=this.c.mailFrom;
     o.consents={terms:true,obligation:true,authority:!consumer&&a.authority===true,businessDirect:!consumer&&a.businessDirect===true,startChoice:consumer?a.startChoice:'immediate',requestImmediate:consumer&&a.startChoice==='immediate'&&a.requestImmediate===true,acknowledgeCosts:consumer&&a.startChoice==='immediate'&&a.acknowledgeCosts===true,acknowledgeFullPerformance:consumer&&a.startChoice==='immediate'&&a.acknowledgeFullPerformance===true};
-    if(newFlow)o.consents={terms:true,obligation:true,termsAndCosts:true,directWaiver:true,startChoice:'immediate',requestImmediate:true,acknowledgeCosts:true,waiverRequested:true,acknowledgeFullPerformance:false,declarationTexts:checkoutConsentTexts_(o.offer,o.processingDelayedAtAcceptance)};
+    if(newFlow)o.consents={terms:true,obligation:true,termsAndCosts:true,directWaiver:true,startChoice:'immediate',requestImmediate:true,acknowledgeCosts:true,waiverRequested:true,acknowledgeFullPerformance:false,declarationTexts:o.declarationTexts||checkoutConsentTexts_(o.offer,o.processingDelayedAtAcceptance)};
     o.withdrawalEnd=consumer?withdrawalEnd_(this.now):null;
     o.startAfter=!newFlow&&consumer&&a.startChoice==='deferred'?o.withdrawalEnd:this.now;
     o.invoiceTask={id:'inv_'+v.id,state:o.mode==='test'?'test':'to_invoice',createdAt:this.now,amountCents:o.offer.grossCents,invoiceNumber:null};
     o.consents.acknowledgeQueue=o.processingDelayedAtAcceptance&&a.acknowledgeQueue===true;
+    if(newFlow)o.consents.acknowledgeQueue=(o.processingDelayedAtQuote===true||o.processingDelayedAtAcceptance)&&a.acknowledgeQueue===true;
     v.state='order_confirmed'; this.event(v,'confirmation'); this.s.saveVoucher(v);
     const saved=this.s.fullVoucher(v.id);
     if(!saved||saved.order.acceptedAt!==this.now||saved.description!==v.description)throw Error('order_acceptance_verification_failed');
@@ -123,7 +124,7 @@ class OrderCore_ {
     const result={id:v.id,mode:o.mode,state:v.state,offer:o.offer,invoice:o.invoice,input:o.input,policy:o.policy,acceptedAt:o.acceptedAt||null,startAfter:o.startAfter||null,withdrawalEnd:o.withdrawalEnd||null,withdrawal:o.withdrawal||null,fulfilledAt:o.fulfilledAt||null,caseId:v.case?v.case.id:null,mail:o.outbox.map(x=>({type:x.type,state:x.state})),invoiceState:o.invoiceTask?o.invoiceTask.state:null,canWithdraw:o.invoice.customerType==='consumer'&&!!o.acceptedAt&&!o.withdrawal};
     result.processingDelayed=o.acceptedAt?o.processingDelayedAtAcceptance===true:this.c.processingDelayed===true;
     result.checkoutVersion=o.checkoutVersion||1;
-    if(result.checkoutVersion===2)result.consentTexts=o.consents&&o.consents.declarationTexts||checkoutConsentTexts_(o.offer,result.processingDelayed);
+    if(result.checkoutVersion===2){if(!o.acceptedAt&&o.processingDelayedAtQuote!==undefined)result.processingDelayed=o.processingDelayedAtQuote;result.consentTexts=o.consents&&o.consents.declarationTexts||o.declarationTexts||checkoutConsentTexts_(o.offer,result.processingDelayed);}
     if(result.checkoutVersion===2)result.canWithdraw=!!o.acceptedAt&&!o.withdrawal;
     if(includeToken)result.accessToken=this.accessToken(v);
     return result;

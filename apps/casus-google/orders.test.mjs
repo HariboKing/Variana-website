@@ -348,3 +348,8 @@ test('existing accepted orders retain their original price, deadline, declaratio
 test('upgrading saved checkout configuration preserves secrets and requires the new policy approval',()=>{
   const f=setup(true),upgrade=vm.runInContext('upgradeCheckoutConfig_',ctx),next=upgrade(clone(f.c));assert.equal(next.enabled,true);assert.equal(next.checkoutVersion,2);assert.equal(next.deliveryWorkingDays,2);assert.equal(next.merchant.email,f.c.merchant.email);assert.equal(next.approvedPolicyHash,f.c.approvedPolicyHash);assert.equal(new Orders(f.p,next).ready(),false);
 });
+
+test('the exact declarations shown in the summary survive a queue clearing before acceptance',()=>{
+  const f=setupV2();f.c.processingDelayed=true;const r=draftV2(f);assert.match(r.consentTexts.termsAndCosts,/wachtrij/);f.c.processingDelayed=false;
+  confirmV2(f,r,{acknowledgeQueue:true});const v=f.store.fullVoucher(r.id);assert.equal(v.order.consents.declarationTexts.termsAndCosts,r.consentTexts.termsAndCosts);assert.equal(v.order.consents.declarationTexts.directWaiver,r.consentTexts.directWaiver);assert.equal(v.order.consents.acknowledgeQueue,true);
+});
