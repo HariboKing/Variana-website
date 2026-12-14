@@ -415,14 +415,18 @@ test('an accepted specialist order awaiting its first start uses the blueprint d
   host.reserved=f.o.reserve(r.id);vm.runInContext('startReserved_(reserved)',host);assert.equal(sent.length,1);
 });
 
-test('all new checkout price displays, the binding acceptance and the receipt show net amounts only while invoicing retains VAT',async()=>{
+test('checkout reveals the net price only inside the final terms and payment checkbox while receipts and invoice VAT remain correct',async()=>{
   const f=setupV2(),catalog=f.o.catalog(false),r=draftV2(f,{productId:'specialist',moduleType:'scenarios',packageId:'mkb'});confirmV2(f,r);
   let output='';const ui=vm.createContext({console,Date,JSON,Intl,uid:()=> 'synthetic',home:()=>{},admin:()=>{},document:{addEventListener:()=>{},querySelector:()=>null},html:s=>output=s,esc:s=>String(s),field:()=>'',checkField:(name,text)=>'<label>'+text+'</label>',orderCatalog:catalog});
   const source=(await readFile(new URL('OrderUI.js',import.meta.url),'utf8')).replace('/* CHECKOUT_UI */',await readFile(new URL('CheckoutUI.js',import.meta.url),'utf8'));new vm.Script(source).runInContext(ui);ui.catalog=catalog;ui.record=r;ui.details={description:input.description};
   vm.runInContext('orderCatalog=catalog;checkoutChoice={packageId:"mkb",productId:"specialist",moduleType:null};orderInput=details;orderProducts()',ui);
-  assert.ok(output.includes('€ 2.500,00 exclusief btw'));assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
-  vm.runInContext('checkoutChoice.moduleType="scenarios";orderInput=null;orderDetails()',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
-  vm.runInContext('orderInput=details;orderSummary(record)',ui);assert.ok(output.includes('Bestel met betalingsverplichting — € 3.500,00 exclusief btw'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
+  assert.ok(!output.includes('€'));assert.ok(output.includes('Marktanalyses'));assert.ok(output.includes('Bedrijfsplan / blauwdruk'));
+  vm.runInContext('checkoutChoice.moduleType="scenarios";orderInput=null;orderDetails()',ui);assert.ok(!output.includes('€'));
+  vm.runInContext('orderInput=details;orderSummary(record)',ui);
+  const [summary,acceptance]=output.split('<h2>Akkoord en opdracht</h2>');assert.ok(!summary.includes('€'));
+  const priceCheckbox=acceptance.match(/<label[^>]*><input type="checkbox" name="termsAndCosts" required>([\s\S]*?)<\/label>/);assert.ok(priceCheckbox);assert.ok(priceCheckbox[1].includes('Algemene voorwaarden'));
+  assert.ok(priceCheckbox[1].includes('Ik ben mij ervan bewust dat ik een dienst ter waarde van € 3.500,00 exclusief btw afneem en ga akkoord met het betalen hiervan.'));
+  assert.equal((output.match(/€/g)||[]).length,1);assert.ok(output.includes('<button>Bestel met betalingsverplichting</button>'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
   ui.record=f.o.status({orderId:r.id,accessToken:r.accessToken});await vm.runInContext('orderReceipt(record)',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
   const v=f.store.fullVoucher(r.id);assert.equal(v.order.offer.vatCents,73500);assert.equal(v.order.invoiceTask.amountCents,423500);assert.match(v.order.consents.declarationTexts.termsAndCosts,/€ 3.500,00 exclusief btw/);
 });

@@ -4,7 +4,7 @@ Route: Direct afnemen → doelgroep → uitwerking → gegevens → akkoord en b
 
 ## Vast bevestigde tarieven
 
-Alle bedragen exclusief 21% btw, per losse opdracht. Productkeuze, gegevenspagina, samenvatting, definitieve bestelknop, akkoordtekst, bestelstatus en nieuwe klantbevestigingen tonen uitsluitend het bedrag exclusief btw. De server bewaart de btw en het bedrag inclusief btw voor de latere factuurtaak. Betaling achteraf per factuur, termijn veertien kalenderdagen. Geen online betaling of incasso.
+Alle bedragen exclusief 21% btw, per losse opdracht. Tijdens bestellen wordt de prijs pas bij **Akkoord en opdracht** getoond, uitsluitend in de verplichte verklaring bij de algemene voorwaarden en betaling. Productkeuze, gegevenspagina, de voorafgaande samenvatting en de definitieve bestelknop bevatten geen bedrag. De bestelstatus en nieuwe klantbevestigingen tonen na bestelling het bedrag exclusief btw. De server bewaart de btw en het bedrag inclusief btw voor de latere factuurtaak. Betaling achteraf per factuur, termijn veertien kalenderdagen. Geen online betaling of incasso.
 
 | Doelgroep | Marktanalyses | Bedrijfsplan / blauwdruk | Specialistische module |
 | --- | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ Het analysepakket omvat alle vijf analyses: SWOT, concurrentie, stakeholders, om
 
 De klant krijgt geen zakelijke/particuliere keuzelijst. De juridische hoedanigheid wordt niet uit doelgroep of bedrijfsnaam afgeleid. Twee niet vooraf aangevinkte verklaringen worden met hun exacte tekst, tijdstip, voorwaardenversie en oorspronkelijke invoer opgeslagen:
 
-1. Algemene voorwaarden en privacy, directe kosten en betalingsverplichting voor de getoonde prijs achteraf per factuur. Bij bekende wachtrij vermeldt deze verklaring ook het wachten op verwerking.
+1. Algemene voorwaarden en privacy, met: “Ik ben mij ervan bewust dat ik een dienst ter waarde van € [bedrag] exclusief btw afneem en ga akkoord met het betalen hiervan.” Dezelfde verklaring vermeldt de directe kosten en facturatie achteraf. Bij bekende wachtrij vermeldt deze verklaring ook het wachten op verwerking.
 2. De door Randy gevraagde verklaring: “Ik wil dat Variana direct na indiening start met de uitvoering en doe daarom vrijwillig afstand van mijn wettelijk recht op herroeping.”
 
 De link Algemene voorwaarden opent de huidige daadwerkelijk beschikbare bestelvoorwaarden. Randy levert later aanvullende algemene voorwaarden; er worden geen niet beschikbare teksten als aanvaard geregistreerd. De verklaring wordt als afstandverzoek vastgelegd, zonder een niet gegeven apart akkoord met volledige uitvoering te fabriceren. Bestaande herroepingsregistratie en menselijke beoordeling blijven bestaan.
