@@ -50,10 +50,12 @@ document.addEventListener('submit',async e=>{
     if(action==='audience'){
       const id=f.get('packageId');if(!orderCatalog.audiences.some(a=>a.id===id))throw Error('Kies je doelgroep.');checkoutChoice.packageId=id;orderSubmission=uid('sub');orderProducts();
     }else if(action==='product'){
-      checkoutChoice.productId=f.get('productId');checkoutChoice.moduleType=f.get('moduleType')||null;checkoutChoice.moduleName=checkoutChoice.moduleType==='other'?String(f.get('moduleName')||'').trim():null;orderSubmission=uid('sub');orderDetails();
+      checkoutChoice.productId=f.get('productId');checkoutChoice.moduleType=f.get('moduleType')||null;checkoutChoice.moduleName=checkoutChoice.moduleType==='other'?String(f.get('moduleName')||'').trim():null;orderSubmission=uid('sub');orderConcept();
+    }else if(action==='concept'){
+      orderConceptInput=Object.fromEntries(f);orderSubmission=uid('sub');orderDetails();
     }else if(action==='draft'){
-      orderInput=Object.fromEntries(f);orderInput.standardVat=f.has('standardVat');
-      const b=orderInput,result=await api({action:'orderDraft',preview:orderPreview,token,browser,submissionKey:orderSubmission,checkoutVersion:2,...checkoutChoice,website:b.website,invoice:{...b,country:'NL'},input:{customerName:b.name,customerEmail:b.email,organisation:b.company,title:b.title,description:b.description}});
+      orderInput=Object.fromEntries(f);
+      const b=orderInput,result=await api({action:'orderDraft',preview:orderPreview,token,browser,submissionKey:orderSubmission,checkoutVersion:2,...checkoutChoice,website:b.website,invoice:{...b,country:'NL'},input:{customerName:b.name,customerEmail:b.email,organisation:b.company,title:orderConceptInput.title,description:orderConceptInput.description}});
       orderLocation(result.id,result.accessToken);orderSummary(result);
     }else if(action==='confirm'){
       const consents={termsAndCosts:f.has('termsAndCosts'),directWaiver:f.has('directWaiver'),acknowledgeQueue:orderDraft.processingDelayed&&f.has('termsAndCosts')};
@@ -80,8 +82,10 @@ document.addEventListener('click',async e=>{
       case 'preview':orderInput=null;await orderForm(true);break;
       case 'admin':await ordersAdmin();break;
       case 'edit':orderSubmission=uid('sub');orderDetails();break;
-      case 'backAudience':rememberOrderDetails();orderAudience();break;
-      case 'backProducts':rememberOrderDetails();orderSubmission=uid('sub');orderProducts();break;
+      case 'editConcept':orderSubmission=uid('sub');orderConcept();break;
+      case 'backConcept':rememberOrderDetails();orderConcept();break;
+      case 'backAudience':rememberOrderConcept();rememberOrderDetails();orderAudience();break;
+      case 'backProducts':rememberOrderConcept();rememberOrderDetails();orderSubmission=uid('sub');orderProducts();break;
       case 'viewTerms':showOrderPolicy('terms');break;
       case 'viewPrivacy':showOrderPolicy('privacy');break;
       case 'downloadPolicy':downloadText('Variana-voorwaarden.txt',orderDraft.policy.terms+'\n\n'+orderDraft.policy.privacy);break;

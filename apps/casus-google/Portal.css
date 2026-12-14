@@ -80,6 +80,9 @@ fieldset { margin:22px 0; padding:18px; border:1px solid var(--pearl-line); bord
 legend { padding:0 8px; font-weight:600; color:var(--text); }
 button,.button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:49px; padding:12px 22px; border:1px solid var(--interface-navy); border-radius:6px; background:var(--interface-navy); color:#fff; font-size:14px; font-weight:600; line-height:1.4; text-align:center; text-decoration:none; transition:background .18s ease,border-color .18s ease; }
 button:not(:disabled):hover,.button:hover { background:var(--interface-navy-hover); border-color:var(--interface-navy-hover); color:#fff; }
+.order-submit { flex-direction:column; gap:4px; max-width:100%; }
+.order-submit-title { font-size:18px; text-transform:uppercase; overflow-wrap:anywhere; }
+.order-submit-obligation { display:block; font-size:12px; font-weight:400; }
 .card .button,dialog .button { color:#fff; }
 button:disabled { opacity:1; background:#d5e3ea; color:var(--pearl-muted); border-color:var(--pearl-line); cursor:default; }
 .secondary { color:var(--pearl-ink); background:var(--pearl-card); border-color:#829ca8; }

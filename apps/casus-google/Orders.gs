@@ -53,9 +53,10 @@ class OrderCore_ {
   invoice(data) {
     const newFlow=this.c.checkoutVersion===2;
     if(!newFlow&&!['business','consumer'].includes(data.customerType))this.fail('Kies of je zakelijk of als particulier bestelt.');
-    if(data.country!=='NL'||data.standardVat!==true)this.fail('Voor een buitenlands factuuradres of een afwijkende btw-behandeling: vraag Variana om een persoonlijke offerte.');
+    if(data.country!=='NL'||(!newFlow&&data.standardVat!==true)||(newFlow&&![undefined,true].includes(data.standardVat)))this.fail('Voor een buitenlands factuuradres of een afwijkende btw-behandeling: vraag Variana om een persoonlijke offerte.');
     const b=(v,n,label,required=true)=>this.p.bounded(v,n,label,required).trim();
     const result={customerType:newFlow?'unspecified':data.customerType,name:b(data.name,120,'de factuurnaam'),email:this.p.email(data.email),company:b(data.company,200,'de bedrijfsnaam',!newFlow&&data.customerType==='business'),kvk:b(data.kvk,8,'het KvK-nummer',false),vatId:b(data.vatId,20,'het btw-id',false),street:b(data.street,200,'straat en huisnummer'),postalCode:b(data.postalCode,7,'de postcode').toUpperCase(),city:b(data.city,120,'de plaats'),country:'NL',standardVat:true};
+    if(newFlow)result.standardVatDeclared=data.standardVat===true;
     if(result.kvk&&!/^\d{8}$/.test(result.kvk))this.fail('Het optionele KvK-nummer bestaat uit acht cijfers.');
     if(!/^[1-9]\d{3}\s?[A-Z]{2}$/.test(result.postalCode))this.fail('Controleer de Nederlandse postcode.');
     return result;

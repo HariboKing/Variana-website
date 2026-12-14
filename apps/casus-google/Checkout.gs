@@ -1,5 +1,5 @@
 // Direct-afnemen catalog and immutable order declarations. Amounts are cents, excluding VAT.
-const CHECKOUT_POLICY_VERSION_='variana-direct-afnemen-2026-12-14-v3';
+const CHECKOUT_POLICY_VERSION_='variana-direct-afnemen-2026-12-14-v4';
 function checkoutAudiences_(){return [
   {id:'enterprise',name:'Enterprise',description:'Zeer grote en complexe vraagstukken met extreem veel variabelen, zoals grote personeelsbestanden en omvangrijke stakeholdernetwerken.'},
   {id:'mkb',name:'MKB',description:'Vraagstukken met personeel en bestaande netwerken, beginnende of bestaande marktpenetratie en opschaling van de organisatie.'},
@@ -42,7 +42,7 @@ function checkoutInternalMail_(v){
     'Bestelling: '+v.id+'\nOntvangen: '+new Date(o.acceptedAt).toISOString(),
     'Doelgroep: '+p.targetGroup+'\nComplexiteit: '+p.targetDescription+'\nBestelde uitwerking: '+p.product+'\nSpecialistische keuze: '+(p.moduleName||'niet van toepassing')+'\nScope: '+p.scope.join('; '),
     'Prijs: '+euroText_(p.netCents)+' exclusief btw. Factuur achteraf; betalingstermijn '+p.paymentTermDays+' kalenderdagen.\nLevertijd: '+checkoutDeliveryText_(p)+'.',
-    'CONTACT- EN FACTUURGEGEVENS\nNaam: '+b.name+'\nE-mailadres: '+b.email+'\nOrganisatie / bedrijfsnaam: '+(b.company||'(niet ingevuld)')+'\nKvK-nummer: '+(b.kvk||'(niet ingevuld)')+'\nBtw-id: '+(b.vatId||'(niet ingevuld)')+'\nStraat en huisnummer: '+b.street+'\nPostcode: '+b.postalCode+'\nPlaats: '+b.city+'\nLand: '+b.country+'\nReguliere Nederlandse btw-behandeling (21%): '+(b.standardVat?'bevestigd':'niet bevestigd'),
+    'CONTACT- EN FACTUURGEGEVENS\nNaam: '+b.name+'\nE-mailadres: '+b.email+'\nOrganisatie / bedrijfsnaam: '+(b.company||'(niet ingevuld)')+'\nKvK-nummer: '+(b.kvk||'(niet ingevuld)')+'\nBtw-id: '+(b.vatId||'(niet ingevuld)')+'\nStraat en huisnummer: '+b.street+'\nPostcode: '+b.postalCode+'\nPlaats: '+b.city+'\nLand: '+b.country+'\n'+(b.standardVatDeclared===false?'Btw-behandeling: 21% (systeeminstelling; geen afzonderlijk klantakkoord gevraagd)':'Reguliere Nederlandse btw-behandeling (21%): '+(b.standardVat?'bevestigd':'niet bevestigd')),
     'OORSPRONKELIJKE CASUSGEGEVENS\nContactnaam: '+o.input.customerName+'\nE-mailadres: '+o.input.customerEmail+'\nOrganisatie: '+(o.input.organisation||'(niet ingevuld)')+'\nTitel: '+o.input.title+'\n\n'+v.description,
     'KLANTAKKOORDEN\n1. '+a.declarationTexts.termsAndCosts+'\n2. '+a.declarationTexts.directWaiver+'\nBeide actief bevestigd op '+new Date(o.acceptedAt).toISOString()+'.\nWachtrij aanvaard: '+(a.acknowledgeQueue?'ja':'niet van toepassing')+'\nVoorwaardenversie: '+o.policy.version,
     'INTERNE UITVOERING\nDe automatische verwerking genereert het volledige bedrijfsplan / de blauwdruk en bewaart dit in Drive.'+(p.productId==='specialist'?' Deze specialistische bestelling moet door Variana handmatig worden uitgewerkt vanuit de gegenereerde blauwdruk.':p.productId==='analyses'?' Variana controleert en levert het bestelde analysepakket vanuit de gegenereerde blauwdruk.':' Variana controleert de blauwdruk voor oplevering.')+'\nDeze interne werkwijze maakt geen deel uit van de klantbevestiging.'
@@ -50,6 +50,7 @@ function checkoutInternalMail_(v){
 }
 function checkoutPolicy_(config){
   const old=orderPolicy_({...config,checkoutVersion:1}),terms=old.terms.replaceAll(ORDER_POLICY_VERSION_,CHECKOUT_POLICY_VERSION_)
+    .replace('Door de definitieve knop Bestel met betalingsverplichting te gebruiken,','Door de definitieve aanvraagknop met de vermelding (met betaalverplichting) te gebruiken,')
     .replace('De bij de bestelsamenvatting getoonde eenmalige prijs, doelgroep en btw-specificatie gelden voor deze bestelling.','De bij de bestelsamenvatting getoonde eenmalige prijs exclusief btw en doelgroep gelden voor deze bestelling. Alle genoemde bedragen zijn exclusief 21% btw; de btw wordt op de factuur toegevoegd.')
     .replace(/^Product:.*$/m,'Product: de gekozen marktanalyses, het bedrijfsplan / de blauwdruk of één specialistische module. Het analysepakket omvat SWOT-, concurrentie-, stakeholder-, omgevings- en algehele marktanalyse. De doelgroep en gekozen uitwerking bepalen de prijs. De bestelsamenvatting legt het product en de scope vast.')
     .replace(/^Uitvoering begint.*$/m,'Uitvoering wordt direct na de definitieve bestelling en bevestiging aangevraagd. Bij een technische wachtrij blijft de opdracht bewaard en wordt deze automatisch hervat zodra verwerking beschikbaar is. Oplevering: '+checkoutDeliveryText_({deliveryWorkingDays:2})+'. Het resultaat wordt intern op inhoud en kwaliteit gecontroleerd en volgens de bestaande afspraken gedeeld.');

@@ -1,6 +1,6 @@
 # Direct afnemen — 14 december 2026
 
-Route: Direct afnemen → doelgroep → uitwerking → gegevens → akkoord en bestelling. De bestaande eenmalige verkoperscodes blijven beschikbaar. De Variana-huisstijl blijft behouden.
+Route: Direct afnemen → doelgroep → uitwerking → toelichting → contact- en factuurgegevens → akkoord en aanvraag. De bestaande eenmalige verkoperscodes blijven beschikbaar. De Variana-huisstijl blijft behouden.
 
 ## Vast bevestigde tarieven
 
@@ -22,6 +22,12 @@ De klant krijgt geen zakelijke/particuliere keuzelijst. De juridische hoedanighe
 2. De door Randy gevraagde verklaring: “Ik wil dat Variana direct na indiening start met de uitvoering en doe daarom vrijwillig afstand van mijn wettelijk recht op herroeping.”
 
 De link Algemene voorwaarden opent de huidige daadwerkelijk beschikbare bestelvoorwaarden. Randy levert later aanvullende algemene voorwaarden; er worden geen niet beschikbare teksten als aanvaard geregistreerd. De verklaring wordt als afstandverzoek vastgelegd, zonder een niet gegeven apart akkoord met volledige uitvoering te fabriceren. Bestaande herroepingsregistratie en menselijke beoordeling blijven bestaan.
+
+De klant licht eerst het idee of vraagstuk toe op een aparte pagina. Voor een blauwdruk vraagt de tekst uitsluitend om het product of de dienst; voor de vijf analyses om brede informatie over product/dienst, organisatie, doelgroepen, behoeften, problemen, oplossingen en team; voor een specialistische module om een concrete vraag en zo veel mogelijk toelichting. Pas daarna volgen de contact- en factuurvelden. Teruggaan en wijzigen bewaart beide delen van de invoer. De oorspronkelijke titel en toelichting worden bij de serveraanvraag met de later ingevoerde gegevens samengevoegd.
+
+Het blok over factuurland en het btw-vinkje staan niet meer in het formulier. De bestaande serverberekening blijft 21% btw toepassen; nieuwe registraties leggen vast dat hiervoor geen afzonderlijke klantverklaring is gevraagd. De interne mail noemt dit een systeeminstelling. Historische klantverklaringen en mailinhoud blijven behouden.
+
+De definitieve knop toont groot en in hoofdletters **VRAAG [GEKOZEN PRODUCT] AAN**, met klein daaronder **(met betaalverplichting)**. Bij een specialistische bestelling gebruikt de knop de gekozen module, zoals Scenariovergelijker. De tekst onder de knop luidt: **De uitvoering start direct. Er wordt niet direct online betaald.** De technische bescherming tegen dubbele starts en de bestaande tegoedwachtrij blijven bestaan. Besloten beheertests houden de expliciete kosteloze proefknop.
 
 ## Uitvoering en bevestigingen
 
