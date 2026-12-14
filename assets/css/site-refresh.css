@@ -1,8 +1,17 @@
 /* Shared additions for the service pages, footer and privacy controls. */
-.footer-fact { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
-.site-footer .footer-legal { display: flex; flex-wrap: wrap; gap: 5px 16px; }
-.site-footer .footer-legal a { display: inline; }
-.footer-cookie-link { padding: 0; border: 0; background: transparent; color: var(--muted, #a8bacb); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .footer-grid > div:not(.footer-brand) a,
+.site-footer .footer-grid .footer-fact,
+.site-footer .footer-cookie-link {
+  margin: 0 0 11px;
+  color: #a2b6c9;
+  font: 400 14px/1.65 var(--font);
+}
+.footer-fact { overflow-wrap: anywhere; }
+.site-footer .footer-legal { display: flex; flex-direction: column; }
+.site-footer .footer-legal a { display: block; width: fit-content; }
+.footer-cookie-link { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; text-align: left; text-decoration: none; }
+.site-footer .footer-grid > div:not(.footer-brand) a:hover,
+.site-footer .footer-cookie-link:hover { color: var(--teal); }
 .service-table-wrap { max-width: 100%; margin: 28px 0; overflow-x: auto; border: 1px solid #536a7b; border-radius: 12px; background: #102335; }
 .service-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; line-height: 1.65; }
 .service-table caption { padding: 18px 22px; text-align: left; color: #b6c8d4; font-size: 14px; }
