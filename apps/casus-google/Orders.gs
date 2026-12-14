@@ -93,6 +93,7 @@ class OrderCore_ {
   event(v,type) { if(!v.order.outbox.some(x=>x.type===type))v.order.outbox.push({type,key:v.id+':'+type,state:'queued',createdAt:this.now}); }
   confirm(data) {
     let v=this.authorized(data.orderId,data.accessToken),o=v.order;
+    if(o.adminCancellation)return this.view(v);
     if(o.acceptedAt)return this.view(v);
     if(o.mode==='test')this.p.actor(data.token,true);else this.access(false);
     if(v.state!=='draft'||o.expiresAt<=this.now||!this.p.eq(data.policyHash,o.policy.hash)||!this.p.eq(o.policy.hash,this.policy().hash))this.fail('De samenvatting is verlopen of aangepast. Controleer een nieuwe samenvatting.');
@@ -129,6 +130,10 @@ class OrderCore_ {
     result.checkoutVersion=o.checkoutVersion||1;
     if(result.checkoutVersion===2){if(!o.acceptedAt&&o.processingDelayedAtQuote!==undefined)result.processingDelayed=o.processingDelayedAtQuote;result.consentTexts=o.consents&&o.consents.declarationTexts||o.declarationTexts||checkoutConsentTexts_(o.offer,result.processingDelayed);}
     if(result.checkoutVersion===2)result.canWithdraw=!!o.acceptedAt&&!o.withdrawal;
+    if(o.adminCancellation){
+      result.cancelledAt=o.adminCancellation.at;
+      result.canWithdraw=false;
+    }
     if(includeToken)result.accessToken=this.accessToken(v);
     return result;
   }
@@ -136,6 +141,7 @@ class OrderCore_ {
   contract(data) { const v=this.s.fullVoucher(this.authorized(data.orderId,data.accessToken).id);return {order:this.view(v),description:v.description,consents:v.order.consents||null}; }
   withdraw(data) {
     const v=this.authorized(data.orderId,data.accessToken),o=v.order;
+    if(o.adminCancellation)return this.view(v);
     if(!o.acceptedAt||o.invoice.customerType==='business')this.fail('Deze functie is bestemd voor particuliere bestellingen. Neem voor deze opdracht contact op met Variana.');
     if(o.withdrawal)return this.view(v);
     const ended=this.now>=o.withdrawalEnd||!!o.fulfilledAt&&o.consents.acknowledgeFullPerformance;
@@ -148,7 +154,7 @@ class OrderCore_ {
   }
   reserve(id) {
     let v=this.find(id),o=v.order;
-    if(!o.acceptedAt||o.withdrawal||o.fulfilledAt||o.startAfter>this.now)return null;
+    if(!o.acceptedAt||o.adminCancellation||o.withdrawal||o.fulfilledAt||o.startAfter>this.now)return null;
     if(!o.outbox.some(x=>x.type==='confirmation'&&x.state==='accepted'))return null;
     if(v.case){
       const c=v.case,recovery=c.creditRecovery;
@@ -174,7 +180,9 @@ class OrderCore_ {
     prepared.test=o.mode==='test';return prepared;
   }
   mailClaim(id,type) {
-    const v=this.find(id),e=v.order.outbox.find(x=>x.type===type);
+    const v=this.find(id);
+    if(v.order.adminCancellation)return null;
+    const e=v.order.outbox.find(x=>x.type===type);
     if(!e||['accepted','manual_review'].includes(e.state))return null;
     if(e.lastAttempt&&this.now-e.lastAttempt<120000)return null;
     if(e.firstAttempt&&this.now-e.firstAttempt>=23*3600000){e.state='manual_review';this.s.saveVoucher(v);return null;}
@@ -184,12 +192,15 @@ class OrderCore_ {
   mailFinish(id,type,response) {
     const v=this.find(id),e=v.order.outbox.find(x=>x.type===type);
     if(!e||e.state==='accepted')return;
+    // Keep an actual acceptance on record if the send was already in flight.
+    if(v.order.adminCancellation&&!response.accepted)return;
     e.state=response.accepted?'accepted':response.permanent?'manual_review':'uncertain';
     if(response.accepted){e.providerId=response.id;e.acceptedAt=this.now;}
     this.s.saveVoucher(v);
   }
   sync(id) {
     const v=this.find(id);
+    if(v.order.adminCancellation)return;
     if(v.case&&v.case.state==='started')this.event(v,'started');
     this.s.saveVoucher(v);
   }
@@ -197,8 +208,40 @@ class OrderCore_ {
     this.p.actor(token,true);
     return this.all().filter(v=>v.order.acceptedAt).map(v=>({id:v.id,mode:v.order.mode,state:v.state,title:v.order.input.title,email:v.order.invoice.email,amountCents:v.order.offer.grossCents,netCents:v.order.offer.netCents,acceptedAt:v.order.acceptedAt,invoiceTask:v.order.invoiceTask,withdrawal:v.order.withdrawal||null,mail:v.order.outbox.map(e=>({type:e.type,state:e.state})),caseId:v.case?v.case.id:null}));
   }
+  canCancel(v) {
+    const order=v.order,casus=v.case;
+    if(!order.acceptedAt||order.adminCancellation||order.withdrawal||order.fulfilledAt)return false;
+    if(!casus)return ['order_confirmed','claimed'].includes(v.state);
+    // A reservation already in flight or an unknown provider result may have started work.
+    return !casus.sessionId&&!casus.startedAt&&['waiting_credit','rejected'].includes(casus.state);
+  }
+  cancelBeforeStart(v,actor,confirmed) {
+    const order=v.order;
+    if(order.adminCancellation)return this.view(v);
+    if(confirmed!==true)this.fail('Bevestig welke aanvraag je wilt annuleren.');
+    if(!this.canCancel(v))this.fail('Deze aanvraag kan niet vóór de start worden geannuleerd. Vernieuw het overzicht om de actuele status te bekijken.');
+
+    order.adminCancellation={at:this.now,by:actor.id,previousState:v.state};
+    v.state='cancelled';
+    if(v.case){
+      v.case.state='cancelled';
+      v.case.updatedAt=this.now;
+      if(v.case.creditRecovery)v.case.creditRecovery.active=false;
+    }
+    if(order.invoiceTask&&!order.invoiceTask.invoiceNumber&&order.invoiceTask.state!=='issued'){
+      order.invoiceTask.state='cancelled';
+    }
+    for(const event of order.outbox){
+      if(!['accepted','manual_review'].includes(event.state))event.state='cancelled';
+    }
+    this.s.saveVoucher(v);
+    return this.view(v);
+  }
   adminAction(data) {
-    this.p.actor(data.token,true);const v=this.find(data.orderId),o=v.order;
+    const actor=this.p.actor(data.token,true);
+    const v=this.find(data.orderId),o=v.order;
+    if(data.operation==='cancelBeforeStart')return this.cancelBeforeStart(v,actor,data.confirmed);
+    if(o.adminCancellation)this.fail('Deze aanvraag is geannuleerd.');
     if(!o.acceptedAt)this.fail('Deze bestelling is niet definitief.');
     if(data.operation==='invoiced'){
       if(o.mode!=='live'||o.withdrawal||o.invoiceTask.state==='on_hold')this.fail('Deze factuurtaak vraagt handmatige beoordeling.');

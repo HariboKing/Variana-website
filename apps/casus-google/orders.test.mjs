@@ -32,6 +32,60 @@ function setupV2(live=true){const f=setup(live);f.c.checkoutVersion=2;f.c.delive
 function draftV2(f,overrides={}){return draft(f,{checkoutVersion:2,productId:'blueprint',invoice:{...invoice,customerType:undefined,company:'',standardVat:undefined},...overrides});}
 function confirmV2(f,r,overrides={}){return confirm(f,r,{termsAndCosts:true,directWaiver:true,...overrides});}
 
+test('admin cancellation survives a credit refill and stops every processing path for just that order',()=>{
+  const f=setupV2(),r=draftV2(f),next=draftV2(f);
+  confirmV2(f,r);mail(f,r.id);f.o.reserve(r.id);f.p.finish(r.id,creditFailure);
+  confirmV2(f,next);
+  const action={token:f.admin,orderId:r.id,operation:'cancelBeforeStart',confirmed:true};
+  assert.throws(()=>f.o.adminAction({...action,token:f.seller}));
+  assert.throws(()=>f.o.adminAction({...action,confirmed:false}));
+  assert.equal(f.o.adminAction(action).state,'cancelled');
+  const cancelled=f.store.fullVoucher(r.id);
+  assert.equal(cancelled.order.adminCancellation.by,f.p.actor(f.admin,true).id);
+  assert.equal(cancelled.order.adminCancellation.previousState,'waiting_credit');
+  assert.equal(cancelled.order.invoiceTask.state,'cancelled');
+  assert.equal(cancelled.order.outbox.find(e=>e.type==='confirmation').state,'accepted');
+  assert.equal(cancelled.order.outbox.find(e=>e.type==='internal_order').state,'cancelled');
+  assert.equal(cancelled.case.creditRecovery.active,false);
+  assert.equal(cancelled.description,input.description);
+  assert.equal(confirmV2(f,r).state,'cancelled');
+  assert.equal(f.o.status({orderId:r.id,accessToken:r.accessToken}).canWithdraw,false);
+  assert.throws(()=>f.o.adminAction({...action,operation:'creditRecovery',authorized:true}));
+  assert.throws(()=>f.o.adminAction({...action,operation:'invoiced',invoiceNumber:'F-1'}));
+
+  f.p.now+=600000;f.o.now=f.p.now;f.c.processingDelayed=false;
+  assert.equal(f.o.adminAction(action).cancelledAt,cancelled.order.adminCancellation.at);
+  assert.equal(f.o.reserve(r.id),null);
+  assert.equal(f.o.mailClaim(r.id,'internal_order'),null);
+  const host=vm.createContext({console,Date,JSON,Intl});new vm.Script(files.join('\n\n')).runInContext(host);
+  host.orderCore_=()=>f.o;host.lock_=fn=>fn();host.cancelledId=r.id;
+  host.sendOrderMail_=()=>assert.fail('cancelled order must not send');
+  host.startReserved_=()=>assert.fail('cancelled order must not start');
+  vm.runInContext('processOneOrder_(cancelledId)',host);
+  const selected=[];host.processOneOrder_=id=>selected.push(id);
+  vm.runInContext('processInvoiceQueue_()',host);
+  assert.deepEqual(selected,[next.id]);
+  assert.equal(f.o.ready(),true);
+});
+
+test('admin can cancel an accepted request before reservation but cannot cancel started or uncertain work',()=>{
+  const f=setupV2(),r=draftV2(f);
+  const cancel=id=>f.o.adminAction({token:f.admin,orderId:id,operation:'cancelBeforeStart',confirmed:true});
+  assert.throws(()=>cancel(r.id));
+  confirmV2(f,r);const claim=f.o.mailClaim(r.id,'confirmation');assert.ok(claim);
+  assert.equal(cancel(r.id).state,'cancelled');
+  f.o.mailFinish(r.id,'confirmation',{accepted:true,id:'already-in-flight'});
+  assert.equal(f.o.reserve(r.id),null);
+  assert.equal(f.store.fullVoucher(r.id).order.outbox[0].state,'accepted');
+
+  for(const response of [null,{status:0,data:null},{status:201,data:{id:'sesn_existing'}}]){
+    const another=setupV2(),order=draftV2(another);confirmV2(another,order);mail(another,order.id);another.o.reserve(order.id);
+    if(response)another.p.finish(order.id,response);
+    assert.throws(()=>another.o.adminAction({token:another.admin,orderId:order.id,operation:'cancelBeforeStart',confirmed:true}));
+    assert.equal(another.store.fullVoucher(order.id).order.adminCancellation,undefined);
+  }
+});
+
 test('all twenty existing seller-code regression scenarios pass',()=>assert.equal(legacy.passed,20));
 test('one product has exactly three authoritative VAT-inclusive prices',()=>{
   const f=setup();const prices=f.o.catalog(true,f.admin).packages;

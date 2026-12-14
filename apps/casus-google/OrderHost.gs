@@ -64,10 +64,13 @@ function sendOrderMail_(claim) {
   if(claim.mode==='test')return {accepted:true,id:'test-'+claim.event.type};
   const key=props_().getProperty('ORDER_MAIL_API_KEY');if(!key)return {accepted:false,permanent:true};
   const payload=lock_(()=>{
-    const orders=orderCore_(),v=orders.s.fullVoucher(claim.id),message=orderMailPayload_(v,claim.event.type),digest=hash_('mail-payload',JSON.stringify(message)),e=v.order.outbox.find(x=>x.type===claim.event.type);
+    const orders=orderCore_(),v=orders.s.fullVoucher(claim.id);
+    if(v.order.adminCancellation)return null;
+    const message=orderMailPayload_(v,claim.event.type),digest=hash_('mail-payload',JSON.stringify(message)),e=v.order.outbox.find(x=>x.type===claim.event.type);
     if(e.messageHash&&e.messageHash!==digest)throw Error('mail_payload_changed');
     e.messageHash=digest;orders.s.saveVoucher(v);return message;
   });
+  if(!payload)return {accepted:false};
   try{
     const response=UrlFetchApp.fetch('https://api.resend.com/emails',{method:'post',contentType:'application/json',headers:{Authorization:'Bearer '+key,'Idempotency-Key':claim.event.key},payload:JSON.stringify(payload),muteHttpExceptions:true,followRedirects:false});
     const status=response.getResponseCode();let body={};try{body=JSON.parse(response.getContentText());}catch(_){}
@@ -86,7 +89,11 @@ function processOneOrder_(id) {
   const reservation=lock_(()=>orderCore_().reserve(id));
   if(reservation)startReserved_(reservation);
   lock_(()=>orderCore_().sync(id));
-  const pending=lock_(()=>orderCore_().find(id).order.outbox.filter(e=>!['confirmation','internal_order'].includes(e.type)&&!['accepted','manual_review'].includes(e.state)).map(e=>e.type));
+  const pending=lock_(()=>{
+    const order=orderCore_().find(id).order;
+    if(order.adminCancellation)return [];
+    return order.outbox.filter(e=>!['confirmation','internal_order'].includes(e.type)&&!['accepted','manual_review'].includes(e.state)).map(e=>e.type);
+  });
   for(const type of pending)processOrderMail_(id,type);
 }
 function processInvoiceQueue_(event) {
@@ -94,7 +101,7 @@ function processInvoiceQueue_(event) {
   const id=lock_(()=>{
     const p=orderCore_(),now=Date.now();
     const candidates=p.all().filter(v=>{
-      const o=v.order;if(!o.acceptedAt)return false;
+      const o=v.order;if(!o.acceptedAt||o.adminCancellation)return false;
       const mail=o.outbox.some(e=>!['accepted','manual_review'].includes(e.state)&&(!e.lastAttempt||now-e.lastAttempt>=120000));
       const start=!v.case&&!o.withdrawal&&o.startAfter<=now&&(o.mode==='test'||p.ready())&&o.outbox.some(e=>e.type==='confirmation'&&e.state==='accepted');
       const credit=v.case&&v.case.state==='waiting_credit'&&v.case.creditRecovery&&v.case.creditRecovery.active&&v.case.creditRecovery.nextAttemptAt<=now&&o.mode==='live'&&p.p.c.live&&!o.withdrawal&&!o.fulfilledAt;
@@ -183,7 +190,7 @@ function orderRpc_(data) {
         case 'orderStatus':return p.status(data);
         case 'orderContract':{const v=p.s.fullVoucher(p.authorized(data.orderId,data.accessToken).id);return {text:orderContractText_(v)};}
         case 'orderAdmin':return {orders:p.admin(data.token),settings:orderAdminSettings_(data.token)};
-        case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,internalNotification:v.order.internalNotification?checkoutInternalMail_(v):null,case:v.case};}
+        case 'orderAdminDetail':p.p.actor(data.token,true);{const v=p.s.fullVoucher(data.orderId);if(!v||v.source!=='internet')p.fail('Deze bestelling bestaat niet.');return {order:p.view(v),canCancel:p.canCancel(v),description:v.description,contract:v.order.acceptedAt?orderContractText_(v):null,internalNotification:v.order.internalNotification?checkoutInternalMail_(v):null,case:v.case};}
         case 'orderAdminAction':{const result=p.adminAction(data);if(data.operation==='creditRecovery')props_().setProperty('ORDER_CLAUDE_CREDIT_HOLD','true');return result;}
         default:throw new PortalError_('Deze bestelfunctie bestaat niet.');
       }
