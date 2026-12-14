@@ -22,7 +22,7 @@ url_helper_version = hashlib.sha256((SITE/'assets/js/page-urls.js').read_bytes()
 def propositions():
     return '''<div class="proposition-grid" aria-label="Variana als dienst en als software"><article class="proposition-card is-service"><p class="eyebrow">Variana als dienst</p><h3>Laat je vraag uitwerken.</h3><span class="product-status">Nu beschikbaar</span><p>Laat analyses, adviesrapporten en blauwdrukken uitvoeren, afgestemd op het besluit dat je voorbereidt.</p><a class="text-link" href="toepassingen.html">Ontdek de dienstverlening</a></article><article class="proposition-card is-software"><p class="eyebrow">Variana als software</p><h3>Werk straks zelfstandig.</h3><span class="product-status">In ontwikkeling</span><p>De zelfstandige onderzoeksomgeving voor analyses, organisatieblauwdrukken en strategische uitwerkingen.</p><a class="text-link" href="software.html">Ontdek Variana Desktop</a></article></div>'''
 
-nav_items = [('toepassingen.html','Toepassingen'),('hoe-het-werkt.html','Hoe het werkt'),('software.html','Software'),('voor-wie.html','Voor wie'),('samenwerken.html#tarieven','Tarieven'),('kennisbank.html','Kennisbank')]
+nav_items = [('hoe-het-werkt.html','Hoe het werkt'),('software.html','Software'),('voor-wie.html','Voor wie'),('samenwerken.html#tarieven','Tarieven'),('contact.html','Contact')]
 
 BRAND_TAGLINE = 'Virtual Assistant for Research, Intelligence And Navigational Advice'
 
@@ -36,15 +36,18 @@ def header(filename):
     for url, label in nav_items:
         active = url.split('#')[0] == filename or (url == 'toepassingen.html' and filename in ['analyse.html','adviesrapport.html','bedrijfsplan.html']) or (url=='kennisbank.html' and filename.startswith('kennis-')) or (url=='hoe-het-werkt.html' and filename in ['blauwdruk.html','specialistische-modules.html','strategie.html','analytische-verdieping.html','organisatieontwikkeling.html','marketing.html','evaluatie.html','samenhang.html']) or (url=='toepassingen.html' and filename=='plan-van-aanpak.html')
         links += f'<a href="{url}"'+(' aria-current="page"' if active else '')+f'>{label}</a>'
-    return f'''<a class="skip-link" href="#main">Ga naar inhoud</a><header class="site-header"><div class="container nav-inner">{brand(is_header=True)}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button><nav id="main-navigation" aria-label="Hoofdnavigatie">{links}<a class="button primary nav-cta" href="contact.html?onderwerp=opdracht">Dien je vraag in</a></nav></div></header>'''
+    return f'''<a class="skip-link" href="#main">Ga naar inhoud</a><header class="site-header"><div class="container nav-inner">{brand(is_header=True)}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button><nav id="main-navigation" aria-label="Hoofdnavigatie">{links}<a class="button primary nav-cta" href="/casus/">Start met je idee of vraag</a></nav></div></header>'''
 
 def footer():
-    return f'''<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">{brand()}<p>Een geïntegreerde AI-onderzoeksomgeving. Van gespecialiseerde analyses naar samenhangende beslisinformatie.</p><span class="footer-status"><i></i> Online ondersteund prototype<br><span>Zelfstandige offline software in ontwikkeling</span></span></div><div><h2>Laat uitwerken</h2><a href="analyse.html">Analyse</a><a href="adviesrapport.html">Adviesrapport</a><a href="bedrijfsplan.html">Blauwdruk &amp; uitvoering</a><a href="samenwerken.html#tarieven">Tarieven &amp; samenwerken</a></div><div><h2>Ontdek Variana</h2><a href="hoe-het-werkt.html">Hoe het werkt</a><a href="software.html">Software</a><a href="toepassingen.html#demonstratie">Van vraag naar output</a><a href="index.html#opdrachten">Onze opdrachten</a><a href="voor-wie.html">Voor wie</a><a href="kennisbank.html">Kennisbank</a></div><div><h2>In gesprek</h2><a href="contact.html?onderwerp=opdracht">Dien je vraag in</a><a href="contact.html?onderwerp=demo">Vraag een demo aan</a><a href="mailto:info@variana.nl">info@variana.nl</a></div></div><div class="container footer-bottom"><span>© 2026 Variana</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span><a href="contact.html#contact-form">Contact &amp; gegevensgebruik</a></div></footer>'''
+    return f'''<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">{brand()}<p>Onderzoek en uitwerkingen voor je volgende stap.</p><p>Variana · TWOC B.V.<br>(The Wind Of Change)</p></div><div><h2>Laat uitwerken</h2><a href="analyse.html">Marktanalyses</a><a href="bedrijfsplan.html">Blauwdrukken en bedrijfsplannen</a><a href="specialistische-modules.html">Specifieke vragen en modules</a></div><div><h2>Variana</h2><a href="contact.html">Kom in contact</a><a href="mailto:info@variana.nl">info@variana.nl</a><p class="footer-fact">KvK 77671765</p><p class="footer-fact">Btw-id NL858804335B01</p><div class="footer-legal"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a></div><a href="cookieverklaring.html">Cookieverklaring</a><button type="button" class="footer-cookie-link" data-cookie-settings>Cookievoorkeuren</button></div><div><h2>Meer</h2><a href="blog.html">Blog</a><a href="https://www.linkedin.com/company/variana/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div><div class="container footer-bottom"><span>© 2026 Variana</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span><span>Domburglaan 28 · 2554 AR Den Haag</span></div></footer>'''
+
 
 def viewer():
     return '''<dialog id="image-viewer" class="image-viewer" aria-label="Vergrote productweergave"><div class="viewer-heading"><p id="viewer-caption">Productweergave van het prototype</p><button type="button" data-close-viewer>Sluiten <span aria-hidden="true">×</span></button></div><img src="assets/images/variana-prototype-home.webp" alt="" width="1151" height="611"></dialog>'''
 
 research_data=None
+refresh_css_version=hashlib.sha256((SITE/'assets/css/site-refresh.css').read_bytes()).hexdigest()[:12]
+privacy_js_version=hashlib.sha256((SITE/'assets/js/privacy.js').read_bytes()).hexdigest()[:12]
 style_version=hashlib.sha256((SITE/'assets/css/styles.css').read_bytes()).hexdigest()[:12]
 main_version=hashlib.sha256((SITE/'assets/js/main.js').read_bytes()).hexdigest()[:12]
 
@@ -113,7 +116,7 @@ for filename, page in pages.items():
     if filename=='index.html':
         cinematic_css_version=hashlib.sha256((SITE/'assets/css/cinematic.css').read_bytes()).hexdigest()[:12]
         extra_scripts=f'<link rel="preload" as="image" href="assets/images/variana-city-hero.webp" type="image/webp" fetchpriority="high"><link rel="stylesheet" href="assets/css/cinematic.css?v={cinematic_css_version}">'
-    if '<!-- PROPOSITIONS -->' in source_body or filename == 'software.html':
+    if '<!-- PROPOSITIONS -->' in source_body or 'desktop-presentation' in body or filename == 'software.html':
         product_css_version=hashlib.sha256((SITE/'assets/css/product.css').read_bytes()).hexdigest()[:12]
         extra_scripts+=f'<link rel="stylesheet" href="assets/css/product.css?v={product_css_version}">'
     if '<!-- REPORT_PREVIEW -->' in source_body:
@@ -143,7 +146,7 @@ for filename, page in pages.items():
     if 'id="contact-form"' in body:
         delivery_version=hashlib.sha256((SITE/'assets/js/contact-delivery.js').read_bytes()).hexdigest()[:12]
         contact_script=f'<script src="assets/js/contact-delivery.js?v={delivery_version}" defer></script>'
-    content = f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#081322"><title>{title}</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:type" content="{'article' if filename.startswith('kennis-') else 'website'}"><meta property="og:locale" content="nl_NL"><link rel="icon" href="assets/images/variana-mark.png" type="image/png"><link rel="stylesheet" href="assets/css/styles.css?v={style_version}"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="assets/js/config.js?v={config_version}" defer></script>{contact_script}<script src="assets/js/main.js?v={main_version}" defer></script>{extra_scripts}</head><body class="{body_class}">{header(filename)}<main id="main">{body}</main>{footer()}{viewer() if 'data-image-zoom' in body else ''}<noscript><div class="noscript-note">Alle inhoud en links zijn beschikbaar. Voor de interactieve schermen, het mobiele menu en het versturen van het contactformulier is JavaScript nodig. Productafbeeldingen kun je ook via de afbeeldingslinks vergroten.</div></noscript></body></html>'''
+    content = f'''<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#081322"><title>{title}</title><meta name="description" content="{description}"><meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:type" content="{'article' if filename.startswith('kennis-') else 'website'}"><meta property="og:locale" content="nl_NL"><link rel="icon" href="assets/images/variana-mark.png" type="image/png"><link rel="stylesheet" href="assets/css/styles.css?v={style_version}"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="assets/js/config.js?v={config_version}" defer></script>{contact_script}<script src="assets/js/main.js?v={main_version}" defer></script>{extra_scripts}<link rel="stylesheet" href="assets/css/site-refresh.css?v={refresh_css_version}"><script src="assets/js/privacy.js?v={privacy_js_version}" defer></script></head><body class="{body_class}">{header(filename)}<main id="main">{body}</main>{footer()}{viewer() if 'data-image-zoom' in body else ''}<noscript><div class="noscript-note">Alle inhoud en links zijn beschikbaar. Voor de interactieve schermen, het mobiele menu en het versturen van het contactformulier is JavaScript nodig. Productafbeeldingen kun je ook via de afbeeldingslinks vergroten.</div></noscript></body></html>'''
     if '<!--' in body:
         raise ValueError(f'Unfilled marker in {filename}')
     canonical_path = url_map[filename]
@@ -160,3 +163,12 @@ if 'voorbeelden.html' not in pages:
     (SITE/'voorbeelden').mkdir(exist_ok=True)
     (SITE/'voorbeelden/index.html').write_text(examples_redirect('../'),encoding='utf-8')
 print(f'Built {len(pages)} clean routes and legacy HTML copies in {SITE}')
+
+# Keep incoming links working after moving knowledge articles and the case entry.
+for legacy_file, target in [('toepassingen.html','/casus/'),('kennisbank.html','/blog/')]:
+    title = 'Verder naar Variana'
+    redirect = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><link rel="canonical" href="https://variana.nl'+target+'"><script>location.replace('+json.dumps(target)+'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url='+target+'"></noscript></head><body><main><p><a href="'+target+'">Ga verder</a></p></main></body></html>'
+    (SITE/legacy_file).write_text(redirect,encoding='utf-8')
+    folder=SITE/legacy_file[:-5]
+    folder.mkdir(exist_ok=True)
+    (folder/'index.html').write_text(redirect,encoding='utf-8')

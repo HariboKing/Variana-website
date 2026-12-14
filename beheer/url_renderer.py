@@ -9,6 +9,8 @@ def page_url_map(pages):
     result = {name: '/' if name == 'index.html' else '/' + name[:-5] + '/' for name in pages}
     # Reports now live in the shared reader on the homepage. Keep older links.
     result.setdefault('voorbeelden.html', '/#voorbeeldrapport')
+    result.setdefault('toepassingen.html', '/casus/')
+    result.setdefault('kennisbank.html', '/blog/')
     return result
 
 

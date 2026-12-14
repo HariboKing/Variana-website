@@ -132,10 +132,10 @@ if (form) {
       link.textContent = configured;
     });
   }
-  button.textContent = 'Verstuur aanvraag';
+  button.textContent = 'Verstuur bericht';
   form.dataset.contactState = deliveryReady ? 'ready' : 'unavailable';
   if (!deliveryReady) {
-    mode.textContent = 'Het formulier kan op dit moment geen aanvragen versturen. Probeer het later opnieuw.';
+    mode.textContent = 'Het formulier kan op dit moment geen berichten versturen. Probeer het later opnieuw.';
   }
   function requestPayload() {
     const values = new FormData(form);
@@ -148,7 +148,7 @@ if (form) {
       Telefoonnummer: value('phone') || 'Niet ingevuld',
       Onderwerp: topicText,
       message: value('message') || 'Niet ingevuld',
-      _subject: `Aanvraag Variana — ${topicText}`,
+      _subject: `Bericht Variana — ${topicText}`,
       _template: 'table',
       _honey: value('_honey'),
       _url: /^https?:$/.test(location.protocol) ? location.origin + location.pathname
@@ -170,7 +170,7 @@ if (form) {
     isSubmitting = true;
     form.setAttribute('aria-busy', 'true');
     form.dataset.contactState = 'sending';
-    status.textContent = 'Je aanvraag wordt verstuurd…';
+    status.textContent = 'Je bericht wordt verstuurd…';
     button.textContent = 'Bezig met versturen…';
     controls.forEach(({ control }) => { control.disabled = true; });
     try {
@@ -182,17 +182,17 @@ if (form) {
         if (control) control.value = '';
       });
       form.dataset.contactState = 'success';
-      status.textContent = 'Bedankt. Je aanvraag is verstuurd. We nemen contact met je op.';
+      status.textContent = 'Bedankt. Je bericht is verstuurd. We nemen contact met je op.';
     } catch (error) {
       form.dataset.contactState = 'error';
       status.textContent = error?.code === 'activation'
-        ? 'Het formulier kan op dit moment nog geen aanvragen versturen. Je invoer blijft staan. Probeer het later opnieuw.'
+        ? 'Het formulier kan op dit moment nog geen berichten versturen. Je invoer blijft staan. Probeer het later opnieuw.'
         : 'We konden de verzending niet bevestigen. Je invoer blijft staan. Probeer het opnieuw.';
     } finally {
       controls.forEach(({ control, disabled }) => { control.disabled = disabled; });
       isSubmitting = false;
       form.removeAttribute('aria-busy');
-      button.textContent = 'Verstuur aanvraag';
+      button.textContent = 'Verstuur bericht';
     }
   });
   button.disabled = !deliveryReady;
