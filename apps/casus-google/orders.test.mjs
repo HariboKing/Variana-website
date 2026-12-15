@@ -6,7 +6,7 @@ import legacy,{fixture,cryptoAdapter,clone} from './test.mjs';
 
 const creditFailure={status:400,data:{type:'error',error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}},requestId:'req_provider_credit'};
 
-const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs','Checkout.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
+const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs','Checkout.gs','LegalDocuments.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
 const ctx=vm.createContext({console,Date,JSON,Intl});new vm.Script(files.join('\n\n')).runInContext(ctx);
 const Orders=vm.runInContext('OrderCore_',ctx),defaults=vm.runInContext('defaultOrderConfig_',ctx);
 const browser='a'.repeat(64),otherBrowser='b'.repeat(64);

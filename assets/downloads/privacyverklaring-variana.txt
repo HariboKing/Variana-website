@@ -1,0 +1,109 @@
+Privacyverklaring Variana
+
+Versie 15 december 2026
+
+In deze privacyverklaring leggen wij uit welke persoonsgegevens wij via onze website en dienstverlening verwerken en waarvoor wij die gebruiken. Variana respecteert je privacy en houdt zich aan de eisen van de Algemene Verordening Gegevensbescherming (AVG).
+
+1. Wie zijn wij?
+
+TWOC B.V. (The Wind Of Change), handelend onder de naam Variana, is verwerkingsverantwoordelijke voor de hier beschreven verwerkingen. Adres: Domburglaan 28, 2554 AR Den Haag. KvK-nummer: 77671765. Btw-id: NL858804335B01. Website: https://variana.nl. Voor algemene vragen en privacyverzoeken kun je mailen naar info@variana.nl.
+
+Wij vermelden waarvoor wij gegevens gebruiken, beperken de verwerking tot wat nodig is, vragen toestemming waar die is vereist en nemen passende beveiligingsmaatregelen. Je kunt ons vragen om inzage, correctie of verwijdering van je persoonsgegevens.
+
+2. Onze dienstverlening
+
+Variana onderzoekt ideeën en vraagstukken en levert marktanalyses, bedrijfsplannen en blauwdrukken, en specifieke uitwerkingen of specialistische modules. Wij gebruiken daarbij AI en software. Deze verklaring geldt voor websitebezoekers, klanten, contactpersonen, verkopers en personen van wie gegevens in een casus voorkomen.
+
+3. Welke gegevens verwerken wij?
+
+Contactgegevens: naam, e-mailadres en de organisatie en het telefoonnummer voor zover je die doorgeeft.
+
+Bestel- en factuurgegevens: contact- en factuuradres, eventuele bedrijfsnaam, KvK- en btw-nummer, gekozen complexiteit en dienst, prijs, bestelreferentie, akkoordverklaringen en de bijbehorende datum en tijd. Betaling vindt achteraf per factuur plaats; de casusomgeving vraagt geen machtiging voor automatische incasso.
+
+Casusgegevens en resultaten: jouw oorspronkelijke toelichting, idee, vraagstuk en aanvullende informatie, en de analyses, plannen en andere uitwerkingen die daarbij ontstaan. Als je daarin persoonsgegevens opneemt, kunnen die onderdeel worden van het onderzoek en resultaat.
+
+Communicatiegegevens: contactberichten, correspondentie over een opdracht, vragen, klachten en privacyverzoeken.
+
+Account- en toegangsgegevens: voor verkopers en beheerders verwerken we onder meer naam, e-mailadres, rol en gegevens voor beveiligde toegang. Bij een toegangscode registreren we het gebruik en de gekoppelde verkoper en casus. Voor een bestelstatus gebruiken we een persoonlijke beveiligde link.
+
+Technische gegevens: onze hosting- en systeemleveranciers kunnen verbindings- en loggegevens verwerken voor het aanbieden en beveiligen van hun diensten. Op de publieke Variana-website wordt je cookievoorkeur in lokale browseropslag bewaard.
+
+Wij ontvangen deze gegevens meestal van jou, van de verkoper die jouw toegang faciliteert of van een contactpersoon die namens de klant optreedt. Bij onderzoek kan relevante informatie uit openbare bronnen worden gebruikt.
+
+Lever alleen informatie aan die voor de opdracht nodig is. Verstrek gegevens van anderen alleen wanneer je die rechtmatig mag delen. Neem vooraf contact op voordat je medische informatie of andere bijzondere of gevoelige persoonsgegevens aanlevert.
+
+4. Waarvoor gebruiken wij gegevens?
+
+Uitvoering van de opdracht: een aanvraag registreren, de gekozen dienst uitvoeren, het resultaat maken, op inhoud en kwaliteit controleren en met de klant delen. Wij gebruiken gegevens voor de voorbereiding en uitvoering van de overeenkomst. Bij contactpersonen van een zakelijke klant gebruiken wij gegevens voor ons gerechtvaardigde belang bij uitvoering en beheer van die klantrelatie.
+
+Financiële afhandeling: de prijs en factuurtaak registreren, factureren, betaling administreren en voldoen aan wettelijke administratieverplichtingen.
+
+Communicatie: bestel- en startbevestigingen versturen, intern de opdracht verwerken en vragen of klachten beantwoorden. Dit gebeurt voor de dienstverlening en het onderhouden van de klantrelatie.
+
+Verkopers en beheer: toegangscodes eenmalig beschikbaar stellen, casussen registreren, verkopen aan de juiste verkoper koppelen en de administratie daarvan voeren.
+
+Beveiliging en continuïteit: toegang controleren, misbruik en dubbele verwerking voorkomen en technische fouten onderzoeken. Wij hebben een gerechtvaardigd belang bij een veilige en werkende dienstverlening.
+
+Wij gebruiken bestel- en casusgegevens niet voor marketing zonder een afzonderlijke passende grondslag of het vereiste akkoord. De publieke website laadt momenteel geen analytische of marketingsoftware.
+
+5. AI en gebruikte dienstverleners
+
+Voor het onderzoek gebruikt Variana Claude van Anthropic. Informatie uit de casus kan daarbij worden doorgegeven aan de AI-dienst, waaronder persoonsgegevens wanneer die in de aangeleverde tekst voorkomen. De output kan eveneens persoonsgegevens bevatten. Variana controleert de inhoud en kwaliteit voor oplevering; de klant blijft verantwoordelijk voor eigen beslissingen.
+
+Google Apps Script en Google Sheets ondersteunen de casusomgeving en registratie. Onderzoeksresultaten worden in Google Drive opgeslagen. De publieke website wordt aangeboden via GitHub Pages.
+
+Resend verzorgt bestel- en startbevestigingen en interne bestelmeldingen aan Variana. Die interne meldingen bevatten de ingevulde contact- en factuurgegevens, de gekozen uitwerking, de oorspronkelijke casus en de akkoordverklaringen, zodat Variana de opdracht kan behandelen.
+
+Het contactformulier verstuurt berichten via Formspree. Voor de Variana-mailadressen en de gewone e-mailafhandeling gebruiken we Strato. Resultaten worden na controle per e-mail of op de afgesproken wijze gedeeld.
+
+Wij delen gegevens met dienstverleners voor zover nodig voor hun functie en werkzaamheden. Ook kunnen gegevens worden verstrekt wanneer de wet of een gerechtelijk bevel dat verlangt, of wanneer dit nodig is voor de behandeling van een rechtsvordering. Voor informatie over de op jouw opdracht toepasselijke verwerking kun je contact opnemen met Variana.
+
+6. Verwerking buiten de EER
+
+Gebruikte dienstverleners kunnen gegevens verwerken of toegankelijk maken buiten de Europese Economische Ruimte. Je kunt via info@variana.nl informatie vragen over de betreffende verwerking en de daarbij gebruikte afspraken en waarborgen.
+
+7. Bewaartermijnen
+
+Wij bewaren persoonsgegevens zolang dat nodig is voor het doel waarvoor ze worden gebruikt, tenzij een wettelijke bewaarplicht of andere geldige reden voor langer bewaren geldt.
+
+Casusinformatie en resultaten bewaren wij voor de uitvoering, kwaliteitscontrole, afgesproken nazorg en afhandeling van vragen of geschillen. Daarbij beoordelen wij of de opdracht is afgerond, of nog vervolgafspraken gelden en of de gegevens nog nodig zijn voor een klacht of rechtsvordering.
+
+Contactgegevens en correspondentie bewaren wij zolang het contact of de klantrelatie loopt en daarna voor zover nodig voor de afhandeling van dat contact, klachten of verplichtingen. Verkopersregistraties en bestelakkoorden worden bewaard voor de bijbehorende administratie en verantwoording.
+
+Facturen en gegevens die deel uitmaken van de fiscale basisadministratie bewaren wij in beginsel zeven jaar. Die termijn geldt niet automatisch voor alle inhoudelijke casusinformatie.
+
+De publieke website onthoudt de cookievoorkeur gedurende 180 dagen. Termijnen voor technische gegevens bij leveranciers hangen af van de betrokken dienst en toepasselijke afspraken. Je kunt bij ons navragen welke bewaartermijn of criteria voor jouw gegevens gelden of een verwijderverzoek indienen. Een verzoek kan ook betrekking hebben op de relevante opslag- en back-upomgevingen.
+
+8. Beveiliging
+
+Wij treffen passende technische en organisatorische maatregelen om persoonsgegevens te beschermen tegen verlies, onbevoegde toegang en ongewenste openbaarmaking. De website en casusomgeving gebruiken versleutelde HTTPS-verbindingen. De casusomgeving controleert rollen en sessies voor verkopers en beheerders en gebruikt persoonlijke toegangscodes en beveiligde statuslinks.
+
+De casusregistratie en onderzoeksresultaten worden niet via een openbaar websiteoverzicht aangeboden. Bewaar een persoonlijke statuslink zorgvuldig en deel deze alleen met personen die de betreffende bestelling mogen bekijken.
+
+Bij een vermoeden van een datalek beoordelen wij de situatie en nemen wij de benodigde maatregelen en meldingen volgens de toepasselijke regels.
+
+9. Jouw rechten
+
+Afhankelijk van de situatie kun je vragen om informatie en inzage, correctie, verwijdering, beperking van de verwerking of overdracht van je persoonsgegevens. Je kunt bezwaar maken tegen verwerking op basis van gerechtvaardigd belang en toestemming intrekken wanneer een verwerking daarop is gebaseerd. Intrekking heeft geen gevolgen voor eerdere rechtmatige verwerking.
+
+Stuur een verzoek naar info@variana.nl. Wij kunnen aanvullende informatie vragen wanneer dat nodig is om je identiteit vast te stellen. Wij reageren in beginsel binnen één maand. Wanneer de regels verlenging toestaan, laten wij dat binnen die eerste maand weten.
+
+Deze rechten gelden voor zover zij op de situatie van toepassing zijn. Als wij niet volledig aan een verzoek kunnen voldoen, leggen wij uit waarom. Je kunt een klacht indienen bij de Autoriteit Persoonsgegevens via https://autoriteitpersoonsgegevens.nl.
+
+10. Cookies en lokale browseropslag
+
+De publieke website gebruikt momenteel geen analytische of marketingcookies en laadt geen trackingsoftware. Lettertypes, afbeeldingen, video en voorbeeldrapporten worden vanuit de website zelf aangeboden. Wij onthouden je cookievoorkeur op je apparaat. Je kunt deze aanpassen via Cookievoorkeuren in de footer.
+
+De casusomgeving opent via Google Apps Script en gebruikt functionele browseropslag voor onder meer een geopende casus, een beveiligde bestelstatus en een verkopers- of beheerderssessie. Google kan voor de werking en beveiliging van zijn eigen omgeving cookies gebruiken. Het gebruik daarvan kan mede afhangen van je Google-aanmelding en browserinstellingen.
+
+Meer informatie staat in onze Cookieverklaring: https://variana.nl/cookieverklaring/.
+
+11. Websites van derden
+
+Deze verklaring geldt voor de verwerking door Variana. Externe links, waaronder klantlogo’s en LinkedIn, openen de betreffende website pas wanneer je daarop klikt. Voor die websites gelden de privacy-informatie en instellingen van de betreffende aanbieder.
+
+12. Wijzigingen en contact
+
+Wij kunnen deze privacyverklaring aanpassen wanneer de dienstverlening of verwerking verandert. De actuele versie staat op https://variana.nl/privacyverklaring/. Bij belangrijke wijzigingen informeren wij betrokkenen aanvullend wanneer dat nodig is.
+
+Voor vragen over deze verklaring of jouw persoonsgegevens kun je contact opnemen met TWOC B.V. / Variana via info@variana.nl of Domburglaan 28, 2554 AR Den Haag.
