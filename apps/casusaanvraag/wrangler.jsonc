@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "variana-casusaanvraag",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "variana-casusaanvraag",
+    "database_id": "REPLACE_AFTER_HOST_APPROVAL",
+    "migrations_dir": "migrations"
+  }],
+  "vars": {
+    "VARIANA_PUBLIC_ORIGIN": "https://casus.example.invalid",
+    "VARIANA_ALLOWED_EMAILS": "simone@twoc.nl,beheerder@example.invalid",
+    "VARIANA_LIVE_SUBMISSIONS": "false",
+    "CLOUDFLARE_ACCESS_TEAM_DOMAIN": "https://your-team.cloudflareaccess.com",
+    "CLOUDFLARE_ACCESS_AUD": "REPLACE_AFTER_ACCESS_SETUP",
+    "ANTHROPIC_AGENT_ID": "agent_015htfm3CssfGBoqBjmYtA5J",
+    "ANTHROPIC_AGENT_VERSION": "",
+    "ANTHROPIC_ENVIRONMENT_ID": "env_01QH9WHg6xpZEaqVaWR1PRWU",
+    "ANTHROPIC_VAULT_IDS": "vlt_011Chr7o3bG2EgHR9LsGv94M"
+  },
+  "observability": { "enabled": false }
+}

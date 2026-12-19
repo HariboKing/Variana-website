@@ -1,0 +1,18 @@
+{
+  "name": "@variana/casusaanvraag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "dry-run": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "inspect": "node scripts/inspect.mjs"
+  },
+  "dependencies": { "jose": "6.3.1" },
+  "devDependencies": { "wrangler": "4.172.1" }
+}
