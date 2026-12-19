@@ -1,0 +1,9 @@
+AddType application/x-httpd-php84 .php
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(lib|view|schema|install|release)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|ini|log|bak|zip|md)$">
+  Require all denied
+</FilesMatch>
