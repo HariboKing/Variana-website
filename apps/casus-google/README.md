@@ -1,5 +1,13 @@
 # Variana — verkoperscodes en bestellen op factuur
 
+## Nederlands en Engels
+
+De casusomgeving deelt de taalkeuze en het compacte Engelse woordenboek van de website (`assets/js/i18n.js` en `assets/i18n/en.json`). De ingang `/casus/?lang=en` geeft de taal door; wisselen van taal bewaart de ingevulde velden. De tekst van de oorspronkelijke casus wordt niet vertaald of aangepast.
+
+Nieuwe Engelstalig bevestigde aanvragen bewaren de getoonde Engelse voorwaarden en verklaringen en krijgen Engelse klantmails en een Engelse bestelbevestiging. Bestaande bevestigde aanvragen behouden hun vastgelegde taal en mailinhoud. De canonieke catalogus, tarieven, onderzoeksinstructies, toegangscontrole, registratie en uitvoering veranderen niet door een taalkeuze. `Locale.gs` bevat de versiegebonden weergave van de bevestigingen; behoud bestaande weergaveversies voor reeds aanvaarde aanvragen.
+
+Bouw na een wijziging in vertalingen of voorwaarden eerst `node beheer/sync-legal.mjs`, daarna `node apps/casus-google/build.mjs` en `python beheer/build.py`. Publiceer het gedeelde woordenboek en script vóór de bijbehorende Apps Script-versie. Werk dezelfde bestaande implementatie bij met de gegenereerde `Portal.gs` als `Code.gs` en `Page.html` als `Page`. Voeg geen scopes toe en wijzig geen Script Properties of triggers voor deze vertaling.
+
 **Actuele uitbreiding van 14 december 2026:** [Direct afnemen](DIRECT-AFNEMEN.md) beschrijft de nieuwe doelgroep-/productkeuze, bevestigde negen tarieven, twee werkdagen levertijd en de twee door Randy gevraagde akkoordverklaringen. De oudere bouwbeschrijving hieronder beschrijft ook de oorspronkelijke blauwdrukroute en dient als historie; bestaande aanvaarde orders behouden die oorspronkelijke momentopnamen.
 
 De bestaande website blijft op GitHub Pages. `/casus/` opent dezelfde Apps Script-webapp. De bestaande eenmalige verkoperscodes blijven werken, met dezelfde verkoperstoerekening en zonder nieuwe betaalstap.

@@ -98,6 +98,7 @@ class OrderCore_ {
     if(o.mode==='test')this.p.actor(data.token,true);else this.access(false);
     if(v.state!=='draft'||o.expiresAt<=this.now||!this.p.eq(data.policyHash,o.policy.hash)||!this.p.eq(o.policy.hash,this.policy().hash))this.fail('De samenvatting is verlopen of aangepast. Controleer een nieuwe samenvatting.');
     const a=data.consents||{},consumer=o.invoice.customerType!=='business',newFlow=o.checkoutVersion===2;
+    if(newFlow&&data.language==='en'&&data.translationVersion!==PORTAL_TRANSLATION_VERSION_)this.fail('Deze samenvatting is in een oudere vertaling geopend. Vernieuw de pagina en controleer je aanvraag opnieuw.');
     if(newFlow){if(a.termsAndCosts!==true||a.directWaiver!==true)this.fail('Vink beide verklaringen over voorwaarden, kosten, directe uitvoering en afstand van herroeping actief aan.');}
     else if(a.terms!==true||a.obligation!==true)this.fail('Ga actief akkoord met de voorwaarden en de betalingsverplichting.');
     if(!newFlow&&this.c.processingDelayed===true&&a.acknowledgeQueue!==true)this.fail('De verwerking heeft nu een wachtrij. Controleer je bestelling opnieuw en bevestig dat de uitvoering wacht tot verwerking beschikbaar is.');
@@ -111,6 +112,7 @@ class OrderCore_ {
     o.sender=this.c.mailFrom;
     o.consents={terms:true,obligation:true,authority:!consumer&&a.authority===true,businessDirect:!consumer&&a.businessDirect===true,startChoice:consumer?a.startChoice:'immediate',requestImmediate:consumer&&a.startChoice==='immediate'&&a.requestImmediate===true,acknowledgeCosts:consumer&&a.startChoice==='immediate'&&a.acknowledgeCosts===true,acknowledgeFullPerformance:consumer&&a.startChoice==='immediate'&&a.acknowledgeFullPerformance===true};
     if(newFlow)o.consents={terms:true,obligation:true,termsAndCosts:true,directWaiver:true,startChoice:'immediate',requestImmediate:true,acknowledgeCosts:true,waiverRequested:true,acknowledgeFullPerformance:false,declarationTexts:o.declarationTexts||checkoutConsentTexts_(o.offer,o.processingDelayedAtAcceptance)};
+    if(newFlow&&data.language==='en')acceptEnglishOrder_(o);
     o.withdrawalEnd=consumer?withdrawalEnd_(this.now):null;
     o.startAfter=!newFlow&&consumer&&a.startChoice==='deferred'?o.withdrawalEnd:this.now;
     o.invoiceTask={id:'inv_'+v.id,state:o.mode==='test'?'test':'to_invoice',createdAt:this.now,amountCents:o.offer.grossCents,invoiceNumber:null};

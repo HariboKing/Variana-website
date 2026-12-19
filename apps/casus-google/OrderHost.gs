@@ -30,6 +30,7 @@ function orderCore_() {
   return new OrderCore_(core_(),c);
 }
 function orderContractText_(v) {
+  if(v.order.language==='en'&&v.order.localeVersion===1)return englishOrderContract_(v);
   if(v.order.checkoutVersion===2)return checkoutContractText_(v);
   const o=v.order,b=o.invoice,a=o.consents,p=o.offer;
   return [
@@ -49,11 +50,12 @@ function orderContractText_(v) {
   ].join('\n\n');
 }
 function orderStatusUrl_(v) {
-  return ScriptApp.getService().getUrl()+'#order='+encodeURIComponent(v.id)+'&token='+orderCore_().accessToken(v);
+  return ScriptApp.getService().getUrl()+(v.order.language==='en'?'?lang=en':'')+'#order='+encodeURIComponent(v.id)+'&token='+orderCore_().accessToken(v);
 }
 function orderMailPayload_(v,type) {
   const o=v.order,base={from:o.sender,to:[o.invoice.email]};
   if(type==='internal_order')return checkoutInternalMail_(v);
+  if(o.language==='en'&&o.localeVersion===1)return englishOrderMail_(v,type);
   if(type==='started'&&o.checkoutVersion===2)return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nDoelgroep: '+o.offer.targetGroup+'\nUitwerking: '+o.offer.product+'\nScope: '+o.offer.scope.join('; ')+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering '+checkoutDeliveryText_(o.offer)+'. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus:\n'+orderStatusUrl_(v)});
   if(type==='confirmation')return Object.assign(base,{subject:'Variana — bestelbevestiging '+v.id,text:orderContractText_(v)+'\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});
   if(type==='started')return Object.assign(base,{subject:'Variana — casus gestart '+v.id,text:'Je Variana-casus is gestart.\n\nBestelling: '+v.id+'\nCasus: '+v.case.id+'\nStart: '+new Date(v.case.startedAt).toISOString()+'\nOplevering binnen '+o.offer.deliveryHours+' uur na de start. Het resultaat wordt eerst intern gecontroleerd.\n\nBestelstatus en Koop ongedaan maken:\n'+orderStatusUrl_(v)});

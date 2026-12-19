@@ -2,14 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {createRequire} from 'node:module';
 import legacy,{fixture,cryptoAdapter,clone} from './test.mjs';
 
 const creditFailure={status:400,data:{type:'error',error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}},requestId:'req_provider_credit'};
 
-const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs','Checkout.gs','LegalDocuments.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
+const files=await Promise.all(['OrderPolicy.gs','Orders.gs','Code.gs','OrderHost.gs','Checkout.gs','LegalDocuments.gs','Locale.gs'].map(f=>readFile(new URL(f,import.meta.url),'utf8')));
 const ctx=vm.createContext({console,Date,JSON,Intl});new vm.Script(files.join('\n\n')).runInContext(ctx);
 const Orders=vm.runInContext('OrderCore_',ctx),defaults=vm.runInContext('defaultOrderConfig_',ctx);
 const browser='a'.repeat(64),otherBrowser='b'.repeat(64);
+const {translate}=createRequire(import.meta.url)('../../assets/js/i18n.js');
+const englishCatalog=JSON.parse(await readFile(new URL('../../assets/i18n/en.json',import.meta.url),'utf8'));
+const english=text=>translate(text,englishCatalog.strings,englishCatalog.patterns);
 const invoice={customerType:'business',name:'Fictieve testpersoon',email:'test@example.com',company:'Test BV',kvk:'',vatId:'',street:'Teststraat 1',postalCode:'1234 AB',city:'Teststad',country:'NL',standardVat:true};
 const input={customerName:invoice.name,customerEmail:invoice.email,organisation:invoice.company,title:'Technische proef',description:' Exacte originele tekst\r\n🐈\t=SUM(1,2) '};
 const business={terms:true,obligation:true,authority:true,businessDirect:true};
@@ -477,7 +481,7 @@ test('checkout reveals the net price only inside the final terms and payment che
   vm.runInContext('orderConceptInput=details;orderSummary(record)',ui);
   const [summary,acceptance]=output.split('<h2>Klaar om te starten?</h2>');assert.ok(!summary.includes('€'));
   const priceCheckbox=acceptance.match(/<label[^>]*><input type="checkbox" name="termsAndCosts" required>([\s\S]*?)<\/label>/);assert.ok(priceCheckbox);assert.ok(priceCheckbox[1].includes('Algemene voorwaarden'));
-  assert.ok(priceCheckbox[1].includes('Ik ben mij ervan bewust dat ik een dienst ter waarde van € 3.500,00 exclusief btw afneem en ga akkoord met het betalen hiervan.'));
+  assert.ok(priceCheckbox[1].replace(/<[^>]*>/g,'').includes('Ik ben mij ervan bewust dat ik een dienst ter waarde van € 3.500,00 exclusief btw afneem en ga akkoord met het betalen hiervan.'),priceCheckbox[1]);
   assert.equal((output.match(/€/g)||[]).length,1);assert.ok(output.includes('Start '+r.offer.product));assert.ok(output.includes('<small class="order-submit-obligation">met betalingsverplichting</small>'));assert.ok(output.includes('De uitvoering start direct.'));assert.ok(!output.includes('inclusief btw'));assert.ok(!output.includes('€ 735,00'));
   ui.record=f.o.status({orderId:r.id,accessToken:r.accessToken});await vm.runInContext('orderReceipt(record)',ui);assert.ok(output.includes('€ 3.500,00 exclusief btw'));assert.ok(!output.includes('€ 4.235,00'));
   const v=f.store.fullVoucher(r.id);assert.equal(v.order.offer.vatCents,73500);assert.equal(v.order.invoiceTask.amountCents,423500);assert.match(v.order.consents.declarationTexts.termsAndCosts,/€ 3.500,00 exclusief btw/);
@@ -493,7 +497,7 @@ test('new orders use the fixed VAT calculation without requesting or inventing a
 test('concept-first browser flow sends the exact earlier question with the later invoice fields and creates only an unaccepted draft',async()=>{
   const f=setupV2(false),handlers={},calls=[],clock={description:input.description,title:'  Productnaam exact  '};let output='';
   class FormDataFixture{constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(k){return this.values[k]??null;}has(k){return Object.hasOwn(this.values,k);}}
-  const ui=vm.createContext({console,Date,JSON,Intl,FormData:FormDataFixture,uid:cryptoAdapter.id,home:()=>{},admin:()=>{},browser,token:f.admin,save:()=>{},google:{script:{history:{replace:()=>{}}}},message:()=>{},document:{addEventListener:(type,fn)=>{(handlers[type]??=[]).push(fn);},querySelector:()=>null},html:s=>output=s,esc:s=>String(s),field:(name,label,type,attrs)=>'<label>'+label+'<input name="'+name+'" '+attrs+' required></label>',api:async payload=>{calls.push(payload);assert.equal(payload.action,'orderDraft');return f.o.draft(payload);}});
+  const ui=vm.createContext({console,Date,JSON,Intl,FormData:FormDataFixture,portalLanguage:()=>'nl',uid:cryptoAdapter.id,home:()=>{},admin:()=>{},browser,token:f.admin,save:()=>{},google:{script:{history:{replace:()=>{}}}},message:()=>{},document:{addEventListener:(type,fn)=>{(handlers[type]??=[]).push(fn);},querySelector:()=>null},html:s=>output=s,esc:s=>String(s),field:(name,label,type,attrs)=>'<label>'+label+'<input name="'+name+'" '+attrs+' required></label>',api:async payload=>{calls.push(payload);assert.equal(payload.action,'orderDraft');return f.o.draft(payload);}});
   const source=(await readFile(new URL('OrderUI.js',import.meta.url),'utf8')).replace('/* CHECKOUT_UI */',await readFile(new URL('CheckoutUI.js',import.meta.url),'utf8'));new vm.Script(source).runInContext(ui);ui.catalog=f.o.catalog(true,f.admin);vm.runInContext('orderCatalog=catalog;orderPreview=true;checkoutChoice={packageId:"mkb"}',ui);
   async function submit(action,values){const button={disabled:false,isConnected:false},form={dataset:{orderForm:action},values,querySelector:()=>button};await handlers.submit[0]({target:form,preventDefault:()=>{}});}
   await submit('product',{productId:'blueprint'});assert.ok(output.includes('Beschrijf uitsluitend het product of de dienst'));assert.ok(output.includes('data-order-form="concept"'));assert.ok(!output.includes('Naam contactpersoon'));
@@ -501,4 +505,48 @@ test('concept-first browser flow sends the exact earlier question with the later
   await submit('draft',{...invoice,standardVat:undefined});assert.equal(calls.length,1);assert.equal(calls[0].input.title,clock.title);assert.equal(calls[0].input.description,clock.description);assert.equal(calls[0].invoice.name,invoice.name);assert.equal(calls[0].invoice.standardVat,undefined);assert.ok(output.includes(clock.description));assert.equal(f.vouchers.length,1);assert.equal(f.vouchers[0].order.acceptedAt,undefined);assert.equal(f.vouchers[0].order.outbox.length,0);
   ui.intake=clock;vm.runInContext('orderConceptInput=intake;checkoutChoice.productId="analyses";orderConcept()',ui);assert.ok(output.includes('doelgroepen, behoeften, problemen en oplossingen, het team'));
   vm.runInContext('checkoutChoice.productId="specialist";orderConcept()',ui);assert.ok(output.includes('Je concrete vraag'));assert.ok(output.includes('zo veel mogelijk informatie over je situatie'));
+});
+
+test('all nine English purchases retain the exact displayed policy, declarations and unchanged original input',()=>{
+  for(const packageId of ['startup_scaleup','mkb','enterprise'])for(const productId of ['analyses','blueprint','specialist']){
+    const f=setupV2(),r=draftV2(f,{packageId,productId,...(productId==='specialist'?{moduleType:'other',moduleName:'Specifieke vraag'}:{})});
+    const accepted=f.o.confirm({orderId:r.id,accessToken:r.accessToken,policyHash:r.policy.hash,token:f.admin,consents:{termsAndCosts:true,directWaiver:true},language:'en',translationVersion:'variana-en-1'});
+    const saved=f.store.fullVoucher(r.id),o=saved.order;
+    assert.equal(o.language,'en');assert.equal(o.localeVersion,1);
+    assert.equal(o.policy.hash,r.policy.hash);assert.equal(o.policy.version,r.policy.version);
+    assert.equal(o.policy.terms,english(r.policy.terms));assert.equal(o.policy.privacy,english(r.policy.privacy));
+    assert.equal(o.consents.declarationTexts.termsAndCosts,english(r.consentTexts.termsAndCosts));
+    assert.equal(o.consents.declarationTexts.directWaiver,english(r.consentTexts.directWaiver));
+    assert.equal(o.offerText.product,english(r.offer.product));assert.equal(o.offerText.targetGroup,english(r.offer.targetGroup));
+    assert.equal(o.offer.netCents,r.offer.netCents);assert.equal(o.offer.grossCents,r.offer.grossCents);
+    assert.equal(saved.description,input.description);assert.equal(o.input.title,input.title);
+    assert.equal(accepted.acceptedAt,f.o.now);assert.equal(o.invoiceTask.amountCents,r.offer.grossCents);
+    assert.equal(o.outbox.filter(e=>e.type==='confirmation').length,1);assert.equal(o.outbox.filter(e=>e.type==='internal_order').length,1);
+    const contract=ctx.orderContractText_(saved);assert.ok(contract.startsWith('VARIANA ORDER CONFIRMATION'));assert.ok(contract.includes(input.description));assert.ok(contract.includes(o.policy.terms));
+    const metadata=clone(saved);delete metadata.description;assert.ok(JSON.stringify(metadata).length<45000,'English snapshot must fit the existing metadata limit');
+  }
+});
+
+test('an outdated English summary is rejected before recording consent or changing the order',()=>{
+  const f=setupV2(),r=draftV2(f),before=JSON.stringify(f.store.fullVoucher(r.id));
+  for(const translationVersion of [undefined,'older-version'])assert.throws(()=>f.o.confirm({orderId:r.id,accessToken:r.accessToken,policyHash:r.policy.hash,consents:{termsAndCosts:true,directWaiver:true},language:'en',translationVersion}),/oudere vertaling/);
+  assert.equal(JSON.stringify(f.store.fullVoucher(r.id)),before);
+});
+
+test('English mail and confirmation text remain stable after acceptance; a language switch never rewrites an existing Dutch order',()=>{
+  const f=setupV2(),r=draftV2(f);confirmV2(f,r);const original=f.store.fullVoucher(r.id),dutch=ctx.orderContractText_(original);
+  f.o.confirm({orderId:r.id,accessToken:r.accessToken,language:'en',translationVersion:'variana-en-1'});
+  assert.equal(ctx.orderContractText_(f.store.fullVoucher(r.id)),dutch);assert.equal(f.store.fullVoucher(r.id).order.language,undefined);
+  const s=draftV2(f);f.o.confirm({orderId:s.id,accessToken:s.accessToken,policyHash:s.policy.hash,consents:{termsAndCosts:true,directWaiver:true},language:'en',translationVersion:'variana-en-1'});
+  const saved=f.store.fullVoucher(s.id),host=vm.createContext({console,Date,JSON,Intl});new vm.Script(files.join('\n\n')).runInContext(host);host.ScriptApp={getService:()=>({getUrl:()=> 'https://script.google.com/macros/s/test/exec'})};host.orderCore_=()=>f.o;
+  const mailBefore=JSON.stringify(host.orderMailPayload_(saved,'confirmation'));
+  const originalEnglishDocuments=host.varianaPolicyDocumentsEn_;
+  try{
+    host.varianaPolicyDocumentsEn_=()=>({terms:'future translation',privacy:'future translation'});f.c.merchant.name='Changed later';
+    assert.equal(JSON.stringify(host.orderMailPayload_(f.store.fullVoucher(s.id),'confirmation')),mailBefore);
+  }finally{host.varianaPolicyDocumentsEn_=originalEnglishDocuments;}
+  const mail=JSON.parse(mailBefore);assert.match(mail.subject,/order confirmation/);assert.ok(mail.text.includes('?lang=en#order='));assert.ok(mail.text.includes(input.description));
+  assert.equal(mail.to[0],invoice.email);assert.ok(!mail.text.includes('INTERNE UITVOERING'));
+  saved.case={id:'VAR-local-test',startedAt:f.o.now};assert.match(host.orderMailPayload_(saved,'started').subject,/case started/);
+  saved.order.withdrawal={reference:'W-local-test',receivedAt:f.o.now,reviewRequired:false};assert.match(host.orderMailPayload_(saved,'withdrawal').text,/We have received your withdrawal request/);
 });

@@ -9,16 +9,26 @@
     for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
     return (hash >>> 0).toString(16).padStart(8, '0');
   }
-  function translate(value, strings) {
+  function translate(value, strings, patterns = []) {
     const source = normalize(value);
     const exact = strings[key(source)];
     if (typeof exact === 'string') return exact;
-    if (source.includes(' · ')) return source.split(' · ').map(part => translate(part, strings)).join(' · ');
+    if (/\r?\n/.test(value)) return String(value).split(/(\r?\n+)/).map(part => /^\r?\n/.test(part) ? part : translate(part, strings, patterns)).join('');
+    for (const [pattern, target] of patterns) {
+      const match = source.match(new RegExp(pattern));
+      if (match) return target.replace(/\$(\d+)/g, (_, index) => translate(match[Number(index)], strings, patterns));
+    }
+    if (source.includes(' · ')) return source.split(' · ').map(part => translate(part, strings, patterns)).join(' · ');
+    if (source.includes('; ')) return source.split('; ').map(part => translate(part, strings, patterns)).join('; ');
+    const labelled = source.match(/^([^:]{1,60}:)\s+(.+)$/);
+    if (labelled && strings[key(labelled[1])]) return translate(labelled[1], strings) + ' ' + translate(labelled[2], strings, patterns);
+    const step = source.match(/^(\d{2}) (.+)$/);
+    if (step) return step[1] + ' ' + translate(step[2], strings, patterns);
     const numbered = source.match(/^(\d+\s*\/\s*)(.+)$/);
     if (numbered) return numbered[1] + translate(numbered[2], strings);
     const output = source.match(/^(Passende output voor) (.+): (.+)\. (Bekijk B voor de output en C voor de route\.)$/);
     if (output) return translate(output[1], strings) + ' ' + translate(output[2], strings) + ': ' + translate(output[3], strings) + '. ' + translate(output[4], strings);
-    if (/^€\s*[\d.]+(?:,\d{2})?$/.test(source)) {
+    if (/^€\s*\d+(?:\.\d{3})*(?:,\d{2})?$/.test(source)) {
       const number = Number(source.replace(/[€\s.]/g, '').replace(',', '.'));
       if (Number.isFinite(number)) return new Intl.NumberFormat('en-GB', {
         style: 'currency', currency: 'EUR', minimumFractionDigits: /,\d{2}$/.test(source) ? 2 : 0,
@@ -34,7 +44,7 @@
   const siteRoot = new URL('../../', script.src);
   const catalogUrl = new URL('../i18n/en.json', script.src);
   catalogUrl.searchParams.set('v', script.dataset.catalogVersion || '1');
-  const excluded = 'script,style,noscript,code,pre,kbd,textarea,[contenteditable]:not([contenteditable="false"]),[data-i18n-skip]';
+  const excluded = 'script,style,noscript,code,pre:not([data-i18n-legal]),kbd,textarea,[contenteditable]:not([contenteditable="false"]),[data-i18n-skip]';
   const textRecords = new WeakMap();
   const attributeRecords = new WeakMap();
   const attributes = ['aria-label', 'aria-description', 'alt', 'title', 'placeholder'];
@@ -61,7 +71,7 @@
     if (element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
     record.last = value;
   }
-  function t(value) { return language === 'en' ? translate(value, catalog.strings) : normalize(value); }
+  function t(value) { return language === 'en' ? translate(value, catalog.strings, catalog.patterns) : String(value); }
   function translateText(node) {
     const current = node.nodeValue;
     if (!normalize(current) || node.parentElement?.closest(excluded)) return;
@@ -86,12 +96,12 @@
       if (!raw || /^(?:#|mailto:|tel:|javascript:|data:)/i.test(raw) || link.hasAttribute('download')) return;
       let url;
       try { url = new URL(raw, location.href); } catch (_) { return; }
-      if (url.origin !== location.origin || /\/assets\//.test(url.pathname)
+      if (![location.origin, siteRoot.origin].includes(url.origin) || /\/assets\//.test(url.pathname)
         || !/(?:\/|\.html)$/.test(url.pathname)) return;
       const before = url.href;
       if (language === 'en') url.searchParams.set('lang', 'en');
       else url.searchParams.delete('lang');
-      if (url.href !== before) link.setAttribute('href', location.protocol === 'file:' ? url.href : url.pathname + url.search + url.hash);
+      if (url.href !== before) link.setAttribute('href', location.protocol === 'file:' || url.origin !== location.origin ? url.href : url.pathname + url.search + url.hash);
     });
   }
   function updateFiles() {
@@ -172,7 +182,7 @@
     }
     if (request !== revision) return false;
     language = next;
-    if (updateUrl) {
+    if (updateUrl && script.dataset.managedHistory !== 'true') {
       const url = new URL(location.href);
       if (language === 'en') url.searchParams.set('lang', 'en');
       else url.searchParams.delete('lang');
@@ -213,6 +223,7 @@
   });
   window.VARIANA_I18N = Object.freeze({ t, setLanguage, get language() { return language; } });
   window.addEventListener('pagehide', () => observer.disconnect());
+  const initialLanguage = script.dataset.initialLanguage || document.documentElement.dataset.initialLanguage || new URLSearchParams(location.search).get('lang');
   render();
-  if (new URLSearchParams(location.search).get('lang') === 'en') setLanguage('en', false);
+  if (initialLanguage === 'en') setLanguage('en', false);
 })();
