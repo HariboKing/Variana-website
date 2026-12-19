@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Variana · Casusomgeving</title><script>
 const target=new URL('https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec');
+const language=new URLSearchParams(location.search).get('lang');
+if(language==='en')target.searchParams.set('lang','en');
 // Copy only the expected status parameters, and keep the secret out of query strings/referrers.
 const fragment=new URLSearchParams(location.hash.slice(1));
 const order=fragment.get('order'),token=fragment.get('token');
