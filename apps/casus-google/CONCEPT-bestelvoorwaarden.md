@@ -6,7 +6,7 @@ Prijzen inclusief btw: start-/scale-up € 1.815; MKB € 4.235; enterprise € 
 
 BESTELVOORWAARDEN VARIANA — variana-bestelling-2026-12-12-v1
 
-Dienstverlener: TWOC B.V. (The Wind Of Change), Domburglaan 28, 2554 AR Den Haag. KvK 77671765. Btw-id NL858804335B01. Contact: randy@variana.nl.
+Dienstverlener: TWOC B.V. (The Wind Of Change), Domburglaan 28, 2554 AR Den Haag. KvK 54288509. Btw-id NL858804335B01. Contact: randy@variana.nl.
 
 Product: één bedrijfsplan en organisatieblauwdruk op basis van het ingediende vraagstuk. De doelgroep bepaalt de complexiteit, omvang van de uitwerking en prijs. Er worden geen interviews, revisierondes, paginatallen of financieringsgaranties toegezegd.
 

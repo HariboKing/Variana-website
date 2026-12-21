@@ -13,7 +13,7 @@ function defaultOrderConfig_() {
     merchant: {
       name: 'TWOC B.V. (The Wind Of Change)',
       address: 'Domburglaan 28, 2554 AR Den Haag',
-      kvk: '77671765',
+      kvk: '54288509',
       vat: 'NL858804335B01',
       email: 'randy@variana.nl',
       confirmed: true

@@ -18,7 +18,7 @@ Deze uitbreiding voegt één product toe: bedrijfsplan/blauwdruk. De drie doelgr
 
 De nieuwe route is standaard **uit**. Een ingelogde beheerder kan uitsluitend een besloten proef doen: die gebruikt een lokale serverstub, geen echte Claude-sessie, mail of factuur. De productieomgeving is hiermee nog niet bijgewerkt. Dit is geen bewijs van een uitgevoerde webapp- of afleverproef.
 
-Randy heeft TWOC B.V. (The Wind Of Change), KvK 77671765, Domburglaan 28, 2554 AR Den Haag, btw-id NL858804335B01 en een betalingstermijn van 14 kalenderdagen bevestigd. Live activering vereist nog goedgekeurde exacte teksten, een werkende mailverzendverbinding en periodieke verwerking. Er is geen mailaccount, betaald abonnement of DNS-wijziging aangemaakt. Randy heeft expliciet toestemming gegeven de gratis Resend-variant in te richten. Het account, de afzenderverificatie en de sleutel moeten nog worden aangesloten. Het bestaande Google-eigenaarsaccount met extern mailadres wordt niet stilzwijgend naar Gmail omgezet.
+Randy heeft TWOC B.V. (The Wind Of Change), KvK 54288509, Domburglaan 28, 2554 AR Den Haag, btw-id NL858804335B01 en een betalingstermijn van 14 kalenderdagen bevestigd. Live activering vereist nog goedgekeurde exacte teksten, een werkende mailverzendverbinding en periodieke verwerking. Er is geen mailaccount, betaald abonnement of DNS-wijziging aangemaakt. Randy heeft expliciet toestemming gegeven de gratis Resend-variant in te richten. Het account, de afzenderverificatie en de sleutel moeten nog worden aangesloten. Het bestaande Google-eigenaarsaccount met extern mailadres wordt niet stilzwijgend naar Gmail omgezet.
 
 ## Prijzen
 
