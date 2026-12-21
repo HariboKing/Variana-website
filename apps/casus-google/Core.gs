@@ -54,16 +54,16 @@ class PortalCore_ {
   }
   revoke(token,id,release){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||v.case||!['available','claimed'].includes(v.state))this.fail('Deze code heeft al een aanvraag of is ingetrokken.');v.state=release?'available':'revoked';v.claimHash=null;v.claimUntil=0;this.s.saveVoucher(v);return true;}
   reconcile(token,id,response){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||!v.case||response.status!==200||!response.data||!/^sesn_[A-Za-z0-9]+$/.test(response.data.id||'')||(response.data.metadata||{}).portal_request_id!==v.case.id)this.fail('De bestaande Claude-sessie komt niet overeen met deze aanvraag.');return this.finish(id,response);}
-  isSellerSale(voucher) {
-    return voucher.source !== 'internet' && voucher.case?.state === 'started';
+  isSellerCase(voucher) {
+    return Boolean(voucher?.case) && voucher.source !== 'internet';
   }
   cancelSale(token, id, confirmed) {
     const admin = this.actor(token, true);
     const voucher = this.s.vouchers().find(v => v.id === id);
-    if (!voucher || !this.isSellerSale(voucher)) this.fail('Deze verkoop is niet beschikbaar.');
+    if (!this.isSellerCase(voucher)) this.fail('Deze verkoop is niet beschikbaar.');
     if (confirmed !== true) this.fail('Bevestig de annulering van deze verkoop.');
 
-    // Keep the case and its provider session as recorded. Only the sale is cancelled.
+    // Keep the recorded provider status for work that was or may have been started.
     if (!voucher.saleCancellation) {
       voucher.saleCancellation = { at: this.now, by: admin.id };
       this.s.saveVoucher(voucher);
@@ -77,7 +77,7 @@ class PortalCore_ {
     const sales = users.map(u => ({
       id: u.id,
       name: u.name,
-      count: vouchers.filter(v => v.sellerId === u.id && this.isSellerSale(v) && !v.saleCancellation).length
+      count: vouchers.filter(v => v.sellerId === u.id && v.case?.state === 'started' && !v.saleCancellation).length
     }));
     return {
       users,
@@ -88,6 +88,7 @@ class PortalCore_ {
         state: v.state,
         createdAt: v.createdAt,
         saleCancelled: Boolean(v.saleCancellation),
+        canCancelSale: this.isSellerCase(v) && !v.saleCancellation,
         case: v.case ? {
           id: v.case.id,
           state: v.case.state,
@@ -110,7 +111,7 @@ class PortalCore_ {
       sellerName: this.s.users().find(u => u.id === voucher.sellerId)?.name || '',
       case: voucher.case,
       description: voucher.description,
-      canCancelSale: this.isSellerSale(voucher) && !voucher.saleCancellation,
+      canCancelSale: this.isSellerCase(voucher) && !voucher.saleCancellation,
       saleCancellation: voucher.saleCancellation || null
     };
   }

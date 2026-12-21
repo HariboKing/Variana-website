@@ -53,7 +53,6 @@ check('Sale cancellation checks admin access, confirmation and the sale type on 
   const voucher = ready(f);
   assert.throws(() => f.p.cancelSale(f.admin, voucher.id, true), /verkoop is niet beschikbaar/);
   f.p.prepare(voucher.id, browser, cryptoAdapter.id('req'), input);
-  assert.throws(() => f.p.cancelSale(f.admin, voucher.id, true), /verkoop is niet beschikbaar/);
   f.p.finish(voucher.id, {status:201,data:{id:'sesn_sale'}});
 
   const ctx = vm.createContext({console,Date,JSON,PortalError_:vm.runInContext('PortalError_',context)});
@@ -71,6 +70,34 @@ check('Sale cancellation checks admin access, confirmation and the sale type on 
   f.store.saveVoucher(internet);
   assert.equal(cancel(f.admin, internet.id, true).ok, false);
   assert.equal(cancel(f.admin, voucher.id, true).ok, true);
+});
+check('An administrator can cancel another seller’s failed start directly from the case register', () => {
+  const f = fixture();
+  const voucher = ready(f);
+  f.p.prepare(voucher.id, browser, cryptoAdapter.id('req'), input);
+  f.p.finish(voucher.id, {status:429});
+  const rejected = f.store.fullVoucher(voucher.id);
+  const registerEntry = () => f.p.admin(f.admin).vouchers.find(v => v.id === voucher.id);
+  assert.equal(registerEntry().canCancelSale, true);
+  assert.equal(f.p.detail(f.admin, voucher.id).canCancelSale, true);
+
+  const cancellation = clone(f.p.cancelSale(f.admin, voucher.id, true));
+  assert.equal(registerEntry().saleCancelled, true);
+  assert.equal(registerEntry().canCancelSale, false);
+  assert.equal(f.p.detail(f.admin, voucher.id).canCancelSale, false);
+  assert.deepEqual(f.store.fullVoucher(voucher.id), {...rejected, saleCancellation:cancellation});
+  assert.equal(f.p.admin(f.admin).sales.find(s => s.id === rejected.sellerId).count, 0);
+});
+check('A sale cancelled while its start is in progress remains excluded after the provider confirms', () => {
+  const f = fixture();
+  const voucher = ready(f);
+  f.p.prepare(voucher.id, browser, cryptoAdapter.id('req'), input);
+  f.p.cancelSale(f.admin, voucher.id, true);
+  f.p.finish(voucher.id, {status:201,data:{id:'sesn_inflight'}});
+  assert.equal(f.p.status(voucher.id, browser).state, 'started');
+  const admin = f.p.admin(f.admin);
+  assert.equal(admin.vouchers.find(v => v.id === voucher.id).saleCancelled, true);
+  assert.equal(admin.sales.find(s => s.id === f.vouchers[0].sellerId).count, 0);
 });
 check('Network loss, redirects, provider failures and malformed success stay frozen',()=>{for(const response of [{status:0},{status:302},{status:503},{status:201,data:{}},{status:200,data:{id:'bad'}}]){const f=fixture(),v=ready(f);f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);assert.equal(f.p.finish(v.id,response).state,'uncertain');assert.equal(f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input).fresh,false);assert.equal(f.p.admin(f.admin).sales.reduce((n,s)=>n+s.count,0),0);assert.throws(()=>f.p.revoke(f.admin,v.id,true));}});
 check('Definite rejection is stored without a sale and cannot be automatically retried',()=>{const f=fixture(),v=ready(f);f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);assert.equal(f.p.finish(v.id,{status:401}).state,'rejected');assert.equal(f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input).fresh,false);assert.equal(f.p.admin(f.admin).sales.reduce((n,s)=>n+s.count,0),0);});
