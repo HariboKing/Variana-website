@@ -4,18 +4,19 @@ De website blijft statisch, met dezelfde afbeeldingen en publieke adressen. De b
 
 ## Huidige stand
 
-- De publieke Google-ID's in `assets/js/config.js` zijn leeg. Er wordt dus geen Google-tag geladen en geen bezoek gemeten.
-- Google Search Console is al actief voor de domeinproperty `sc-domain:variana.nl`. Er stonden bij controle nog geen ingediende sitemaps. Hiervoor is geen extra verificatiecode in de website nodig.
+- De publieke Google-ID's in `assets/js/config.js` zijn `GTM-TBHDRM2P` en `G-28SC0V9TPC`. De kosteloze webcontainer is gepubliceerd als versie 2, **Variana - meting na toestemming**. Hij bevat één Analytics-basistag, één gebeurtenistag, één afgebakende trigger en drie data layer-variabelen. Beide tags vereisen `analytics_storage`.
+- De automatische detectie van aanvullende gebeurtenissen en het verzamelen van door gebruikers verstrekte gegevens zijn in de GTM-container uitgezet. De GA4-webstream heeft verbeterde meting eveneens uitgeschakeld. De websitecode bepaalt welke vijf publieke acties als gebeurtenissen worden aangeboden.
+- Google Search Console is actief voor de domeinproperty `sc-domain:variana.nl`. `https://variana.nl/sitemap.xml` is ingediend en succesvol verwerkt; Google heeft 25 pagina's gevonden. Hiervoor is geen extra verificatiecode in de website nodig.
 - In het gekoppelde Semrush-account is project **Variana website** aangemaakt voor variana.nl, project-ID **32452116**. Het inrichten van de audit via de koppeling is afgewezen wegens ontbrekend API-tegoed. Er is via deze koppeling geen scan gestart en geen auditresultaat beschikbaar.
 - De lokale controle controleert 25 publieke pagina's, titels, omschrijvingen, canonicals, afbeeldingen, lokale bestanden, ankers en sitemap. Dit is geen Semrush- of Ahrefs-scan en bewijst geen zoekpositie of indexering.
 
 ## Google activeren
 
-1. Gebruik het Google-account van Variana. Open [Analytics](https://analytics.google.com/) en maak of kies de GA4-property voor `https://variana.nl`. De openbare meet-ID begint met `G-`.
-2. Open [Tag Manager](https://tagmanager.google.com/) en maak of kies de webcontainer voor Variana. De openbare container-ID begint met `GTM-`.
+1. Gebruik de bestaande GA4-property **Variana website** voor `https://variana.nl`, met webstream-ID `16600111421` en meet-ID `G-28SC0V9TPC`. Maak geen tweede property aan.
+2. Gebruik de bestaande webcontainer **Variana / variana.nl**, `GTM-TBHDRM2P`, in [Tag Manager](https://tagmanager.google.com/). Maak geen tweede container aan. De tag-installatiewizard van Analytics heeft daarnaast een eigen Google-tagcontainer aangemaakt; die wordt niet in de website geladen.
 3. Vul beide openbare ID's in `assets/js/config.js` in. Met een GTM-ID laadt de website uitsluitend die container, zodat Analytics niet daarnaast dubbel wordt geïnstalleerd.
-4. Configureer in die container één Google-tag voor de GA4-meet-ID. Gebruik uitsluitend analytische tags, schakel Google Signals en advertentiepersonalisatie uit en vereis `analytics_storage`. Zet automatische formulierinteracties in de GA4-datastream uit; de website geeft alleen een geslaagde verzending door. Controleer daarnaast dat page_location/page_referrer geen queryparameters of fragmenten bevatten. Gebruik hiervoor de hieronder genoemde vaste variabelen, niet de volledige browser-URL.
-5. Maak data layer-variabelen voor `variana_page_location` en `variana_page_referrer` en gebruik die als `page_location` en `page_referrer` in de Google-tag. Maak een Custom Event-trigger voor `case_start|report_open|report_download|contact_request_sent|software_image_open` (regex) en stuur deze gebeurtenisnamen naar GA4. Voor rapporten is alleen de openbare `file_name` beschikbaar. Er worden geen ingevulde formulierwaarden doorgegeven.
+4. De basistag **GA4 - Variana website** gebruikt de GA4-meet-ID en de trigger Initialization - All Pages. Beide Analytics-tags vereisen `analytics_storage`. De meetcode zet advertentietoestemmingen op denied en `allow_google_signals` en `allow_ad_personalization_signals` op false. Automatische formulierinteracties en het verzamelen van door gebruikers verstrekte gegevens staan uit.
+5. **DLV - Page location** leest `variana_page_location`; **DLV - Page referrer** leest `variana_page_referrer`. De basistag gebruikt die als `page_location` en `page_referrer`. De trigger **Variana - Publieke websiteacties** is afgebakend tot `^(case_start|report_open|report_download|contact_request_sent|software_image_open)$`. De gebeurtenistag stuurt `{{Event}}` naar GA4. **DLV - Report file** leest uitsluitend `file_name` voor de rapportparameter. Er worden geen ingevulde formulierwaarden doorgegeven.
 6. Test de container met Preview, controleer weigeren én accepteren, en publiceer daarna de container. Controleer GA4 Realtime met een toegestane testbezoeker. Een gevulde ID alleen bevestigt nog geen werkende meting.
 7. Gebruik in [Search Console](https://search.google.com/search-console/) de bestaande domeinproperty `variana.nl` en dien `https://variana.nl/sitemap.xml` in zodra het bestand is gepubliceerd. Maak geen tweede property aan.
 
