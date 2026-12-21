@@ -54,6 +54,64 @@ class PortalCore_ {
   }
   revoke(token,id,release){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||v.case||!['available','claimed'].includes(v.state))this.fail('Deze code heeft al een aanvraag of is ingetrokken.');v.state=release?'available':'revoked';v.claimHash=null;v.claimUntil=0;this.s.saveVoucher(v);return true;}
   reconcile(token,id,response){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||!v.case||response.status!==200||!response.data||!/^sesn_[A-Za-z0-9]+$/.test(response.data.id||'')||(response.data.metadata||{}).portal_request_id!==v.case.id)this.fail('De bestaande Claude-sessie komt niet overeen met deze aanvraag.');return this.finish(id,response);}
-  admin(token){this.actor(token,true);const users=this.s.users().map(u=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));const vouchers=this.s.vouchers().filter(v=>v.source!=='internet');return {users,sales:users.map(u=>({id:u.id,name:u.name,count:vouchers.filter(v=>v.sellerId===u.id&&v.case&&v.case.state==='started').length})),vouchers:vouchers.map(v=>({id:v.id,sellerId:v.sellerId,state:v.state,createdAt:v.createdAt,case:v.case?{id:v.case.id,state:v.case.state,title:v.case.title,customerName:v.case.customerName,customerEmail:v.case.customerEmail,createdAt:v.case.createdAt,sessionId:v.case.sessionId}:null}))};}
-  detail(token,id){this.actor(token,true);const v=this.s.fullVoucher(id);if(!v||!v.case)this.fail('Deze aanvraag bestaat niet.');return {id:v.id,sellerId:v.sellerId,case:v.case,description:v.description};}
+  isSellerSale(voucher) {
+    return voucher.source !== 'internet' && voucher.case?.state === 'started';
+  }
+  cancelSale(token, id, confirmed) {
+    const admin = this.actor(token, true);
+    const voucher = this.s.vouchers().find(v => v.id === id);
+    if (!voucher || !this.isSellerSale(voucher)) this.fail('Deze verkoop is niet beschikbaar.');
+    if (confirmed !== true) this.fail('Bevestig de annulering van deze verkoop.');
+
+    // Keep the case and its provider session as recorded. Only the sale is cancelled.
+    if (!voucher.saleCancellation) {
+      voucher.saleCancellation = { at: this.now, by: admin.id };
+      this.s.saveVoucher(voucher);
+    }
+    return voucher.saleCancellation;
+  }
+  admin(token) {
+    this.actor(token, true);
+    const users = this.s.users().map(u => ({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));
+    const vouchers = this.s.vouchers().filter(v => v.source !== 'internet');
+    const sales = users.map(u => ({
+      id: u.id,
+      name: u.name,
+      count: vouchers.filter(v => v.sellerId === u.id && this.isSellerSale(v) && !v.saleCancellation).length
+    }));
+    return {
+      users,
+      sales,
+      vouchers: vouchers.map(v => ({
+        id: v.id,
+        sellerId: v.sellerId,
+        state: v.state,
+        createdAt: v.createdAt,
+        saleCancelled: Boolean(v.saleCancellation),
+        case: v.case ? {
+          id: v.case.id,
+          state: v.case.state,
+          title: v.case.title,
+          customerName: v.case.customerName,
+          customerEmail: v.case.customerEmail,
+          createdAt: v.case.createdAt,
+          sessionId: v.case.sessionId
+        } : null
+      }))
+    };
+  }
+  detail(token, id) {
+    this.actor(token, true);
+    const voucher = this.s.fullVoucher(id);
+    if (!voucher || !voucher.case) this.fail('Deze aanvraag bestaat niet.');
+    return {
+      id: voucher.id,
+      sellerId: voucher.sellerId,
+      sellerName: this.s.users().find(u => u.id === voucher.sellerId)?.name || '',
+      case: voucher.case,
+      description: voucher.description,
+      canCancelSale: this.isSellerSale(voucher) && !voucher.saleCancellation,
+      saleCancellation: voucher.saleCancellation || null
+    };
+  }
 }

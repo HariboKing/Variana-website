@@ -16,6 +16,62 @@ check('Claim binds a browser and expires without counting a sale',()=>{const f=f
 check('Durable reservation preserves exact title and original Unicode question',()=>{const f=fixture(),v=ready(f),r=f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);assert.equal(r.fresh,true);assert.equal(f.store.fullVoucher(v.id).description,input.description);assert.equal(r.voucher.case.title,input.title);assert.equal(f.p.admin(f.admin).sales.reduce((n,x)=>n+x.count,0),0);});
 check('Same request and new request both return reserved case without another start',()=>{const f=fixture(),v=ready(f),id=cryptoAdapter.id('req'),a=f.p.prepare(v.id,browser,id,input),b=f.p.prepare(v.id,browser,id,input),c=f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);assert.equal(b.fresh,false);assert.equal(c.fresh,false);assert.equal(a.receipt.id,b.receipt.id);assert.throws(()=>f.p.prepare(v.id,browser,id,{...input,description:'changed'}));assert.throws(()=>f.p.prepare(v.id,otherBrowser,cryptoAdapter.id('req'),input));});
 check('One confirmed session creates one sale for the original seller',()=>{const f=fixture(),v=ready(f);f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);for(let n=0;n<2;n++)f.p.finish(v.id,{status:201,data:{id:'sesn_123'}});const sales=f.p.admin(f.admin).sales;assert.equal(sales.find(s=>s.id===f.vouchers[0].sellerId).count,1);assert.equal(sales.reduce((n,s)=>n+s.count,0),1);assert.equal(f.p.sellerVoucher(f.seller,v.id).code,null);assert.throws(()=>f.p.claim(v.code,otherBrowser));});
+check('An administrator can cancel any seller’s confirmed sale while preserving the original case', () => {
+  const f = fixture();
+  function startSale(seller, sessionId) {
+    const voucher = f.p.issue(seller, cryptoAdapter.id('iss'));
+    f.p.claim(voucher.code, browser);
+    f.p.prepare(voucher.id, browser, cryptoAdapter.id('req'), input);
+    f.p.finish(voucher.id, {status:201,data:{id:sessionId}});
+    return f.store.fullVoucher(voucher.id);
+  }
+  const own = startSale(f.admin, 'sesn_own');
+  const simone = startSale(f.seller, 'sesn_simone');
+  const another = startSale(f.other, 'sesn_another');
+  const totals = () => Object.fromEntries(f.p.admin(f.admin).sales.map(s => [s.id,s.count]));
+  assert.deepEqual(totals(), {[own.sellerId]:1,[simone.sellerId]:1,[another.sellerId]:1});
+  assert.equal(f.p.detail(f.admin, simone.id).canCancelSale, true);
+
+  const cancellation = clone(f.p.cancelSale(f.admin, simone.id, true));
+  assert.equal(cancellation.by, f.p.actor(f.admin, true).id);
+  assert.equal(cancellation.at, f.p.now);
+  assert.deepEqual(f.store.fullVoucher(simone.id), {...simone, saleCancellation:cancellation});
+  assert.equal(f.p.status(simone.id, browser).state, 'started');
+  assert.equal(f.p.prepare(simone.id, browser, cryptoAdapter.id('req'), input).fresh, false);
+  assert.deepEqual(totals(), {[own.sellerId]:1,[simone.sellerId]:0,[another.sellerId]:1});
+  assert.equal(f.p.admin(f.admin).vouchers.find(v => v.id === simone.id).saleCancelled, true);
+  assert.equal(f.p.detail(f.admin, simone.id).canCancelSale, false);
+
+  f.p.now += 1000;
+  assert.deepEqual(f.p.cancelSale(f.admin, simone.id, true), cancellation);
+  f.p.cancelSale(f.admin, own.id, true);
+  f.p.cancelSale(f.admin, another.id, true);
+  assert.deepEqual(totals(), {[own.sellerId]:0,[simone.sellerId]:0,[another.sellerId]:0});
+});
+check('Sale cancellation checks admin access, confirmation and the sale type on the server', () => {
+  const f = fixture();
+  const voucher = ready(f);
+  assert.throws(() => f.p.cancelSale(f.admin, voucher.id, true), /verkoop is niet beschikbaar/);
+  f.p.prepare(voucher.id, browser, cryptoAdapter.id('req'), input);
+  assert.throws(() => f.p.cancelSale(f.admin, voucher.id, true), /verkoop is niet beschikbaar/);
+  f.p.finish(voucher.id, {status:201,data:{id:'sesn_sale'}});
+
+  const ctx = vm.createContext({console,Date,JSON,PortalError_:vm.runInContext('PortalError_',context)});
+  new vm.Script(host).runInContext(ctx);
+  ctx.core_ = () => f.p;
+  ctx.lock_ = fn => fn();
+  ctx.publicLimit_ = () => {};
+  const cancel = (token, voucherId, confirmed) => ctx.rpc({action:'cancelSale',token,voucherId,confirmed});
+  assert.equal(cancel(null, voucher.id, true).ok, false);
+  assert.equal(cancel(f.seller, voucher.id, true).ok, false);
+  assert.equal(cancel(f.other, voucher.id, true).ok, false);
+  assert.equal(cancel(f.admin, voucher.id, 'true').ok, false);
+  assert.equal(f.store.fullVoucher(voucher.id).saleCancellation, undefined);
+  const internet = {...f.store.fullVoucher(voucher.id),id:'ord_test',source:'internet'};
+  f.store.saveVoucher(internet);
+  assert.equal(cancel(f.admin, internet.id, true).ok, false);
+  assert.equal(cancel(f.admin, voucher.id, true).ok, true);
+});
 check('Network loss, redirects, provider failures and malformed success stay frozen',()=>{for(const response of [{status:0},{status:302},{status:503},{status:201,data:{}},{status:200,data:{id:'bad'}}]){const f=fixture(),v=ready(f);f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);assert.equal(f.p.finish(v.id,response).state,'uncertain');assert.equal(f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input).fresh,false);assert.equal(f.p.admin(f.admin).sales.reduce((n,s)=>n+s.count,0),0);assert.throws(()=>f.p.revoke(f.admin,v.id,true));}});
 check('Definite rejection is stored without a sale and cannot be automatically retried',()=>{const f=fixture(),v=ready(f);f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input);assert.equal(f.p.finish(v.id,{status:401}).state,'rejected');assert.equal(f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input).fresh,false);assert.equal(f.p.admin(f.admin).sales.reduce((n,s)=>n+s.count,0),0);});
 check('Failure after reservation write prevents an upstream start and freezes replay',()=>{const f=fixture(),v=ready(f),save=f.store.saveVoucher;f.store.saveVoucher=x=>{save(x);if(x.case)throw Error('simulated-write-error');};assert.throws(()=>f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input));f.store.saveVoucher=save;assert.equal(f.p.prepare(v.id,browser,cryptoAdapter.id('req'),input).fresh,false);});

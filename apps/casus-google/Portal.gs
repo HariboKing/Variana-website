@@ -54,8 +54,66 @@ class PortalCore_ {
   }
   revoke(token,id,release){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||v.case||!['available','claimed'].includes(v.state))this.fail('Deze code heeft al een aanvraag of is ingetrokken.');v.state=release?'available':'revoked';v.claimHash=null;v.claimUntil=0;this.s.saveVoucher(v);return true;}
   reconcile(token,id,response){this.actor(token,true);const v=this.s.vouchers().find(x=>x.id===id);if(!v||!v.case||response.status!==200||!response.data||!/^sesn_[A-Za-z0-9]+$/.test(response.data.id||'')||(response.data.metadata||{}).portal_request_id!==v.case.id)this.fail('De bestaande Claude-sessie komt niet overeen met deze aanvraag.');return this.finish(id,response);}
-  admin(token){this.actor(token,true);const users=this.s.users().map(u=>({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));const vouchers=this.s.vouchers().filter(v=>v.source!=='internet');return {users,sales:users.map(u=>({id:u.id,name:u.name,count:vouchers.filter(v=>v.sellerId===u.id&&v.case&&v.case.state==='started').length})),vouchers:vouchers.map(v=>({id:v.id,sellerId:v.sellerId,state:v.state,createdAt:v.createdAt,case:v.case?{id:v.case.id,state:v.case.state,title:v.case.title,customerName:v.case.customerName,customerEmail:v.case.customerEmail,createdAt:v.case.createdAt,sessionId:v.case.sessionId}:null}))};}
-  detail(token,id){this.actor(token,true);const v=this.s.fullVoucher(id);if(!v||!v.case)this.fail('Deze aanvraag bestaat niet.');return {id:v.id,sellerId:v.sellerId,case:v.case,description:v.description};}
+  isSellerSale(voucher) {
+    return voucher.source !== 'internet' && voucher.case?.state === 'started';
+  }
+  cancelSale(token, id, confirmed) {
+    const admin = this.actor(token, true);
+    const voucher = this.s.vouchers().find(v => v.id === id);
+    if (!voucher || !this.isSellerSale(voucher)) this.fail('Deze verkoop is niet beschikbaar.');
+    if (confirmed !== true) this.fail('Bevestig de annulering van deze verkoop.');
+
+    // Keep the case and its provider session as recorded. Only the sale is cancelled.
+    if (!voucher.saleCancellation) {
+      voucher.saleCancellation = { at: this.now, by: admin.id };
+      this.s.saveVoucher(voucher);
+    }
+    return voucher.saleCancellation;
+  }
+  admin(token) {
+    this.actor(token, true);
+    const users = this.s.users().map(u => ({id:u.id,email:u.email,name:u.name,role:u.role,active:u.active}));
+    const vouchers = this.s.vouchers().filter(v => v.source !== 'internet');
+    const sales = users.map(u => ({
+      id: u.id,
+      name: u.name,
+      count: vouchers.filter(v => v.sellerId === u.id && this.isSellerSale(v) && !v.saleCancellation).length
+    }));
+    return {
+      users,
+      sales,
+      vouchers: vouchers.map(v => ({
+        id: v.id,
+        sellerId: v.sellerId,
+        state: v.state,
+        createdAt: v.createdAt,
+        saleCancelled: Boolean(v.saleCancellation),
+        case: v.case ? {
+          id: v.case.id,
+          state: v.case.state,
+          title: v.case.title,
+          customerName: v.case.customerName,
+          customerEmail: v.case.customerEmail,
+          createdAt: v.case.createdAt,
+          sessionId: v.case.sessionId
+        } : null
+      }))
+    };
+  }
+  detail(token, id) {
+    this.actor(token, true);
+    const voucher = this.s.fullVoucher(id);
+    if (!voucher || !voucher.case) this.fail('Deze aanvraag bestaat niet.');
+    return {
+      id: voucher.id,
+      sellerId: voucher.sellerId,
+      sellerName: this.s.users().find(u => u.id === voucher.sellerId)?.name || '',
+      case: voucher.case,
+      description: voucher.description,
+      canCancelSale: this.isSellerSale(voucher) && !voucher.saleCancellation,
+      saleCancellation: voucher.saleCancellation || null
+    };
+  }
 }
 
 
@@ -91,7 +149,9 @@ function claude_(method,path,body,keyOverride){const key=keyOverride||props_().g
 function submit_(data){const reserved=lock_(()=>core_().prepare(data.voucherId,data.browser,data.requestId,data.input||{}));return startReserved_(reserved);}
 function startReserved_(reserved){if(!reserved.fresh)return reserved.receipt;const v=reserved.voucher,c=v.case;const response=reserved.test?{status:201,data:{id:'sesn_TEST'+c.id.slice(4)}}:claude_('post','/v1/sessions',{agent:{type:'agent',id:c.agentId,version:c.agentVersion},environment_id:'env_01QH9WHg6xpZEaqVaWR1PRWU',vault_ids:['vlt_011Chr7o3bG2EgHR9LsGv94M'],title:c.title,initial_events:[{type:'user.message',content:v.order&&v.order.checkoutVersion===2?[{type:'text',text:checkoutResearchContext_(v.order.offer)},{type:'text',text:v.description}]:[{type:'text',text:v.description}]}],metadata:{portal_request_id:c.id}});return lock_(()=>{const receipt=core_().finish(v.id,response);if(v.source==='internet'&&!reserved.test){if(receipt.state==='waiting_credit')props_().setProperty('ORDER_CLAUDE_CREDIT_HOLD','true');else if(receipt.state==='started')props_().deleteProperty('ORDER_CLAUDE_CREDIT_HOLD');}return receipt;});}
 function settings_(data){lock_(()=>core_().actor(data.token,true));const version=Number(data.version);if(!Number.isInteger(version)||version<1||version>999)throw new PortalError_('Controleer de agentversie.');const supplied=String(data.apiKey||'').trim();if(supplied&&(!/^[!-~]{20,500}$/.test(supplied)||supplied.includes('...')))throw new PortalError_('Voer de volledige API-sleutel in.');const key=supplied||props_().getProperty('CLAUDE_API_KEY');const result=claude_('get','/v1/agents/'+encodeURIComponent(AGENT_ID_)+'?version='+version,undefined,key);if(result.status!==200||!result.data||result.data.id!==AGENT_ID_)throw new PortalError_('De verbinding met deze agentversie is niet bevestigd. De instellingen zijn niet gewijzigd.');return lock_(()=>{core_().actor(data.token,true);if(supplied)props_().setProperty('CLAUDE_API_KEY',supplied);props_().setProperties({AGENT_VERSION:String(version),LIVE:data.live===true?'true':'false'});return {checked:true,version,live:data.live===true};});}
-function rpc(data){if(data&&typeof data.action==='string'&&data.action.startsWith('order'))return orderRpc_(data);try{if(!data||typeof data!=='object'||JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');lock_(publicLimit_);let value;if(data.action==='boot')value=boot_();else if(data.action==='anonymousCheck')value=anonymousCheck_(data.token);else if(data.action==='setup')value=setup_(data);else if(data.action==='submit')value=submit_(data);else if(data.action==='settings')value=settings_(data);else if(data.action==='reconcile'){lock_(()=>core_().actor(data.token,true));if(!/^sesn_[A-Za-z0-9]+$/.test(data.sessionId||''))throw new PortalError_('Controleer het Claude-sessienummer.');const response=claude_('get','/v1/sessions/'+data.sessionId);value=lock_(()=>core_().reconcile(data.token,data.voucherId,response));}else value=lock_(()=>{const p=core_();switch(data.action){case 'loginInfo':return p.loginInfo(data.email);case 'login':return p.login(data.email,data.proof);case 'activate':return p.activate(data.email,data.activation,data.proof);case 'logout':return p.logout(data.token);case 'me':{const u=p.actor(data.token);return {id:u.id,email:u.email,name:u.name,role:u.role};}case 'issue':return p.issue(data.token,data.issueId);case 'voucher':return p.sellerVoucher(data.token,data.voucherId);case 'claim':return p.claim(data.code,data.browser);case 'status':return p.status(data.voucherId,data.browser);case 'admin':return Object.assign(p.admin(data.token),{settings:{version:p.c.agentVersion,live:p.c.live,hasKey:!!props_().getProperty('CLAUDE_API_KEY')}});case 'detail':return p.detail(data.token,data.voucherId);case 'invite':return p.invite(data.token,data.email,data.name);case 'sellerActive':return p.toggleSeller(data.token,data.userId,data.active);case 'revoke':return p.revoke(data.token,data.voucherId,data.release===true);default:throw new PortalError_('Deze functie bestaat niet.');}});return {ok:true,data:value};}catch(error){if(error instanceof PortalError_)return {ok:false,error:error.message};const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bewaar je gegevens en laat Randy deze aanvraag controleren. Referentie: '+ref};}}
+function rpc(data){if(data&&typeof data.action==='string'&&data.action.startsWith('order'))return orderRpc_(data);try{if(!data||typeof data!=='object'||JSON.stringify(data).length>220000)throw new PortalError_('Deze aanvraag is te groot.');lock_(publicLimit_);let value;if(data.action==='boot')value=boot_();else if(data.action==='anonymousCheck')value=anonymousCheck_(data.token);else if(data.action==='setup')value=setup_(data);else if(data.action==='submit')value=submit_(data);else if(data.action==='settings')value=settings_(data);else if(data.action==='reconcile'){lock_(()=>core_().actor(data.token,true));if(!/^sesn_[A-Za-z0-9]+$/.test(data.sessionId||''))throw new PortalError_('Controleer het Claude-sessienummer.');const response=claude_('get','/v1/sessions/'+data.sessionId);value=lock_(()=>core_().reconcile(data.token,data.voucherId,response));}else value=lock_(()=>{const p=core_();switch(data.action){case 'loginInfo':return p.loginInfo(data.email);case 'login':return p.login(data.email,data.proof);case 'activate':return p.activate(data.email,data.activation,data.proof);case 'logout':return p.logout(data.token);case 'me':{const u=p.actor(data.token);return {id:u.id,email:u.email,name:u.name,role:u.role};}case 'issue':return p.issue(data.token,data.issueId);case 'voucher':return p.sellerVoucher(data.token,data.voucherId);case 'claim':return p.claim(data.code,data.browser);case 'status':return p.status(data.voucherId,data.browser);case 'admin':return Object.assign(p.admin(data.token),{settings:{version:p.c.agentVersion,live:p.c.live,hasKey:!!props_().getProperty('CLAUDE_API_KEY')}});case 'detail':return p.detail(data.token,data.voucherId);
+case 'cancelSale':return p.cancelSale(data.token,data.voucherId,data.confirmed);
+case 'invite':return p.invite(data.token,data.email,data.name);case 'sellerActive':return p.toggleSeller(data.token,data.userId,data.active);case 'revoke':return p.revoke(data.token,data.voucherId,data.release===true);default:throw new PortalError_('Deze functie bestaat niet.');}});return {ok:true,data:value};}catch(error){if(error instanceof PortalError_)return {ok:false,error:error.message};const ref=id_('ERR');console.error(ref);return {ok:false,error:'De verwerking is niet bevestigd. Bewaar je gegevens en laat Randy deze aanvraag controleren. Referentie: '+ref};}}
 
 
 // Shared published documents; generated by beheer/sync-legal.mjs.

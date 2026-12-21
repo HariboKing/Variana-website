@@ -90,7 +90,7 @@ test('admin can cancel an accepted request before reservation but cannot cancel 
   }
 });
 
-test('all twenty existing seller-code regression scenarios pass',()=>assert.equal(legacy.passed,20));
+test('all twenty-two seller-code regression scenarios pass',()=>assert.equal(legacy.passed,22));
 test('one product has exactly three authoritative VAT-inclusive prices',()=>{
   const f=setup();const prices=f.o.catalog(true,f.admin).packages;
   assert.deepEqual(Array.from(prices,p=>[p.packageId,p.netCents,p.vatCents,p.grossCents]),[['startup_scaleup',150000,31500,181500],['mkb',350000,73500,423500],['enterprise',1250000,262500,1512500]]);
