@@ -44,7 +44,7 @@ Verkopers en beheer: toegangscodes eenmalig beschikbaar stellen, casussen regist
 
 Beveiliging en continuïteit: toegang controleren, misbruik en dubbele verwerking voorkomen en technische fouten onderzoeken. Wij hebben een gerechtvaardigd belang bij een veilige en werkende dienstverlening.
 
-Wij gebruiken bestel- en casusgegevens niet voor marketing zonder een afzonderlijke passende grondslag of het vereiste akkoord. De publieke website laadt momenteel geen analytische of marketingsoftware.
+Wij gebruiken bestel- en casusgegevens niet voor marketing zonder een afzonderlijke passende grondslag of het vereiste akkoord. Websitegebruik wordt alleen met Google Analytics gemeten nadat de koppeling is ingericht en je daarvoor toestemming geeft. We gebruiken geen advertentietags en sturen geen contactberichten, casusinhoud of ingevulde persoonsgegevens naar de meting.
 
 5. AI en gebruikte dienstverleners
 
@@ -92,7 +92,7 @@ Deze rechten gelden voor zover zij op de situatie van toepassing zijn. Als wij n
 
 10. Cookies en lokale browseropslag
 
-De publieke website gebruikt momenteel geen analytische of marketingcookies en laadt geen trackingsoftware. Lettertypes, afbeeldingen, video en voorbeeldrapporten worden vanuit de website zelf aangeboden. Wij onthouden je cookievoorkeur op je apparaat. Je kunt deze aanpassen via Cookievoorkeuren in de footer.
+De website is voorbereid op analytische meting met Google Analytics, eventueel via Google Tag Manager. De meting blijft uit zolang de koppeling niet is ingericht of je geen toestemming hebt gegeven. Bij activering vragen we opnieuw toestemming; een eerdere keuze zonder analytische meting geldt niet als toestemming daarvoor. De meting is bedoeld voor paginaweergaven, het openen en downloaden van voorbeeldrapporten, klikken naar de casusomgeving en succesvol verstuurde contactaanvragen. Ingevulde contact- en casusgegevens worden niet als meetgegevens meegestuurd. We gebruiken geen advertentietags. Lettertypes, afbeeldingen, video en voorbeeldrapporten worden vanuit de website zelf aangeboden. Wij onthouden je cookievoorkeur op je apparaat. Je kunt deze aanpassen via Cookievoorkeuren in de footer.
 
 De casusomgeving opent via Google Apps Script en gebruikt functionele browseropslag voor onder meer een geopende casus, een beveiligde bestelstatus en een verkopers- of beheerderssessie. Google kan voor de werking en beveiliging van zijn eigen omgeving cookies gebruiken. Het gebruik daarvan kan mede afhangen van je Google-aanmelding en browserinstellingen.
 

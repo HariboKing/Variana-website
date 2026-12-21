@@ -1,14 +1,17 @@
 'use strict';
 
 (() => {
-  const storageKey = 'variana_cookie_preferences_v1';
+  const metrics = window.VARIANA_METRICS;
+  const analyticsConfigured = !!metrics?.configured;
+  const preferenceVersion = analyticsConfigured ? 2 : 1;
+  const storageKey = 'variana_cookie_preferences_v' + preferenceVersion;
   const maximumAge = 180 * 24 * 60 * 60 * 1000;
   let choice = null;
 
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     const age = Date.now() - saved?.updatedAt;
-    if (saved?.version === 1 && ['accepted', 'necessary'].includes(saved.choice)
+    if (saved?.version === preferenceVersion && ['accepted', 'necessary'].includes(saved.choice)
       && age >= 0 && age < maximumAge) choice = saved.choice;
     else if (saved) localStorage.removeItem(storageKey);
   } catch (_) {
@@ -21,7 +24,7 @@
   banner.setAttribute('aria-labelledby', 'cookie-notice-title');
   banner.hidden = !!choice;
   banner.innerHTML = '<div><h2 id="cookie-notice-title">Cookies en privacy</h2>' +
-    '<p>We gebruiken momenteel geen analytische of marketingcookies. Alleen je cookievoorkeur wordt op dit apparaat onthouden. Je kunt de website met beide keuzes gebruiken.</p>' +
+    '<p>' + (analyticsConfigured ? 'Met je toestemming meten we websitegebruik met Google Analytics. Zonder toestemming blijft de meting uit. Je kunt de website met beide keuzes gebruiken.' : 'We gebruiken momenteel geen analytische of marketingcookies. Alleen je cookievoorkeur wordt op dit apparaat onthouden. Je kunt de website met beide keuzes gebruiken.') + '</p>' +
     '<a class="text-link" href="' + policyUrl + '">Lees de cookieverklaring</a></div>' +
     '<div class="cookie-actions"><button class="button secondary" type="button" data-cookie-choice="necessary">Weigeren</button>' +
     '<button class="button primary" type="button" data-cookie-choice="accepted">Accepteren</button>' +
@@ -31,7 +34,7 @@
   preferences.className = 'cookie-preferences';
   preferences.setAttribute('aria-labelledby', 'cookie-preferences-title');
   preferences.innerHTML = '<h2 id="cookie-preferences-title">Je cookievoorkeuren</h2>' +
-    '<p>Variana gebruikt op de publieke website geen analytische of marketingcookies. Je keuze in de noodzakelijke browseropslag is 180 dagen geldig.</p>' +
+    '<p>' + (analyticsConfigured ? 'Je kunt analytische meting met Google Analytics toestaan of weigeren. We gebruiken geen advertentietags. Je keuze is 180 dagen geldig en kan hier altijd worden aangepast.' : 'Variana gebruikt op de publieke website geen analytische of marketingcookies. Je keuze in de noodzakelijke browseropslag is 180 dagen geldig.') + '</p>' +
     '<p>De casusomgeving opent via Google Apps Script. Meer informatie over de browseropslag en de betrokken diensten staat in de <a href="' + policyUrl + '">cookieverklaring</a>.</p>' +
     '<p data-cookie-current></p><div class="cookie-actions">' +
     '<button class="button secondary" type="button" data-cookie-choice="necessary">Weigeren</button>' +
@@ -51,12 +54,13 @@
   function saveChoice(value) {
     choice = value;
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ version: 1, choice, updatedAt: Date.now() }));
+      localStorage.setItem(storageKey, JSON.stringify({ version: preferenceVersion, choice, updatedAt: Date.now() }));
     } catch (_) {
       // Remember the choice for this page even if persistent storage is blocked.
     }
     banner.hidden = true;
     if (preferences.open) preferences.close();
+    metrics?.consent(value === 'accepted');
   }
 
   document.addEventListener('click', event => {
@@ -68,4 +72,5 @@
     if (event.target.closest('[data-cookie-settings], [data-cookie-preferences]')) showPreferences();
     if (event.target.closest('[data-cookie-close]')) preferences.close();
   });
+  metrics?.consent(choice === 'accepted');
 })();

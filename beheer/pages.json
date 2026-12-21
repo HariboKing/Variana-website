@@ -15,7 +15,7 @@
     "body_file": "paginas/hoe-het-werkt.html"
   },
   "analyse.html": {
-    "title": "Marktanalyses | Vijf analyses in één pakket | Variana",
+    "title": "Marktanalyse laten maken | Analysepakket | Variana",
     "description": "Een pakket met SWOT-, concurrentie-, stakeholder-, omgevings- en algehele marktanalyse. Ontdek wat je aanlevert en ontvangt.",
     "body_file": "paginas/analyse.html"
   },
@@ -25,7 +25,7 @@
     "body_file": "paginas/adviesrapport.html"
   },
   "bedrijfsplan.html": {
-    "title": "Blauwdrukken en bedrijfsplannen | Van idee naar samenhang | Variana",
+    "title": "Bedrijfsplan laten maken | Organisatieblauwdruk | Variana",
     "description": "Laat je product of dienst uitwerken tot een blauwdruk met het speelveld en de benodigde organisatie.",
     "body_file": "paginas/bedrijfsplan.html"
   },
@@ -45,7 +45,7 @@
     "body_file": "paginas/kennis-ai-en-onderbouwing.html"
   },
   "index.html": {
-    "title": "Variana | Marktanalyses, blauwdrukken en specifieke vragen",
+    "title": "Variana | Marktanalyses, bedrijfsplannen en strategisch advies",
     "description": "Laat je idee of vraag uitwerken in marktanalyses, een blauwdruk of een specialistische module. Bekijk voorbeelden en start met je eigen idee.",
     "body_file": "paginas/index.html"
   },

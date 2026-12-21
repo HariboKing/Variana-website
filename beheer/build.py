@@ -11,6 +11,7 @@ from research_renderer import load_research, render_explorer, render_teaser
 from application_renderer import render_application_matcher, load_application_routes
 from url_renderer import page_url_map, render_clean_page, examples_redirect
 from report_renderer import render_report_reader
+from seo_renderer import seo_head, write_discovery_files
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent if BASE.name == 'beheer' else BASE.parent / 'outputs' / 'variana-website'
@@ -48,11 +49,12 @@ def footer():
 
 
 def viewer():
-    return '''<dialog id="image-viewer" class="image-viewer" aria-label="Vergrote productweergave"><div class="viewer-heading"><p id="viewer-caption">Productweergave van het prototype</p><button type="button" data-close-viewer>Sluiten <span aria-hidden="true">×</span></button></div><img src="assets/images/variana-prototype-home.webp" alt="" width="1151" height="611"></dialog>'''
+    return '''<dialog id="image-viewer" class="image-viewer" aria-label="Vergrote productweergave"><div class="viewer-heading"><p id="viewer-caption">Productweergave van het prototype</p><div class="viewer-actions"><button type="button" data-viewer-zoom aria-pressed="false">Werkelijk formaat</button><button type="button" data-close-viewer>Sluiten <span aria-hidden="true">×</span></button></div></div><div class="viewer-image-stage" tabindex="0" aria-label="Vergrote afbeelding; bij werkelijk formaat kun je door de afbeelding scrollen"><img src="assets/images/variana-prototype-home.webp" alt="" width="1151" height="611"></div></dialog>'''
 
 research_data=None
 refresh_css_version=hashlib.sha256((SITE/'assets/css/site-refresh.css').read_bytes()).hexdigest()[:12]
 privacy_js_version=hashlib.sha256((SITE/'assets/js/privacy.js').read_bytes()).hexdigest()[:12]
+metrics_js_version=hashlib.sha256((SITE/'assets/js/metrics.js').read_bytes()).hexdigest()[:12]
 style_version=hashlib.sha256((SITE/'assets/css/styles.css').read_bytes()).hexdigest()[:12]
 main_version=hashlib.sha256((SITE/'assets/js/main.js').read_bytes()).hexdigest()[:12]
 i18n_version=hashlib.sha256((SITE/'assets/js/i18n.js').read_bytes()).hexdigest()[:12]
@@ -157,6 +159,8 @@ for filename, page in pages.items():
     if '<!--' in body:
         raise ValueError(f'Unfilled marker in {filename}')
     canonical_path = url_map[filename]
+    content = content.replace('<script src="assets/js/privacy.js', f'<script src="assets/js/metrics.js?v={metrics_js_version}" defer></script><script src="assets/js/privacy.js', 1)
+    content = content.replace('</head>', seo_head(filename, page['title'], page['description'], canonical_path) + '</head>', 1)
     # Root HTML files remain valid offline and normalize old web addresses.
     legacy = render_clean_page(content,canonical_path,'',url_map,url_helper_version,legacy=True)
     (SITE/filename).write_text(legacy,encoding='utf-8')
@@ -170,6 +174,7 @@ if 'voorbeelden.html' not in pages:
     (SITE/'voorbeelden').mkdir(exist_ok=True)
     (SITE/'voorbeelden/index.html').write_text(examples_redirect('../'),encoding='utf-8')
 print(f'Built {len(pages)} clean routes and legacy HTML copies in {SITE}')
+write_discovery_files(SITE, pages, url_map)
 
 # Keep incoming links working after moving knowledge articles and the case entry.
 for legacy_file, target in [('toepassingen.html','/casus/'),('kennisbank.html','/blog/')]:

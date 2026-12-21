@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /beheer/
+Disallow: /apps/
+
+Sitemap: https://variana.nl/sitemap.xml

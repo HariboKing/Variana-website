@@ -87,3 +87,33 @@
 .service-answers h3 {font-size:23px;line-height:1.35;}
 .service-answers p {font-size:17px;line-height:1.85;}
 @media(max-width:680px){.service-answers {grid-template-columns:1fr;gap:14px;}.report-evidence img {min-width:850px;}.home-report-pdf {height:560px!important;}.zoom-image {overflow:auto;}.software-gallery--screens img {min-width:850px;max-width:none;}}
+
+/* More readable labels and restrained panels; existing imagery stays in place. */
+.eyebrow { font-family: var(--font); font-size: 13px; letter-spacing: .07em; }
+.card { border-radius: 8px; box-shadow: none; }
+.card-number { font-family: var(--font); font-size: 14px; letter-spacing: normal; }
+.cta-panel { background: var(--surface); border-color: #3a5164; }
+.button.primary:hover, .application-card:hover { transform: none; }
+.product-frame { box-shadow: none; }
+.product-frame .product-caption, .home-report-reader-meta,
+.home-report-reader-note, .zoom-image > span { font-size: 15px; line-height: 1.65; }
+.prose { max-width: 72ch; }
+.service-answers p { max-width: 62ch; }
+.demo-transcript { margin-top: 24px; padding-block: 18px; border-block: 1px solid var(--line); }
+.demo-transcript summary { color: var(--text); font-size: 18px; font-weight: 600; }
+.demo-transcript ol { margin-block: 20px; }
+.demo-transcript li { margin-bottom: 10px; }
+.demo-transcript p { max-width: 72ch; margin-bottom: 0; }
+.image-viewer { width: min(1600px, 96vw); max-width: 96vw; overflow: hidden; }
+.image-viewer .viewer-heading { gap: 16px; flex-wrap: wrap; border-bottom: 1px solid #718a97; }
+.image-viewer .viewer-heading p { font-size: 15px; }
+.viewer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.viewer-image-stage { max-height: 72vh; max-height: 72dvh; overflow: auto; overscroll-behavior: contain; }
+.viewer-image-stage img { display: block; width: 100%; max-width: 100%; height: auto; }
+.is-actual-size .viewer-image-stage img { width: auto; max-width: none; }
+.image-viewer .viewer-actions button[aria-pressed=true] { background: var(--pearl-selected); border-color: var(--pearl-accent); }
+@media (max-width: 680px) {
+  .image-viewer .viewer-heading p { font-size: 14px; }
+  .image-viewer .viewer-actions { width: 100%; }
+  .viewer-image-stage { max-height: 64vh; max-height: 64dvh; }
+}

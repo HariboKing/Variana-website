@@ -183,6 +183,7 @@ if (form) {
       });
       form.dataset.contactState = 'success';
       status.textContent = 'Bedankt. Je bericht is verstuurd. We nemen contact met je op.';
+      document.dispatchEvent(new CustomEvent('variana:contactsent'));
     } catch (error) {
       form.dataset.contactState = 'error';
       status.textContent = error?.code === 'activation'
@@ -202,6 +203,15 @@ if (form) {
 const imageViewer = document.getElementById('image-viewer');
 if (imageViewer && typeof imageViewer.showModal === 'function') {
   let imageTrigger;
+  const zoomButton = imageViewer.querySelector('[data-viewer-zoom]');
+  const imageStage = imageViewer.querySelector('.viewer-image-stage');
+  function setImageZoom(actual) {
+    imageViewer.classList.toggle('is-actual-size', actual);
+    zoomButton?.setAttribute('aria-pressed', String(actual));
+    if (zoomButton) zoomButton.textContent = actual ? 'Passend maken' : 'Werkelijk formaat';
+    if (imageStage) { imageStage.scrollTop = 0; imageStage.scrollLeft = 0; }
+  }
+  zoomButton?.addEventListener('click', () => setImageZoom(!imageViewer.classList.contains('is-actual-size')));
   document.querySelectorAll('[data-image-zoom]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
@@ -210,6 +220,9 @@ if (imageViewer && typeof imageViewer.showModal === 'function') {
       const enlarged = imageViewer.querySelector('img');
       enlarged.src = link.href;
       enlarged.alt = sourceImage.alt;
+      enlarged.width = sourceImage.naturalWidth || sourceImage.width;
+      enlarged.height = sourceImage.naturalHeight || sourceImage.height;
+      setImageZoom(false);
       document.getElementById('viewer-caption').textContent = sourceImage.alt;
       imageViewer.showModal();
     });

@@ -133,10 +133,10 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) translateText(node);
-    document.querySelectorAll('[aria-label],[aria-description],[alt],[title],[placeholder],meta[name="description"],meta[property^="og:"]').forEach(element => {
+    document.querySelectorAll('[aria-label],[aria-description],[alt],[title],[placeholder],meta[name="description"],meta[name^="twitter:"],meta[property^="og:"]').forEach(element => {
       if (element.closest('[data-i18n-skip]')) return;
       const names = element.tagName === 'META' ? ['content'] : attributes;
-      if (element.tagName === 'META' && !['description', 'og:title', 'og:description', 'og:locale'].includes(element.name || element.getAttribute('property'))) return;
+      if (element.tagName === 'META' && !['description', 'og:title', 'og:description', 'og:locale', 'og:image:alt', 'twitter:title', 'twitter:description'].includes(element.name || element.getAttribute('property'))) return;
       names.forEach(attribute => {
         if (!element.hasAttribute(attribute)) return;
         const record = originalAttribute(element, attribute);
@@ -149,8 +149,15 @@
       if (!record) { record = { source: element.textContent }; textRecords.set(element, record); }
       try {
         const data = JSON.parse(record.source);
-        for (const field of ['name', 'description', 'headline']) if (typeof data[field] === 'string' && language === 'en') data[field] = t(data[field]);
-        data.inLanguage = language === 'en' ? 'en-GB' : 'nl-NL';
+        function translateSchema(item) {
+          if (!item || typeof item !== 'object') return;
+          for (const [field, value] of Object.entries(item)) {
+            if (['name', 'description', 'headline'].includes(field) && typeof value === 'string') item[field] = t(value);
+            else if (field === 'inLanguage') item[field] = 'en-GB';
+            else if (value && typeof value === 'object') translateSchema(value);
+          }
+        }
+        if (language === 'en') translateSchema(data);
         const value = language === 'en' ? JSON.stringify(data) : record.source;
         if (element.textContent !== value) element.textContent = value;
       } catch (_) { /* Other structured data is untouched. */ }
