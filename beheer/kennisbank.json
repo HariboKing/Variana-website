@@ -420,7 +420,8 @@
         "marketingplan",
         "value-proposition-canvas",
         "interne-analyse",
-        "productontwikkeling"
+        "productontwikkeling",
+        "productrealisatie"
       ],
       "services": [
         "analyse"
@@ -592,7 +593,8 @@
         "probleemanalyse",
         "interne-analyse",
         "functionele-oplossing",
-        "programma-van-eisen"
+        "programma-van-eisen",
+        "productrealisatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -652,7 +654,8 @@
         "klantonderzoek",
         "functionele-oplossing",
         "programma-van-eisen",
-        "productontwikkeling"
+        "productontwikkeling",
+        "productrealisatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -676,7 +679,8 @@
         "business-model-canvas",
         "financieel-plan",
         "adviesrapport",
-        "productontwikkeling"
+        "productontwikkeling",
+        "productrealisatie"
       ],
       "services": [
         "adviesrapport"
@@ -777,7 +781,8 @@
         "implementatieplan",
         "adviesrapport",
         "diensten-vergelijken",
-        "interne-analyse"
+        "interne-analyse",
+        "productrealisatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -801,7 +806,8 @@
         "adviesrapport",
         "customer-journey",
         "interne-analyse",
-        "programma-van-eisen"
+        "programma-van-eisen",
+        "productrealisatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1013,7 +1019,8 @@
         "organisatieblauwdruk",
         "ondernemingsplan-voorbeeld",
         "programma-van-eisen",
-        "productontwikkeling"
+        "productontwikkeling",
+        "productrealisatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1035,7 +1042,8 @@
         "implementatieplan",
         "organisatieblauwdruk",
         "haalbaarheidsonderzoek",
-        "productontwikkeling"
+        "productontwikkeling",
+        "productrealisatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1058,7 +1066,30 @@
         "businesscase",
         "customer-journey",
         "haalbaarheidsonderzoek",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "productrealisatie"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "productrealisatie",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-productrealisatie.html",
+      "label": "Productrealisatie: van ontwerp naar uitvoering",
+      "summary": "Onderbouw productrealisatie in zes stappen met primaire en ondersteunende processen, vakbronnen, realisatieregisters, toetscriteria en ontwerpfeedback.",
+      "related": [
+        "productontwikkeling",
+        "programma-van-eisen",
+        "functionele-oplossing",
+        "haalbaarheidsonderzoek",
+        "concurrentieanalyse",
+        "implementatieplan",
+        "organisatieblauwdruk",
+        "businesscase",
+        "financieel-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -1339,6 +1370,19 @@
         "productontwerp",
         "productontwerpkaart",
         "double diamond"
+      ]
+    },
+    {
+      "id": "productrealisatie-uitwerken",
+      "intent": "informational",
+      "target": "article:productrealisatie",
+      "keywords": [
+        "productrealisatie",
+        "productrealisatie stappenplan",
+        "productrealisatie voorbeeld",
+        "realisatieonderzoek",
+        "realisatiemodel",
+        "realisatieregister"
       ]
     }
   ]

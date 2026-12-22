@@ -334,5 +334,11 @@
     "description": "Werk productontwikkeling uit in zes stappen. Van klantbehoefte en PvE naar productontwerp, Double Diamond, prototypes, toetsing en invulformats.",
     "body_file": "paginas/kennis-productontwikkeling.html",
     "url": "/kennisbank/concept-en-productontwikkeling/productontwikkeling/"
+  },
+  "kennis-productrealisatie.html": {
+    "title": "Productrealisatie: stappenplan, realisatieonderzoek en voorbeeld | Variana",
+    "description": "Vertaal je productontwerp naar uitvoerbare vakmethoden en processen. Met realisatieonderzoek in zes stappen, bewijsstatus, toetsregister en invulformats.",
+    "body_file": "paginas/kennis-productrealisatie.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/productrealisatie/"
   }
 }
