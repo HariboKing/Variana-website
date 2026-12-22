@@ -224,7 +224,8 @@
         "concurrentieanalyse",
         "omgevingsanalyse",
         "swot-analyse",
-        "stakeholderanalyse"
+        "stakeholderanalyse",
+        "doelgroepanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -301,7 +302,8 @@
         "omgevingsanalyse",
         "swot-analyse",
         "stakeholderanalyse",
-        "destep-en-pestel-analyse"
+        "destep-en-pestel-analyse",
+        "doelgroepanalyse"
       ],
       "services": [
         "analyse"
@@ -324,7 +326,8 @@
         "omgevingsanalyse",
         "swot-analyse",
         "stakeholderanalyse",
-        "destep-en-pestel-analyse"
+        "destep-en-pestel-analyse",
+        "doelgroepanalyse"
       ],
       "services": [
         "analyse"
@@ -366,7 +369,8 @@
         "omgevingsanalyse",
         "swot-analyse",
         "stakeholderanalyse",
-        "destep-en-pestel-analyse"
+        "destep-en-pestel-analyse",
+        "doelgroepanalyse"
       ],
       "services": [
         "analyse"
@@ -407,7 +411,8 @@
         "omgevingsanalyse",
         "ondernemingsplan-voorbeeld",
         "stakeholderanalyse",
-        "destep-en-pestel-analyse"
+        "destep-en-pestel-analyse",
+        "doelgroepanalyse"
       ],
       "services": [
         "analyse"
@@ -427,7 +432,8 @@
         "omgevingsanalyse",
         "swot-analyse",
         "ondernemingsplan-voorbeeld",
-        "destep-en-pestel-analyse"
+        "destep-en-pestel-analyse",
+        "doelgroepanalyse"
       ],
       "services": [
         "analyse"
@@ -447,6 +453,25 @@
         "marktanalyse",
         "stakeholderanalyse",
         "concurrentieanalyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "doelgroepanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-doelgroepanalyse.html",
+      "label": "Doelgroepanalyse maken: wie heeft welk probleem en waarom?",
+      "summary": "Maak een doelgroepanalyse in zes stappen, onderscheid probleem- en oplossingsdoelgroepen, onderzoek aankoopgedrag en valideer commerciële segmenten.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "stakeholderanalyse",
+        "concurrentieanalyse",
+        "swot-analyse",
+        "ondernemingsplan-voorbeeld"
       ],
       "services": [
         "analyse"
@@ -501,14 +526,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "doelgroepanalyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Doelgroepanalyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/doelgroepanalyse/",
-      "service": "analyse"
     },
     {
       "id": "vijfkrachtenmodel-porter",

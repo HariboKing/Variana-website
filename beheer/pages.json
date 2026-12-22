@@ -202,5 +202,11 @@
     "description": "Leer een DESTEP- of PESTEL-analyse maken. Met de zes factoren, een vergelijking van beide modellen, een praktijkvoorbeeld, scenario’s en invulstructuur.",
     "body_file": "paginas/kennis-destep-en-pestel-analyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/destep-en-pestel-analyse/"
+  },
+  "kennis-doelgroepanalyse.html": {
+    "title": "Doelgroepanalyse maken: stappenplan, matrix en voorbeeld | Variana",
+    "description": "Maak een doelgroepanalyse in zes stappen. Met probleem- en oplossingsdoelgroepen, marktsegmentatie, klantonderzoek, een matrix en invulstructuur.",
+    "body_file": "paginas/kennis-doelgroepanalyse.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/doelgroepanalyse/"
   }
 }
