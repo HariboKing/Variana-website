@@ -30,12 +30,12 @@
     "body_file": "paginas/bedrijfsplan.html"
   },
   "kennis-van-vraag-naar-onderzoek.html": {
-    "title": "Wat aanleveren voor een zakelijke analyse? | Variana Blog",
+    "title": "Wat aanleveren voor een zakelijke analyse? | Variana Kennisbank",
     "description": "Bereid een analyseopdracht voor met een briefing in zes onderdelen: vraag, gebruik, scope, informatie, aannames en gewenste uitwerking.",
     "body_file": "paginas/kennis-van-vraag-naar-onderzoek.html"
   },
   "kennis-scenarios-vergelijken.html": {
-    "title": "Strategische scenario’s vergelijkbaar maken | Variana Blog",
+    "title": "Strategische scenario’s vergelijkbaar maken | Variana Kennisbank",
     "description": "Een praktische checklist om strategische alternatieven op dezelfde uitgangspunten te vergelijken en belangrijke aannames zichtbaar te houden.",
     "body_file": "paginas/kennis-scenarios-vergelijken.html"
   },
@@ -103,11 +103,6 @@
     "title": "Variana Desktop | Software in ontwikkeling | Variana",
     "description": "Van complexe vraag naar een onderbouwde keuze. Bekijk de echte desktoprondleiding, ontdek de beoogde mogelijkheden van lokaal werken en vraag een productpreview aan.",
     "body_file": "paginas/software.html"
-  },
-  "blog.html": {
-    "title": "Blog | Inzichten voor je volgende stap | Variana",
-    "description": "Lees over onderzoeksvragen, scenariovergelijkingen en het beoordelen van de onderbouwing van een rapport.",
-    "body_file": "paginas/blog.html"
   },
   "algemene-voorwaarden.html": {
     "title": "Algemene voorwaarden | Variana",

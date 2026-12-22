@@ -1,5 +1,7 @@
 """Check the built public pages, their local links and SEO discovery files."""
 import argparse
+from knowledge_renderer import load_knowledge, configure_pages
+from url_renderer import page_url_map
 from collections import Counter
 from html.parser import HTMLParser
 import json
@@ -49,7 +51,11 @@ class Page(HTMLParser):
 
 def audit():
     sources = json.loads((SITE / 'beheer/pages.json').read_text(encoding='utf-8'))
-    routes = ['/' if name == 'index.html' else '/' + name[:-5] + '/' for name in sources]
+    knowledge = load_knowledge(SITE / 'beheer', sources)
+    sources = configure_pages(knowledge, sources)
+    url_map = page_url_map(sources)
+    routes = [url_map[name] for name in sources]
+    indexed_routes = [url_map[name] for name, page in sources.items() if page.get('indexable', True)]
     cache, errors, warnings = {}, [], []
 
     def parse(path):
@@ -94,7 +100,7 @@ def audit():
         errors.append('Missing sitemap.xml')
     else:
         found = [node.text for node in ET.parse(sitemap).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-        if set(found) != {ORIGIN + route for route in routes} or len(found) != len(routes):
+        if set(found) != {ORIGIN + route for route in indexed_routes} or len(found) != len(indexed_routes):
             errors.append('Sitemap does not match the canonical public routes')
     robots = SITE / 'robots.txt'
     if not robots.is_file() or 'Sitemap: ' + ORIGIN + '/sitemap.xml' not in robots.read_text(encoding='utf-8'):

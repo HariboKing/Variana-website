@@ -12,11 +12,17 @@ const routes = {
   'analyse.html': '/analyse/',
   'blauwdruk.html': '/blauwdruk/',
   'contact.html': '/contact/',
+  'kennisbank.html': '/kennisbank/',
+  'kennisbank-marktonderzoek-en-analyses.html': '/kennisbank/marktonderzoek-en-analyses/',
+  'blog.html': '/kennisbank/',
   'voorbeelden.html': '/#voorbeeldrapport'
 };
 const web = createPageUrlResolver(routes, 'https://variana.nl/');
 const file = createPageUrlResolver(routes, 'file:///C:/Variana%20voorbeeld/');
 const cases = [
+  ['kennisbank-marktonderzoek-en-analyses.html?lang=en#artikelen', '/kennisbank/marktonderzoek-en-analyses/?lang=en#artikelen'],
+  ['/kennisbank/marktonderzoek-en-analyses/index.html', '/kennisbank/marktonderzoek-en-analyses/'],
+  ['blog.html?lang=en', '/kennisbank/?lang=en'],
   ['index.html', '/'],
   ['index.html?bron=mail#opdrachten', '/?bron=mail#opdrachten'],
   ['software.html', '/software/'],
@@ -49,6 +55,8 @@ for (const input of unchanged) {
   assert.equal(file(input), input, input);
 }
 const offlineCases = [
+  ['/kennisbank/', 'file:///C:/Variana%20voorbeeld/kennisbank.html'],
+  ['/kennisbank/marktonderzoek-en-analyses/?lang=en#artikelen', 'file:///C:/Variana%20voorbeeld/kennisbank-marktonderzoek-en-analyses.html?lang=en#artikelen'],
   ['/software/', 'file:///C:/Variana%20voorbeeld/software.html'],
   ['../contact.html?onderwerp=preview#contact-form', 'file:///C:/Variana%20voorbeeld/contact.html?onderwerp=preview#contact-form'],
   ['/#opdrachten', 'file:///C:/Variana%20voorbeeld/index.html#opdrachten'],

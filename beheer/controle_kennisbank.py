@@ -1,0 +1,89 @@
+"""Publication and structure checks: no invented or empty article pages."""
+from copy import deepcopy
+from pathlib import Path
+import json
+import unittest
+import xml.etree.ElementTree as ET
+from knowledge_renderer import load_knowledge, configure_pages, knowledge_pages, sidebar
+from url_renderer import page_url_map
+
+BASE = Path(__file__).resolve().parent
+SITE = BASE.parent
+SOURCES = json.loads((BASE/'pages.json').read_text(encoding='utf-8'))
+DATA = load_knowledge(BASE,SOURCES)
+PAGES = configure_pages(DATA,SOURCES)
+ROUTES = page_url_map(PAGES)
+
+
+class KnowledgeArchitecture(unittest.TestCase):
+    def test_all_eight_categories_and_existing_articles_are_reachable(self):
+        self.assertEqual(len(DATA['categories']),8)
+        root=(SITE/'kennisbank/index.html').read_text(encoding='utf-8')
+        for category in DATA['categories']:
+            path='/kennisbank/'+category['id']+'/'
+            self.assertIn('href="'+path+'"',root)
+            page=(SITE/path.strip('/')/'index.html').read_text(encoding='utf-8')
+            self.assertIn('href="../../assets/css/knowledge.css?',page)
+            self.assertIn('BreadcrumbList',page)
+        for article in DATA['articles']:
+            if article['status']=='published':
+                self.assertIn(article['label'],root)
+                source=(SITE/article['file']).read_text(encoding='utf-8')
+                self.assertIn('knowledge-sidebar',source)
+                self.assertIn('aria-current="page"',source)
+
+    def test_planned_topics_create_no_html_navigation_links_or_sitemap_entries(self):
+        root=(SITE/'kennisbank/index.html').read_text(encoding='utf-8')
+        sitemap=(SITE/'sitemap.xml').read_text(encoding='utf-8')
+        for topic in DATA['planned']:
+            self.assertNotIn(topic['proposedUrl'],root)
+            self.assertNotIn(topic['proposedUrl'],sitemap)
+            self.assertFalse((SITE/topic['proposedUrl'].strip('/')/'index.html').exists())
+
+    def test_empty_categories_are_noindex_and_omitted_from_sitemap(self):
+        locations={n.text for n in ET.parse(SITE/'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
+        for filename,page in PAGES.items():
+            rendered=(SITE/ROUTES[filename].strip('/')/'index.html').read_text(encoding='utf-8')
+            if not page.get('indexable',True):
+                self.assertIn('content="noindex, follow"',rendered)
+                self.assertNotIn('https://variana.nl'+ROUTES[filename],locations)
+            else:
+                self.assertIn('https://variana.nl'+ROUTES[filename],locations)
+
+    def test_publishing_updates_category_visibility_and_suppresses_unpublished_relations(self):
+        changed=deepcopy(DATA)
+        target=changed['categories'][0]['id']
+        first=changed['articles'][0]
+        first['category']=target
+        first['related'].append(changed['planned'][0]['id'])
+        hubs=knowledge_pages(changed)
+        self.assertTrue(hubs['kennisbank-'+target+'.html']['indexable'])
+        self.assertIn(first['label'],hubs['kennisbank-'+target+'.html']['body'])
+        first['status']='draft'
+        configured=configure_pages(changed,SOURCES)
+        self.assertNotIn(first['file'],configured)
+        self.assertNotIn(first['label'],sidebar(changed))
+        self.assertFalse(configured['kennisbank-'+target+'.html']['indexable'])
+
+    def test_service_destinations_are_canonical_existing_pages(self):
+        for group in DATA['intentGroups']:
+            if group['intent']=='commercial':
+                kind,target=group['target'].split(':')
+                self.assertEqual(kind,'service')
+                self.assertIn(DATA['services'][target]['file'],SOURCES)
+        for service in DATA['services'].values():
+            html=(SITE/service['file']).read_text(encoding='utf-8')
+            self.assertIn('knowledge-service-reading',html)
+
+    def test_actual_hierarchies_are_in_structured_breadcrumbs(self):
+        from knowledge_renderer import knowledge_schema
+        for file in [a['file'] for a in DATA['articles'] if a['status']=='published']:
+            trail=knowledge_schema(PAGES[file],DATA,ROUTES)[0]['itemListElement']
+            self.assertEqual(len(trail),4)
+            self.assertEqual([i['position'] for i in trail],[1,2,3,4])
+            self.assertEqual(trail[-1]['item'],'https://variana.nl'+ROUTES[file])
+            self.assertIn('/kennisbank/',trail[-2]['item'])
+
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)

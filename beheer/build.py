@@ -12,11 +12,17 @@ from application_renderer import render_application_matcher, load_application_ro
 from url_renderer import page_url_map, render_clean_page, examples_redirect
 from report_renderer import render_report_reader
 from seo_renderer import seo_head, write_discovery_files
+from knowledge_renderer import load_knowledge, configure_pages, decorate_article, service_knowledge, knowledge_schema
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent if BASE.name == 'beheer' else BASE.parent / 'outputs' / 'variana-website'
 SITE.mkdir(parents=True, exist_ok=True)
 pages = json.loads((BASE/'pages.json').read_text(encoding='utf-8'))
+knowledge = load_knowledge(BASE, pages)
+pages = configure_pages(knowledge, pages)
+knowledge_articles = {a['file']: a for a in knowledge['articles'] if a['status'] == 'published'}
+for filename, article in knowledge_articles.items():
+    pages[filename]['knowledge'] = {'kind':'article', 'category':article['category'], 'article':article['id']}
 language_config = json.loads((BASE / 'talen.json').read_text(encoding='utf-8'))
 language_codes = [item['code'] for item in language_config['languages']]
 if len(set(language_codes)) != len(language_codes) or language_config['default'] not in language_codes:
@@ -28,7 +34,7 @@ url_helper_version = hashlib.sha256((SITE/'assets/js/page-urls.js').read_bytes()
 def propositions():
     return '''<div class="proposition-grid" aria-label="Variana als dienst en als software"><article class="proposition-card is-service"><p class="eyebrow">Variana als dienst</p><h3>Laat je vraag uitwerken.</h3><span class="product-status">Nu beschikbaar</span><p>Laat analyses, adviesrapporten en blauwdrukken uitvoeren, afgestemd op het besluit dat je voorbereidt.</p><a class="text-link" href="toepassingen.html">Ontdek de dienstverlening</a></article><article class="proposition-card is-software"><p class="eyebrow">Variana als software</p><h3>Werk straks zelfstandig.</h3><span class="product-status">In ontwikkeling</span><p>De zelfstandige onderzoeksomgeving voor analyses, organisatieblauwdrukken en strategische uitwerkingen.</p><a class="text-link" href="software.html">Ontdek Variana Desktop</a></article></div>'''
 
-nav_items = [('hoe-het-werkt.html','Hoe het werkt'),('software.html','Software'),('voor-wie.html','Voor wie'),('samenwerken.html#tarieven','Tarieven'),('contact.html','Contact')]
+nav_items = [('hoe-het-werkt.html','Hoe het werkt'),('software.html','Software'),('kennisbank.html','Kennisbank'),('voor-wie.html','Voor wie'),('samenwerken.html#tarieven','Tarieven'),('contact.html','Contact')]
 
 BRAND_TAGLINE = 'Virtual Assistant for Research, Intelligence And Navigational Advice'
 
@@ -64,12 +70,12 @@ def theme_switch():
 def header(filename):
     links = ''
     for url, label in nav_items:
-        active = url.split('#')[0] == filename or (url == 'toepassingen.html' and filename in ['analyse.html','adviesrapport.html','bedrijfsplan.html']) or (url=='kennisbank.html' and filename.startswith('kennis-')) or (url=='hoe-het-werkt.html' and filename in ['blauwdruk.html','specialistische-modules.html','strategie.html','analytische-verdieping.html','organisatieontwikkeling.html','marketing.html','evaluatie.html','samenhang.html']) or (url=='toepassingen.html' and filename=='plan-van-aanpak.html')
+        active = url.split('#')[0] == filename or (url == 'toepassingen.html' and filename in ['analyse.html','adviesrapport.html','bedrijfsplan.html']) or (url=='kennisbank.html' and filename.startswith(('kennis-', 'kennisbank-'))) or (url=='hoe-het-werkt.html' and filename in ['blauwdruk.html','specialistische-modules.html','strategie.html','analytische-verdieping.html','organisatieontwikkeling.html','marketing.html','evaluatie.html','samenhang.html']) or (url=='toepassingen.html' and filename=='plan-van-aanpak.html')
         links += f'<a href="{url}"'+(' aria-current="page"' if active else '')+f'>{label}</a>'
     return f'''<a class="skip-link" href="#main">Ga naar inhoud</a><header class="site-header"><div class="container nav-inner">{brand(is_header=True)}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button><nav id="main-navigation" aria-label="Hoofdnavigatie">{links}<a class="button primary nav-cta" href="/casus/">Start met je idee of vraag</a></nav><div class="header-preferences">{language_switch()}{theme_switch()}</div></div></header>'''
 
 def footer():
-    return f'''<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">{brand()}<p>Onderzoek en uitwerkingen voor je volgende stap.</p><p>Variana · TWOC B.V.<br>(The Wind Of Change)</p></div><div><h2>Laat uitwerken</h2><a href="analyse.html">Marktanalyses</a><a href="bedrijfsplan.html">Blauwdrukken en bedrijfsplannen</a><a href="specialistische-modules.html">Specifieke vragen en modules</a></div><div><h2>Variana</h2><a href="contact.html">Kom in contact</a><a href="mailto:info@variana.nl">info@variana.nl</a><p class="footer-fact">KvK 54288509</p><p class="footer-fact">Btw-id NL858804335B01</p><div class="footer-legal"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a></div><a href="cookieverklaring.html">Cookieverklaring</a><button type="button" class="footer-cookie-link" data-cookie-settings>Cookievoorkeuren</button></div><div><h2>Meer</h2><a href="blog.html">Blog</a><a href="https://www.linkedin.com/company/variana/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div><div class="container footer-bottom"><span>© 2026 Variana</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span><span>Domburglaan 28 · 2554 AR Den Haag</span></div></footer>'''
+    return f'''<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">{brand()}<p>Onderzoek en uitwerkingen voor je volgende stap.</p><p>Variana · TWOC B.V.<br>(The Wind Of Change)</p></div><div><h2>Laat uitwerken</h2><a href="analyse.html">Marktanalyses</a><a href="bedrijfsplan.html">Blauwdrukken en bedrijfsplannen</a><a href="specialistische-modules.html">Specifieke vragen en modules</a></div><div><h2>Variana</h2><a href="contact.html">Kom in contact</a><a href="mailto:info@variana.nl">info@variana.nl</a><p class="footer-fact">KvK 54288509</p><p class="footer-fact">Btw-id NL858804335B01</p><div class="footer-legal"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a></div><a href="cookieverklaring.html">Cookieverklaring</a><button type="button" class="footer-cookie-link" data-cookie-settings>Cookievoorkeuren</button></div><div><h2>Meer</h2><a href="kennisbank.html">Kennisbank</a><a href="https://www.linkedin.com/company/variana/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div><div class="container footer-bottom"><span>© 2026 Variana</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span><span>Domburglaan 28 · 2554 AR Den Haag</span></div></footer>'''
 
 
 def viewer():
@@ -89,6 +95,9 @@ for filename, page in pages.items():
     if source_body is None:
         source_body = (BASE/page['body_file']).read_text(encoding='utf-8')
     body = source_body
+    if filename in knowledge_articles:
+        body = decorate_article(body, knowledge_articles[filename], knowledge)
+    body += service_knowledge(knowledge, filename)
     if '<!-- RESEARCH_PREVIEW -->' in body:
         body = body.replace('<!-- RESEARCH_PREVIEW -->', render_teaser())
     if '<!-- RESEARCH_EXPLORER -->' in body:
@@ -123,7 +132,7 @@ for filename, page in pages.items():
         body = body.replace('<!-- CONTACT_RESULT_TOPICS -->', '<script type="application/json" data-contact-topics>' + payload + '</script>')
     title = html.escape(page['title'])
     description = html.escape(page['description'], quote=True)
-    schema = {'@context':'https://schema.org','@type':'Article' if filename.startswith('kennis-') else 'WebPage','name':page['title'],'description':page['description'],'inLanguage':'nl-NL'}
+    schema = {'@context':'https://schema.org','@type':'Article' if filename in knowledge_articles else ('CollectionPage' if page.get('knowledge') else 'WebPage'),'name':page['title'],'description':page['description'],'inLanguage':'nl-NL'}
     if filename.startswith('kennis-'):
         schema['headline'] = page['title'].split('|')[0].strip()
         schema['author'] = {'@type':'Organization','name':'Variana'}
@@ -135,6 +144,10 @@ for filename, page in pages.items():
     if filename == 'software.html':
         body_class += ' software-page'
     extra_scripts=''
+    if page.get('knowledge') or filename in [s['file'] for s in knowledge['services'].values()]:
+        knowledge_css_version=hashlib.sha256((SITE/'assets/css/knowledge.css').read_bytes()).hexdigest()[:12]
+        knowledge_js_version=hashlib.sha256((SITE/'assets/js/knowledge.js').read_bytes()).hexdigest()[:12]
+        extra_scripts+=f'<link rel="stylesheet" href="assets/css/knowledge.css?v={knowledge_css_version}"><script src="assets/js/knowledge.js?v={knowledge_js_version}" defer></script>'
     if '<!-- RESEARCH_EXPLORER -->' in source_body:
         research_css_version=hashlib.sha256((SITE/'assets/css/research.css').read_bytes()).hexdigest()[:12]
         research_js_version=hashlib.sha256((SITE/'assets/js/research.js').read_bytes()).hexdigest()[:12]
@@ -192,7 +205,7 @@ for filename, page in pages.items():
         raise ValueError(f'Unfilled marker in {filename}')
     canonical_path = url_map[filename]
     content = content.replace('<script src="assets/js/privacy.js', f'<script src="assets/js/metrics.js?v={metrics_js_version}" defer></script><script src="assets/js/privacy.js', 1)
-    content = content.replace('</head>', seo_head(filename, page['title'], page['description'], canonical_path) + '</head>', 1)
+    content = content.replace('</head>', seo_head(filename, page['title'], page['description'], canonical_path, page) + '</head>', 1)
     if filename in ('index.html', 'software.html'):
         editorial_version = hashlib.sha256((SITE/'assets/css/editorial.css').read_bytes()).hexdigest()[:12]
         content = content.replace('</head>', f'<link rel="stylesheet" href="assets/css/editorial.css?v={editorial_version}">' + '</head>', 1)
@@ -202,13 +215,15 @@ for filename, page in pages.items():
     content = content.replace('<meta name="color-scheme" content="dark">', '<meta name="color-scheme" content="dark light">', 1)
     content = content.replace('<link rel="stylesheet" href="assets/css/styles.css', f'<script src="assets/js/theme.js?v={theme_version}"></script><link rel="stylesheet" href="assets/css/styles.css', 1)
     content = content.replace('</head>', f'<link rel="stylesheet" href="assets/css/preferences.css?v={preferences_version}">' + '</head>', 1)
+    for markup in knowledge_schema(page, knowledge, url_map):
+        content = content.replace('</head>', '<script type="application/ld+json">'+json.dumps(markup,ensure_ascii=False).replace('<','\\u003c')+'</script></head>', 1)
     # Root HTML files remain valid offline and normalize old web addresses.
     legacy = render_clean_page(content,canonical_path,'',url_map,url_helper_version,legacy=True)
     (SITE/filename).write_text(legacy,encoding='utf-8')
     if filename != 'index.html':
         folder = SITE/canonical_path.strip('/')
-        folder.mkdir(exist_ok=True)
-        clean = render_clean_page(content,canonical_path,'../',url_map,url_helper_version)
+        folder.mkdir(parents=True, exist_ok=True)
+        clean = render_clean_page(content,canonical_path,'../'*len(canonical_path.strip('/').split('/')),url_map,url_helper_version)
         (folder/'index.html').write_text(clean,encoding='utf-8')
 if 'voorbeelden.html' not in pages:
     (SITE/'voorbeelden.html').write_text(examples_redirect(''),encoding='utf-8')
@@ -218,9 +233,9 @@ print(f'Built {len(pages)} clean routes and legacy HTML copies in {SITE}')
 write_discovery_files(SITE, pages, url_map)
 
 # Keep incoming links working after moving knowledge articles and the case entry.
-for legacy_file, target in [('toepassingen.html','/casus/'),('kennisbank.html','/blog/')]:
+for legacy_file, target in [('toepassingen.html','/casus/'),('blog.html','/kennisbank/')]:
     title = 'Verder naar Variana'
-    redirect = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><link rel="canonical" href="https://variana.nl'+target+'"><script>location.replace('+json.dumps(target)+'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url='+target+'"></noscript></head><body><main><p><a href="'+target+'">Ga verder</a></p></main></body></html>'
+    redirect = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://variana.nl'+target+'"><script>location.replace('+json.dumps(target)+'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url='+target+'"></noscript></head><body><main><p><a href="'+target+'">Ga verder</a></p></main></body></html>'
     (SITE/legacy_file).write_text(redirect,encoding='utf-8')
     folder=SITE/legacy_file[:-5]
     folder.mkdir(exist_ok=True)

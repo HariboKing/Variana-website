@@ -1,0 +1,549 @@
+{
+  "version": 1,
+  "source": "SEO-strategie Variana – kennisbank en zoekwoordenarchitectuur; aangeleverde tekst. Het daarin genoemde Excel-register is nog niet aangeleverd.",
+  "services": {
+    "bedrijfsplan": {
+      "file": "bedrijfsplan.html",
+      "label": "Blauwdrukken en bedrijfsplannen",
+      "keywords": [
+        "AI bedrijfsplan",
+        "AI ondernemingsplan",
+        "AI businessplan",
+        "bedrijfsplan laten maken",
+        "ondernemingsplan laten maken"
+      ]
+    },
+    "analyse": {
+      "file": "analyse.html",
+      "label": "Marktanalyses",
+      "keywords": [
+        "marktanalyse laten maken",
+        "AI marktonderzoek"
+      ]
+    },
+    "adviesrapport": {
+      "file": "adviesrapport.html",
+      "label": "Adviesrapporten",
+      "keywords": [
+        "AI strategisch advies",
+        "strategische analyse",
+        "bedrijfsadvies"
+      ]
+    }
+  },
+  "categories": [
+    {
+      "id": "bedrijfsplannen-en-ai",
+      "label": "Bedrijfsplannen en AI",
+      "description": "Van ondernemingsplan tot organisatieblauwdruk.",
+      "service": "bedrijfsplan",
+      "relatedCategories": [
+        "marktonderzoek-en-analyses",
+        "financiele-planning"
+      ]
+    },
+    {
+      "id": "marktonderzoek-en-analyses",
+      "label": "Marktonderzoek en analyses",
+      "description": "Onderzoek naar je markt, omgeving en betrokken partijen.",
+      "service": "analyse",
+      "relatedCategories": [
+        "bedrijfsplannen-en-ai",
+        "marketing-en-verkoop"
+      ]
+    },
+    {
+      "id": "strategie-en-businessmodellen",
+      "label": "Strategie en businessmodellen",
+      "description": "Keuzes, alternatieven en de samenhang in je businessmodel.",
+      "service": "adviesrapport",
+      "relatedCategories": [
+        "financiele-planning",
+        "advies-besluitvorming-en-ai"
+      ]
+    },
+    {
+      "id": "concept-en-productontwikkeling",
+      "label": "Concept en productontwikkeling",
+      "description": "Van een eerste idee naar een uitgewerkt concept.",
+      "service": "bedrijfsplan",
+      "relatedCategories": [
+        "marktonderzoek-en-analyses",
+        "organisatie-en-realisatie"
+      ]
+    },
+    {
+      "id": "marketing-en-verkoop",
+      "label": "Marketing en verkoop",
+      "description": "Doelgroepen, positionering en commerciële uitwerking.",
+      "service": "adviesrapport",
+      "relatedCategories": [
+        "marktonderzoek-en-analyses",
+        "strategie-en-businessmodellen"
+      ]
+    },
+    {
+      "id": "organisatie-en-realisatie",
+      "label": "Organisatie en realisatie",
+      "description": "De inrichting, mensen en stappen voor de uitvoering.",
+      "service": "bedrijfsplan",
+      "relatedCategories": [
+        "concept-en-productontwikkeling",
+        "financiele-planning"
+      ]
+    },
+    {
+      "id": "financiele-planning",
+      "label": "Financiële planning",
+      "description": "Financiële onderbouwing van plannen en keuzes.",
+      "service": "bedrijfsplan",
+      "relatedCategories": [
+        "bedrijfsplannen-en-ai",
+        "strategie-en-businessmodellen"
+      ]
+    },
+    {
+      "id": "advies-besluitvorming-en-ai",
+      "label": "Advies, besluitvorming en AI",
+      "description": "Onderbouwde afwegingen en zorgvuldig gebruik van AI.",
+      "service": "adviesrapport",
+      "relatedCategories": [
+        "strategie-en-businessmodellen",
+        "marktonderzoek-en-analyses"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "id": "analyse-voorbereiden",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-van-vraag-naar-onderzoek.html",
+      "label": "Wat moet ik aanleveren voor een zakelijke analyse?",
+      "summary": "Bereid je vraag en de benodigde informatie voor met de bestaande briefingchecklist.",
+      "related": [
+        "scenarios-vergelijken",
+        "rapport-beoordelen"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "scenarios-vergelijken",
+      "category": "strategie-en-businessmodellen",
+      "status": "published",
+      "file": "kennis-scenarios-vergelijken.html",
+      "label": "Hoe maak ik twee strategische scenario’s vergelijkbaar?",
+      "summary": "Vergelijk alternatieven met dezelfde vraag, periode en criteria.",
+      "related": [
+        "rapport-beoordelen",
+        "analyse-voorbereiden"
+      ],
+      "services": [
+        "adviesrapport",
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "rapport-beoordelen",
+      "category": "advies-besluitvorming-en-ai",
+      "status": "published",
+      "file": "kennis-ai-en-onderbouwing.html",
+      "label": "Hoe beoordeel ik de onderbouwing van een AI-ondersteund rapport?",
+      "summary": "Controleer bronnen, aannames, samenhang en conclusies van een rapport.",
+      "related": [
+        "scenarios-vergelijken",
+        "analyse-voorbereiden"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    }
+  ],
+  "planned": [
+    {
+      "id": "ondernemingsplan-maken",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan maken",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-maken-met-ai",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan maken met AI",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken-met-ai/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-voorbeeld",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan voorbeeld",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-voorbeeld/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "kosten-ondernemingsplan",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Kosten ondernemingsplan",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/kosten-ondernemingsplan/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-met-chatgpt",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan met ChatGPT",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-met-chatgpt/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "bedrijfsplan-bestaand-bedrijf",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Bedrijfsplan voor bestaand bedrijf",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplan-bestaand-bedrijf/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-startups",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan voor startups",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-startups/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-investeerders",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan voor investeerders",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-investeerders/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-of-bedrijfsplan",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Verschil ondernemingsplan en bedrijfsplan",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-of-bedrijfsplan/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "organisatieblauwdruk",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Organisatieblauwdruk",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/organisatieblauwdruk/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "ondernemingsplan-beoordelen",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Ondernemingsplan beoordelen",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-beoordelen/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "bedrijfsplansoftware-vergelijken",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "planned",
+      "label": "Bedrijfsplansoftware vergelijken",
+      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "marktonderzoek-doen",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Marktonderzoek doen",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-doen/",
+      "service": "analyse"
+    },
+    {
+      "id": "marktanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Marktanalyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktanalyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "swot-analyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "SWOT-analyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/swot-analyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "concurrentieanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Concurrentieanalyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/concurrentieanalyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "stakeholderanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Stakeholderanalyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/stakeholderanalyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "omgevingsanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Omgevingsanalyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/omgevingsanalyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "destep-en-pestel-analyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "DESTEP- en PESTEL-analyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/destep-en-pestel-analyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "doelgroepanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Doelgroepanalyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/doelgroepanalyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "vijfkrachtenmodel-porter",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Vijfkrachtenmodel van Porter",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/vijfkrachtenmodel-porter/",
+      "service": "analyse"
+    },
+    {
+      "id": "confrontatiematrix",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Confrontatiematrix",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/confrontatiematrix/",
+      "service": "analyse"
+    },
+    {
+      "id": "marktpotentieel",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Marktpotentieel (TAM, SAM en SOM)",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktpotentieel/",
+      "service": "analyse"
+    },
+    {
+      "id": "deskresearch-en-fieldresearch",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Deskresearch en fieldresearch",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/deskresearch-en-fieldresearch/",
+      "service": "analyse"
+    },
+    {
+      "id": "marktonderzoek-met-ai",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Marktonderzoek met AI",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-met-ai/",
+      "service": "analyse"
+    },
+    {
+      "id": "kosten-marktonderzoek",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Kosten marktonderzoek",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/kosten-marktonderzoek/",
+      "service": "analyse"
+    },
+    {
+      "id": "brancheanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Brancheanalyse",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/brancheanalyse/",
+      "service": "analyse"
+    },
+    {
+      "id": "klantonderzoek",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Klantonderzoek",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
+      "service": "analyse"
+    },
+    {
+      "id": "businesscase",
+      "category": "strategie-en-businessmodellen",
+      "status": "planned",
+      "label": "Businesscase",
+      "proposedUrl": "/kennisbank/strategie-en-businessmodellen/businesscase/",
+      "service": "adviesrapport"
+    },
+    {
+      "id": "strategisch-plan",
+      "category": "strategie-en-businessmodellen",
+      "status": "planned",
+      "label": "Strategisch plan",
+      "proposedUrl": "/kennisbank/strategie-en-businessmodellen/strategisch-plan/",
+      "service": "adviesrapport"
+    },
+    {
+      "id": "business-model-canvas",
+      "category": "strategie-en-businessmodellen",
+      "status": "planned",
+      "label": "Business Model Canvas",
+      "proposedUrl": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/",
+      "service": "adviesrapport"
+    },
+    {
+      "id": "bedrijfsidee-uitwerken",
+      "category": "concept-en-productontwikkeling",
+      "status": "planned",
+      "label": "Bedrijfsidee uitwerken",
+      "proposedUrl": "/kennisbank/concept-en-productontwikkeling/bedrijfsidee-uitwerken/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "haalbaarheidsonderzoek",
+      "category": "concept-en-productontwikkeling",
+      "status": "planned",
+      "label": "Haalbaarheidsonderzoek",
+      "proposedUrl": "/kennisbank/concept-en-productontwikkeling/haalbaarheidsonderzoek/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "marketingplan",
+      "category": "marketing-en-verkoop",
+      "status": "planned",
+      "label": "Marketingplan",
+      "proposedUrl": "/kennisbank/marketing-en-verkoop/marketingplan/",
+      "service": "adviesrapport"
+    },
+    {
+      "id": "implementatieplan",
+      "category": "organisatie-en-realisatie",
+      "status": "planned",
+      "label": "Implementatieplan",
+      "proposedUrl": "/kennisbank/organisatie-en-realisatie/implementatieplan/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "financieel-plan",
+      "category": "financiele-planning",
+      "status": "planned",
+      "label": "Financieel plan",
+      "proposedUrl": "/kennisbank/financiele-planning/financieel-plan/",
+      "service": "bedrijfsplan"
+    },
+    {
+      "id": "adviesrapport",
+      "category": "advies-besluitvorming-en-ai",
+      "status": "planned",
+      "label": "Adviesrapport",
+      "proposedUrl": "/kennisbank/advies-besluitvorming-en-ai/adviesrapport/",
+      "service": "adviesrapport"
+    },
+    {
+      "id": "diensten-vergelijken",
+      "category": "advies-besluitvorming-en-ai",
+      "status": "planned",
+      "label": "Vergelijking van diensten",
+      "proposedUrl": "/kennisbank/advies-besluitvorming-en-ai/diensten-vergelijken/",
+      "service": "adviesrapport"
+    }
+  ],
+  "intentGroups": [
+    {
+      "id": "bedrijfsplan-kopen",
+      "intent": "commercial",
+      "target": "service:bedrijfsplan",
+      "keywords": [
+        "AI bedrijfsplan",
+        "AI ondernemingsplan",
+        "AI businessplan",
+        "bedrijfsplan laten maken",
+        "ondernemingsplan laten maken"
+      ]
+    },
+    {
+      "id": "marktonderzoek-kopen",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "marktanalyse laten maken",
+        "AI marktonderzoek"
+      ]
+    },
+    {
+      "id": "advies-kopen",
+      "intent": "commercial",
+      "target": "service:adviesrapport",
+      "keywords": [
+        "AI strategisch advies",
+        "strategische analyse",
+        "bedrijfsadvies"
+      ]
+    },
+    {
+      "id": "plan-opstellen",
+      "intent": "informational",
+      "target": "planned:ondernemingsplan-maken",
+      "keywords": [
+        "bedrijfsplan maken",
+        "ondernemingsplan opstellen",
+        "ondernemingsplan maken"
+      ]
+    },
+    {
+      "id": "plan-voorbeeld",
+      "intent": "informational",
+      "target": "planned:ondernemingsplan-voorbeeld",
+      "keywords": [
+        "bedrijfsplan voorbeeld",
+        "ondernemingsplan template"
+      ]
+    },
+    {
+      "id": "plan-prompts",
+      "intent": "informational",
+      "target": "planned:ondernemingsplan-met-chatgpt",
+      "keywords": [
+        "ondernemingsplan ChatGPT",
+        "bedrijfsplan prompts"
+      ]
+    },
+    {
+      "id": "plan-kosten",
+      "intent": "informational",
+      "target": "planned:kosten-ondernemingsplan",
+      "keywords": [
+        "kosten bedrijfsplan",
+        "prijs ondernemingsplan"
+      ]
+    },
+    {
+      "id": "onderzoek-uitvoeren",
+      "intent": "informational",
+      "target": "planned:marktonderzoek-doen",
+      "keywords": [
+        "marktonderzoek uitvoeren",
+        "marktonderzoek stappenplan"
+      ]
+    }
+  ]
+}

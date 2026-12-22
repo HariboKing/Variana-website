@@ -5,7 +5,7 @@ import json
 ORIGIN = 'https://variana.nl'
 
 
-def seo_head(filename, title, description, canonical_path):
+def seo_head(filename, title, description, canonical_path, page=None):
     url = ORIGIN + canonical_path
     organization = {'@type': 'Organization', '@id': ORIGIN + '/#organization',
                     'name': 'Variana', 'legalName': 'TWOC B.V.', 'url': ORIGIN + '/',
@@ -27,7 +27,8 @@ def seo_head(filename, title, description, canonical_path):
     image = ORIGIN + '/assets/images/variana-city-hero.webp'
     alt = 'Variana: kantoor met uitzicht op de stad'
     esc = lambda value: html.escape(value, quote=True)
-    return (f'<meta name="robots" content="index, follow, max-image-preview:large">'
+    robots = 'index, follow, max-image-preview:large' if (page or {}).get('indexable', True) else 'noindex, follow'
+    return (f'<meta name="robots" content="{robots}">'
             f'<meta property="og:site_name" content="Variana"><meta property="og:image" content="{image}">'
             f'<meta property="og:image:alt" content="{alt}"><meta name="twitter:card" content="summary_large_image">'
             f'<meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}">'
@@ -35,7 +36,7 @@ def seo_head(filename, title, description, canonical_path):
 
 
 def write_discovery_files(site, pages, routes):
-    urls = [ORIGIN + routes[name] for name in pages]
+    urls = [ORIGIN + routes[name] for name, page in pages.items() if page.get('indexable', True)]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += ''.join(f'  <url><loc>{html.escape(url)}</loc></url>\n' for url in urls)
     (site / 'sitemap.xml').write_text(sitemap + '</urlset>\n', encoding='utf-8')

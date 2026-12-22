@@ -19,12 +19,12 @@
     const canonicalFiles = new Map();
     for (const [file, target] of Object.entries(pageMap || {})) {
       if (!/^[a-z0-9][a-z0-9-]*\.html$/.test(file) || typeof target !== 'string'
-        || !/^\/(?:[a-z0-9-]+\/)?(?:#[a-z0-9-]+)?$/.test(target)) continue;
+        || !/^\/(?:[a-z0-9-]+\/)*(?:#[a-z0-9-]+)?$/.test(target)) continue;
       const parsed = splitReference(target);
       files.set(file, parsed);
       // Redirect aliases such as voorbeelden.html must not replace index.html
       // as the offline destination of the homepage.
-      if (!parsed.hash) {
+      if (!parsed.hash && !canonicalFiles.has(parsed.path)) {
         canonicalFiles.set(parsed.path, file);
         if (parsed.path !== '/') {
           canonicalFiles.set(parsed.path.slice(0, -1), file);
