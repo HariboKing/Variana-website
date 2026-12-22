@@ -590,7 +590,8 @@
         "customer-journey",
         "probleemanalyse",
         "interne-analyse",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "programma-van-eisen"
       ],
       "services": [
         "bedrijfsplan"
@@ -647,7 +648,8 @@
         "probleemanalyse",
         "behoefteanalyse",
         "klantonderzoek",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "programma-van-eisen"
       ],
       "services": [
         "bedrijfsplan"
@@ -794,7 +796,8 @@
         "ondernemingsplan-voorbeeld",
         "adviesrapport",
         "customer-journey",
-        "interne-analyse"
+        "interne-analyse",
+        "programma-van-eisen"
       ],
       "services": [
         "bedrijfsplan"
@@ -885,7 +888,8 @@
         "probleemanalyse",
         "behoefteanalyse",
         "klantonderzoek",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "programma-van-eisen"
       ],
       "services": [
         "adviesrapport"
@@ -909,7 +913,8 @@
         "organisatieblauwdruk",
         "behoefteanalyse",
         "klantonderzoek",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "programma-van-eisen"
       ],
       "services": [
         "bedrijfsplan"
@@ -931,7 +936,8 @@
         "marktonderzoek-doen",
         "haalbaarheidsonderzoek",
         "klantonderzoek",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "programma-van-eisen"
       ],
       "services": [
         "bedrijfsplan"
@@ -975,7 +981,8 @@
         "marktanalyse",
         "haalbaarheidsonderzoek",
         "kosten-marktonderzoek",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "programma-van-eisen"
       ],
       "services": [
         "analyse"
@@ -996,7 +1003,29 @@
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
         "organisatieblauwdruk",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "programma-van-eisen"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "programma-van-eisen",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-programma-van-eisen.html",
+      "label": "Programma van eisen maken: van functionele eisen naar acceptatiecriteria",
+      "summary": "Maak een programma van eisen in zes stappen, met MoSCoW-prioritering, herleidbare eisen, verificatie, acceptatiecriteria en invulregisters.",
+      "related": [
+        "functionele-oplossing",
+        "behoefteanalyse",
+        "probleemanalyse",
+        "klantonderzoek",
+        "value-proposition-canvas",
+        "implementatieplan",
+        "organisatieblauwdruk",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -1248,6 +1277,21 @@
         "functionele decompositie",
         "behoefte-functiematrix",
         "functionele architectuur"
+      ]
+    },
+    {
+      "id": "programma-van-eisen-uitwerken",
+      "intent": "informational",
+      "target": "article:programma-van-eisen",
+      "keywords": [
+        "programma van eisen maken",
+        "programma van eisen voorbeeld",
+        "programma van eisen template",
+        "pve opstellen",
+        "functionele eisen",
+        "niet-functionele eisen",
+        "moscow methode",
+        "acceptatiecriteria"
       ]
     }
   ]
