@@ -174,17 +174,24 @@
       "services": [
         "bedrijfsplan"
       ]
-    }
-  ],
-  "planned": [
+    },
     {
       "id": "ondernemingsplan-maken-met-ai",
       "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Ondernemingsplan maken met AI",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken-met-ai/",
-      "service": "bedrijfsplan"
-    },
+      "status": "published",
+      "file": "kennis-ondernemingsplan-maken-met-ai.html",
+      "label": "Een ondernemingsplan maken met AI: mogelijkheden, stappen en controles",
+      "summary": "Gebruik AI voor je ondernemingsplan en controleer bronnen, aannames, cijfers en uitvoering aan de hand van een fictieve casus.",
+      "related": [
+        "ondernemingsplan-maken",
+        "rapport-beoordelen"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    }
+  ],
+  "planned": [
     {
       "id": "ondernemingsplan-voorbeeld",
       "category": "bedrijfsplannen-en-ai",

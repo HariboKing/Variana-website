@@ -124,5 +124,11 @@
     "description": "Maak een ondernemingsplan in zeven stappen. Met een fictief praktijkvoorbeeld, financiële scenario’s en een checklist voor je markt, uitvoering en financiën.",
     "body_file": "paginas/kennis-ondernemingsplan-maken.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken/"
+  },
+  "kennis-ondernemingsplan-maken-met-ai.html": {
+    "title": "Ondernemingsplan maken met AI: stappen en controles | Variana",
+    "description": "Maak een ondernemingsplan met AI. Lees hoe je eigen gegevens, broncontrole, financiële berekeningen en uitvoeringsafspraken verbindt in een fictief voorbeeld.",
+    "body_file": "paginas/kennis-ondernemingsplan-maken-met-ai.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken-met-ai/"
   }
 }
