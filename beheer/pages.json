@@ -142,5 +142,11 @@
     "description": "Vergelijk de kosten van een ondernemingsplan laten maken, prijsfactoren, zelf schrijven met AI en uitbesteden. Met rekenvoorbeeld en reguliere tarieven.",
     "body_file": "paginas/kennis-kosten-ondernemingsplan.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/kosten-ondernemingsplan/"
+  },
+  "kennis-ondernemingsplan-met-chatgpt.html": {
+    "title": "Ondernemingsplan met ChatGPT: 9 prompts en controleprotocol | Variana",
+    "description": "Maak een ondernemingsplan met ChatGPT met negen prompts, een vast uitgangspuntenregister, financiële rekenvoorbeelden en een controleprotocol.",
+    "body_file": "paginas/kennis-ondernemingsplan-met-chatgpt.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-met-chatgpt/"
   }
 }

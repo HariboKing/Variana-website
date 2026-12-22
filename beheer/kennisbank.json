@@ -154,7 +154,8 @@
       "summary": "Controleer bronnen, aannames, samenhang en conclusies van een rapport.",
       "related": [
         "scenarios-vergelijken",
-        "analyse-voorbereiden"
+        "analyse-voorbereiden",
+        "ondernemingsplan-met-chatgpt"
       ],
       "services": [
         "adviesrapport"
@@ -171,7 +172,8 @@
         "analyse-voorbereiden",
         "scenarios-vergelijken",
         "ondernemingsplan-voorbeeld",
-        "kosten-ondernemingsplan"
+        "kosten-ondernemingsplan",
+        "ondernemingsplan-met-chatgpt"
       ],
       "services": [
         "bedrijfsplan"
@@ -188,7 +190,8 @@
         "ondernemingsplan-maken",
         "rapport-beoordelen",
         "ondernemingsplan-voorbeeld",
-        "kosten-ondernemingsplan"
+        "kosten-ondernemingsplan",
+        "ondernemingsplan-met-chatgpt"
       ],
       "services": [
         "bedrijfsplan"
@@ -204,7 +207,8 @@
       "related": [
         "ondernemingsplan-maken",
         "ondernemingsplan-maken-met-ai",
-        "kosten-ondernemingsplan"
+        "kosten-ondernemingsplan",
+        "ondernemingsplan-met-chatgpt"
       ],
       "services": [
         "bedrijfsplan"
@@ -225,17 +229,26 @@
       "services": [
         "bedrijfsplan"
       ]
-    }
-  ],
-  "planned": [
+    },
     {
       "id": "ondernemingsplan-met-chatgpt",
       "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Ondernemingsplan met ChatGPT",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-met-chatgpt/",
-      "service": "bedrijfsplan"
-    },
+      "status": "published",
+      "file": "kennis-ondernemingsplan-met-chatgpt.html",
+      "label": "Ondernemingsplan met ChatGPT: prompts en een controleprotocol",
+      "summary": "Maak je ondernemingsplan met negen opeenvolgende ChatGPT-prompts, een fictieve praktijkcasus, financiële controles en een scorekaart.",
+      "related": [
+        "ondernemingsplan-maken-met-ai",
+        "ondernemingsplan-maken",
+        "ondernemingsplan-voorbeeld",
+        "rapport-beoordelen"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    }
+  ],
+  "planned": [
     {
       "id": "bedrijfsplan-bestaand-bedrijf",
       "category": "bedrijfsplannen-en-ai",
@@ -555,7 +568,7 @@
     {
       "id": "plan-prompts",
       "intent": "informational",
-      "target": "planned:ondernemingsplan-met-chatgpt",
+      "target": "article:ondernemingsplan-met-chatgpt",
       "keywords": [
         "ondernemingsplan ChatGPT",
         "bedrijfsplan prompts"
