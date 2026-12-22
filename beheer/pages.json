@@ -286,5 +286,11 @@
     "description": "Maak een customer journey map in zes stappen. Met B2B- en B2C-voorbeelden, touchpoints, fricties, bewijs, KPI’s en een herbruikbare klantreismatrix.",
     "body_file": "paginas/kennis-customer-journey.html",
     "url": "/kennisbank/marketing-en-verkoop/customer-journey/"
+  },
+  "kennis-value-proposition-canvas.html": {
+    "title": "Value Proposition Canvas invullen: stappen en voorbeeld | Variana",
+    "description": "Maak een Value Proposition Canvas in zes stappen. Met klantprofiel, waardekaart, jobs, pains, gains, voorbeelden, toetscriteria en een invulformat.",
+    "body_file": "paginas/kennis-value-proposition-canvas.html",
+    "url": "/kennisbank/strategie-en-businessmodellen/value-proposition-canvas/"
   }
 }
