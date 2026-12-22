@@ -184,5 +184,11 @@
     "description": "Maak een omgevingsanalyse in zes stappen met DESTEP+, broncontrole, praktijkvoorbeelden, financiële scenario’s en een invulstructuur.",
     "body_file": "paginas/kennis-omgevingsanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/omgevingsanalyse/"
+  },
+  "kennis-swot-analyse.html": {
+    "title": "SWOT-analyse maken: stappenplan, voorbeeld en confrontatiematrix | Variana",
+    "description": "Maak een SWOT-analyse in zes stappen. Met een uitgewerkt SWOT-voorbeeld, confrontatiematrix, financiële scenario’s en een invulstructuur.",
+    "body_file": "paginas/kennis-swot-analyse.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/swot-analyse/"
   }
 }

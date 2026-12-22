@@ -222,7 +222,8 @@
         "marktonderzoek-doen",
         "marktanalyse",
         "concurrentieanalyse",
-        "omgevingsanalyse"
+        "omgevingsanalyse",
+        "swot-analyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -296,7 +297,8 @@
         "marktanalyse",
         "marktonderzoek-met-ai",
         "concurrentieanalyse",
-        "omgevingsanalyse"
+        "omgevingsanalyse",
+        "swot-analyse"
       ],
       "services": [
         "analyse"
@@ -316,7 +318,8 @@
         "ondernemingsplan-beoordelen",
         "marktonderzoek-met-ai",
         "concurrentieanalyse",
-        "omgevingsanalyse"
+        "omgevingsanalyse",
+        "swot-analyse"
       ],
       "services": [
         "analyse"
@@ -355,7 +358,8 @@
         "marktonderzoek-met-ai",
         "ondernemingsplan-voorbeeld",
         "rapport-beoordelen",
-        "omgevingsanalyse"
+        "omgevingsanalyse",
+        "swot-analyse"
       ],
       "services": [
         "analyse"
@@ -373,6 +377,25 @@
         "marktanalyse",
         "concurrentieanalyse",
         "marktonderzoek-met-ai",
+        "ondernemingsplan-voorbeeld",
+        "swot-analyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "swot-analyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-swot-analyse.html",
+      "label": "SWOT-analyse maken: stappen, voorbeeld en strategische keuzes",
+      "summary": "Maak een onderbouwde SWOT-analyse, verbind sterktes, zwaktes, kansen en bedreigingen in een confrontatiematrix en toets strategische keuzes.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "concurrentieanalyse",
+        "omgevingsanalyse",
         "ondernemingsplan-voorbeeld"
       ],
       "services": [
@@ -428,14 +451,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "swot-analyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "SWOT-analyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/swot-analyse/",
-      "service": "analyse"
     },
     {
       "id": "stakeholderanalyse",
