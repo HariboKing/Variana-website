@@ -126,7 +126,8 @@
         "rapport-beoordelen",
         "marktonderzoek-doen",
         "marktanalyse",
-        "adviesrapport"
+        "adviesrapport",
+        "diensten-vergelijken"
       ],
       "services": [
         "analyse"
@@ -167,7 +168,8 @@
         "marktonderzoek-doen",
         "marktonderzoek-met-ai",
         "concurrentieanalyse",
-        "adviesrapport"
+        "adviesrapport",
+        "diensten-vergelijken"
       ],
       "services": [
         "adviesrapport"
@@ -192,7 +194,8 @@
         "bedrijfsidee-uitwerken",
         "strategisch-plan",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "diensten-vergelijken"
       ],
       "services": [
         "bedrijfsplan"
@@ -246,7 +249,8 @@
         "marketingplan",
         "business-model-canvas",
         "financieel-plan",
-        "implementatieplan"
+        "implementatieplan",
+        "diensten-vergelijken"
       ],
       "services": [
         "bedrijfsplan"
@@ -360,7 +364,8 @@
         "kosten-marktonderzoek",
         "organisatieblauwdruk",
         "strategisch-plan",
-        "marketingplan"
+        "marketingplan",
+        "diensten-vergelijken"
       ],
       "services": [
         "analyse"
@@ -559,7 +564,8 @@
         "marketingplan",
         "business-model-canvas",
         "financieel-plan",
-        "implementatieplan"
+        "implementatieplan",
+        "diensten-vergelijken"
       ],
       "services": [
         "bedrijfsplan"
@@ -724,7 +730,8 @@
         "marketingplan",
         "strategisch-plan",
         "implementatieplan",
-        "adviesrapport"
+        "adviesrapport",
+        "diensten-vergelijken"
       ],
       "services": [
         "bedrijfsplan"
@@ -766,10 +773,34 @@
         "implementatieplan",
         "financieel-plan",
         "strategisch-plan",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "diensten-vergelijken"
       ],
       "services": [
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "diensten-vergelijken",
+      "category": "advies-besluitvorming-en-ai",
+      "status": "published",
+      "file": "kennis-diensten-vergelijken.html",
+      "label": "Marktanalyse, adviesrapport of bedrijfsplan: welke uitwerking past?",
+      "summary": "Vergelijk marktanalyses, adviesrapporten en bedrijfsplannen op hun beslisvraag, gewenste uitkomst en benodigde informatie. Met praktijkvoorbeeld en keuzehulp.",
+      "related": [
+        "analyse-voorbereiden",
+        "adviesrapport",
+        "marktanalyse",
+        "ondernemingsplan-maken",
+        "organisatieblauwdruk",
+        "rapport-beoordelen",
+        "financieel-plan",
+        "ondernemingsplan-voorbeeld"
+      ],
+      "services": [
+        "adviesrapport",
+        "analyse",
+        "bedrijfsplan"
       ]
     }
   ],
@@ -861,14 +892,6 @@
       "label": "Klantonderzoek",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
-    },
-    {
-      "id": "diensten-vergelijken",
-      "category": "advies-besluitvorming-en-ai",
-      "status": "planned",
-      "label": "Vergelijking van diensten",
-      "proposedUrl": "/kennisbank/advies-besluitvorming-en-ai/diensten-vergelijken/",
-      "service": "adviesrapport"
     }
   ],
   "intentGroups": [

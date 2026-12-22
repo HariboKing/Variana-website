@@ -274,5 +274,11 @@
     "description": "Schrijf een onderbouwd adviesrapport met zes stappen, bewijsregister, gewogen beslismatrix, financieel rekenvoorbeeld, advies en invulstructuur.",
     "body_file": "paginas/kennis-adviesrapport.html",
     "url": "/kennisbank/advies-besluitvorming-en-ai/adviesrapport/"
+  },
+  "kennis-diensten-vergelijken.html": {
+    "title": "Marktanalyse, adviesrapport of bedrijfsplan: keuzehulp | Variana",
+    "description": "Ontdek het verschil tussen een marktanalyse, adviesrapport en bedrijfsplan of blauwdruk. Vergelijk de drie uitwerkingen met een voorbeeld en keuzehulp.",
+    "body_file": "paginas/kennis-diensten-vergelijken.html",
+    "url": "/kennisbank/advies-besluitvorming-en-ai/diensten-vergelijken/"
   }
 }
