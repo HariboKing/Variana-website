@@ -142,7 +142,8 @@
         "rapport-beoordelen",
         "analyse-voorbereiden",
         "haalbaarheidsonderzoek",
-        "businesscase"
+        "businesscase",
+        "strategisch-plan"
       ],
       "services": [
         "adviesrapport",
@@ -185,7 +186,8 @@
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
         "organisatieblauwdruk",
-        "bedrijfsidee-uitwerken"
+        "bedrijfsidee-uitwerken",
+        "strategisch-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -346,7 +348,8 @@
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
         "kosten-marktonderzoek",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "strategisch-plan"
       ],
       "services": [
         "analyse"
@@ -432,7 +435,8 @@
         "ondernemingsplan-voorbeeld",
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "strategisch-plan"
       ],
       "services": [
         "analyse"
@@ -536,7 +540,8 @@
         "marktanalyse",
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
-        "businesscase"
+        "businesscase",
+        "strategisch-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -577,7 +582,8 @@
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
         "scenarios-vergelijken",
-        "businesscase"
+        "businesscase",
+        "strategisch-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -596,7 +602,28 @@
         "scenarios-vergelijken",
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-beoordelen",
-        "bedrijfsidee-uitwerken"
+        "bedrijfsidee-uitwerken",
+        "strategisch-plan"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "strategisch-plan",
+      "category": "strategie-en-businessmodellen",
+      "status": "published",
+      "file": "kennis-strategisch-plan.html",
+      "label": "Strategisch plan maken: onderbouwde keuzes en een uitvoerbare strategie",
+      "summary": "Ontwikkel een strategisch plan in zeven stappen, met SWOT, strategische alternatieven, een gewogen beslismatrix, meetbare doelen, KPI’s en een uitvoerbare strategie.",
+      "related": [
+        "swot-analyse",
+        "businesscase",
+        "scenarios-vergelijken",
+        "organisatieblauwdruk",
+        "haalbaarheidsonderzoek",
+        "ondernemingsplan-maken",
+        "marktanalyse"
       ],
       "services": [
         "adviesrapport"
@@ -691,14 +718,6 @@
       "label": "Klantonderzoek",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
-    },
-    {
-      "id": "strategisch-plan",
-      "category": "strategie-en-businessmodellen",
-      "status": "planned",
-      "label": "Strategisch plan",
-      "proposedUrl": "/kennisbank/strategie-en-businessmodellen/strategisch-plan/",
-      "service": "adviesrapport"
     },
     {
       "id": "business-model-canvas",
