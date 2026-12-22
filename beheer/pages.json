@@ -226,5 +226,11 @@
     "description": "Werk je bedrijfsidee uit van concept naar toetsbare hypothesen. Met een conceptkaart, pilotcriteria, financieel rekenvoorbeeld en invulstructuur.",
     "body_file": "paginas/kennis-bedrijfsidee-uitwerken.html",
     "url": "/kennisbank/concept-en-productontwikkeling/bedrijfsidee-uitwerken/"
+  },
+  "kennis-haalbaarheidsonderzoek.html": {
+    "title": "Haalbaarheidsonderzoek: stappenplan en voorbeeld | Variana",
+    "description": "Voer een haalbaarheidsonderzoek uit naar markt, techniek, organisatie en financiën. Met zes stappen, scenario’s, go/no-go-criteria en invulstructuur.",
+    "body_file": "paginas/kennis-haalbaarheidsonderzoek.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/haalbaarheidsonderzoek/"
   }
 }

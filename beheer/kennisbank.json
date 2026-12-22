@@ -140,7 +140,8 @@
       "summary": "Vergelijk alternatieven met dezelfde vraag, periode en criteria.",
       "related": [
         "rapport-beoordelen",
-        "analyse-voorbereiden"
+        "analyse-voorbereiden",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "adviesrapport",
@@ -231,7 +232,8 @@
         "stakeholderanalyse",
         "doelgroepanalyse",
         "organisatieblauwdruk",
-        "bedrijfsidee-uitwerken"
+        "bedrijfsidee-uitwerken",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -286,7 +288,8 @@
         "ondernemingsplan-met-chatgpt",
         "rapport-beoordelen",
         "marktanalyse",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -313,7 +316,8 @@
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
         "kosten-marktonderzoek",
-        "bedrijfsidee-uitwerken"
+        "bedrijfsidee-uitwerken",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "analyse"
@@ -527,7 +531,8 @@
         "stakeholderanalyse",
         "doelgroepanalyse",
         "marktanalyse",
-        "bedrijfsidee-uitwerken"
+        "bedrijfsidee-uitwerken",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -546,7 +551,27 @@
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-maken-met-ai",
         "doelgroepanalyse",
-        "marktonderzoek-doen"
+        "marktonderzoek-doen",
+        "haalbaarheidsonderzoek"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "haalbaarheidsonderzoek",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-haalbaarheidsonderzoek.html",
+      "label": "Haalbaarheidsonderzoek: markt, techniek, organisatie en financiën",
+      "summary": "Toets de haalbaarheid van een initiatief in zes stappen, met acceptatiecriteria, financiële en liquiditeitsscenario’s, een go/no-go-checklist en een invulstructuur.",
+      "related": [
+        "bedrijfsidee-uitwerken",
+        "organisatieblauwdruk",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-beoordelen",
+        "marktonderzoek-doen",
+        "scenarios-vergelijken"
       ],
       "services": [
         "bedrijfsplan"
@@ -665,14 +690,6 @@
       "label": "Business Model Canvas",
       "proposedUrl": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/",
       "service": "adviesrapport"
-    },
-    {
-      "id": "haalbaarheidsonderzoek",
-      "category": "concept-en-productontwikkeling",
-      "status": "planned",
-      "label": "Haalbaarheidsonderzoek",
-      "proposedUrl": "/kennisbank/concept-en-productontwikkeling/haalbaarheidsonderzoek/",
-      "service": "bedrijfsplan"
     },
     {
       "id": "marketingplan",
