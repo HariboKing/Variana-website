@@ -316,5 +316,11 @@
     "description": "Doe klantonderzoek in zes stappen. Bereken je steekproef, ontwerp interviews en enquêtes, voorkom bias en toets hypothesen met voorbeelden en invulformats.",
     "body_file": "paginas/kennis-klantonderzoek.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/"
+  },
+  "kennis-functionele-oplossing.html": {
+    "title": "Functionele oplossing ontwikkelen: stappenplan en voorbeeld | Variana",
+    "description": "Ontwikkel een functionele oplossing in zes stappen. Vertaal behoeften naar functies, interfaces en toetscriteria met voorbeelden en invulformats.",
+    "body_file": "paginas/kennis-functionele-oplossing.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/functionele-oplossing/"
   }
 }

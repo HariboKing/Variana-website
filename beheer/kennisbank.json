@@ -251,7 +251,8 @@
         "business-model-canvas",
         "financieel-plan",
         "implementatieplan",
-        "diensten-vergelijken"
+        "diensten-vergelijken",
+        "functionele-oplossing"
       ],
       "services": [
         "bedrijfsplan"
@@ -588,7 +589,8 @@
         "diensten-vergelijken",
         "customer-journey",
         "probleemanalyse",
-        "interne-analyse"
+        "interne-analyse",
+        "functionele-oplossing"
       ],
       "services": [
         "bedrijfsplan"
@@ -613,7 +615,8 @@
         "business-model-canvas",
         "value-proposition-canvas",
         "probleemanalyse",
-        "behoefteanalyse"
+        "behoefteanalyse",
+        "functionele-oplossing"
       ],
       "services": [
         "bedrijfsplan"
@@ -643,7 +646,8 @@
         "value-proposition-canvas",
         "probleemanalyse",
         "behoefteanalyse",
-        "klantonderzoek"
+        "klantonderzoek",
+        "functionele-oplossing"
       ],
       "services": [
         "bedrijfsplan"
@@ -880,7 +884,8 @@
         "concurrentieanalyse",
         "probleemanalyse",
         "behoefteanalyse",
-        "klantonderzoek"
+        "klantonderzoek",
+        "functionele-oplossing"
       ],
       "services": [
         "adviesrapport"
@@ -903,7 +908,8 @@
         "marktonderzoek-doen",
         "organisatieblauwdruk",
         "behoefteanalyse",
-        "klantonderzoek"
+        "klantonderzoek",
+        "functionele-oplossing"
       ],
       "services": [
         "bedrijfsplan"
@@ -924,7 +930,8 @@
         "stakeholderanalyse",
         "marktonderzoek-doen",
         "haalbaarheidsonderzoek",
-        "klantonderzoek"
+        "klantonderzoek",
+        "functionele-oplossing"
       ],
       "services": [
         "bedrijfsplan"
@@ -967,10 +974,32 @@
         "customer-journey",
         "marktanalyse",
         "haalbaarheidsonderzoek",
-        "kosten-marktonderzoek"
+        "kosten-marktonderzoek",
+        "functionele-oplossing"
       ],
       "services": [
         "analyse"
+      ]
+    },
+    {
+      "id": "functionele-oplossing",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-functionele-oplossing.html",
+      "label": "Een functionele oplossing ontwikkelen: van behoefte naar functies",
+      "summary": "Ontwikkel een functionele oplossing in zes stappen, met behoefte-functiematrix, interfaces, toetscriteria en invulregisters. Houd realisatiekeuzes open.",
+      "related": [
+        "behoefteanalyse",
+        "probleemanalyse",
+        "klantonderzoek",
+        "value-proposition-canvas",
+        "bedrijfsidee-uitwerken",
+        "haalbaarheidsonderzoek",
+        "organisatieblauwdruk",
+        "ondernemingsplan-voorbeeld"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -1205,6 +1234,20 @@
         "interviewvragen klantonderzoek",
         "enquête klantonderzoek",
         "steekproef klantonderzoek"
+      ]
+    },
+    {
+      "id": "functionele-oplossing-uitwerken",
+      "intent": "informational",
+      "target": "article:functionele-oplossing",
+      "keywords": [
+        "functionele oplossing ontwikkelen",
+        "functionele oplossing voorbeeld",
+        "functionele analyse",
+        "functieanalyse",
+        "functionele decompositie",
+        "behoefte-functiematrix",
+        "functionele architectuur"
       ]
     }
   ]
