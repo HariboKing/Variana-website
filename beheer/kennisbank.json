@@ -125,7 +125,8 @@
         "scenarios-vergelijken",
         "rapport-beoordelen",
         "marktonderzoek-doen",
-        "marktanalyse"
+        "marktanalyse",
+        "adviesrapport"
       ],
       "services": [
         "analyse"
@@ -143,7 +144,8 @@
         "analyse-voorbereiden",
         "haalbaarheidsonderzoek",
         "businesscase",
-        "strategisch-plan"
+        "strategisch-plan",
+        "adviesrapport"
       ],
       "services": [
         "adviesrapport",
@@ -164,7 +166,8 @@
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
         "marktonderzoek-met-ai",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "adviesrapport"
       ],
       "services": [
         "adviesrapport"
@@ -603,7 +606,8 @@
         "marketingplan",
         "business-model-canvas",
         "financieel-plan",
-        "implementatieplan"
+        "implementatieplan",
+        "adviesrapport"
       ],
       "services": [
         "bedrijfsplan"
@@ -625,7 +629,8 @@
         "bedrijfsidee-uitwerken",
         "strategisch-plan",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "adviesrapport"
       ],
       "services": [
         "adviesrapport"
@@ -649,7 +654,8 @@
         "marketingplan",
         "business-model-canvas",
         "financieel-plan",
-        "implementatieplan"
+        "implementatieplan",
+        "adviesrapport"
       ],
       "services": [
         "adviesrapport"
@@ -717,7 +723,8 @@
         "business-model-canvas",
         "marketingplan",
         "strategisch-plan",
-        "implementatieplan"
+        "implementatieplan",
+        "adviesrapport"
       ],
       "services": [
         "bedrijfsplan"
@@ -737,10 +744,32 @@
         "haalbaarheidsonderzoek",
         "marketingplan",
         "stakeholderanalyse",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "adviesrapport"
       ],
       "services": [
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "adviesrapport",
+      "category": "advies-besluitvorming-en-ai",
+      "status": "published",
+      "file": "kennis-adviesrapport.html",
+      "label": "Een adviesrapport schrijven: van onderzoek naar onderbouwd advies",
+      "summary": "Schrijf een adviesrapport in zes stappen met een concrete beslisvraag, bewijsregister, alternatieven, beslismatrix, financieel advies en een herbruikbare invulstructuur.",
+      "related": [
+        "rapport-beoordelen",
+        "scenarios-vergelijken",
+        "analyse-voorbereiden",
+        "businesscase",
+        "implementatieplan",
+        "financieel-plan",
+        "strategisch-plan",
+        "haalbaarheidsonderzoek"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -832,14 +861,6 @@
       "label": "Klantonderzoek",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
-    },
-    {
-      "id": "adviesrapport",
-      "category": "advies-besluitvorming-en-ai",
-      "status": "planned",
-      "label": "Adviesrapport",
-      "proposedUrl": "/kennisbank/advies-besluitvorming-en-ai/adviesrapport/",
-      "service": "adviesrapport"
     },
     {
       "id": "diensten-vergelijken",

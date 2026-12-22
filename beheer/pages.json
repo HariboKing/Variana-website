@@ -268,5 +268,11 @@
     "description": "Maak een implementatieplan in zeven stappen met werkpakketten, planning, capaciteit, mijlpalen, begroting, beslisgates, KPI’s en een invulstructuur.",
     "body_file": "paginas/kennis-implementatieplan.html",
     "url": "/kennisbank/organisatie-en-realisatie/implementatieplan/"
+  },
+  "kennis-adviesrapport.html": {
+    "title": "Adviesrapport schrijven: zes stappen en voorbeeld | Variana",
+    "description": "Schrijf een onderbouwd adviesrapport met zes stappen, bewijsregister, gewogen beslismatrix, financieel rekenvoorbeeld, advies en invulstructuur.",
+    "body_file": "paginas/kennis-adviesrapport.html",
+    "url": "/kennisbank/advies-besluitvorming-en-ai/adviesrapport/"
   }
 }
