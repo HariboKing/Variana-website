@@ -77,3 +77,14 @@ test('Report events contain only the public filename, never a URL query or form 
   assert.equal(event[2].file_name, 'voorbeeld.pdf');
   assert.ok(!JSON.stringify(event).includes('private@example.com'));
 });
+
+test('A later non-report event does not retain the previous report filename in GTM', () => {
+  const b = browser({ googleTagManagerId: 'GTM-TEST123' });
+  b.window.VARIANA_METRICS.consent(true);
+  const link = { href: 'https://variana.nl/assets/downloads/voorbeeld.pdf', hasAttribute: name => name === 'download' };
+  b.handlers.click({ target: { closest: () => link } });
+  assert.equal(b.window.dataLayer.at(-1).file_name, 'voorbeeld.pdf');
+  b.handlers['variana:contactsent']();
+  assert.equal(b.window.dataLayer.at(-1).event, 'contact_request_sent');
+  assert.equal(b.window.dataLayer.at(-1).file_name, undefined);
+});

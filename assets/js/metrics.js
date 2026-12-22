@@ -54,7 +54,7 @@
 
   function track(event, parameters = {}) {
     if (!active) return;
-    if (container) window.dataLayer.push({ event, ...parameters });
+    if (container) window.dataLayer.push({ event, file_name: undefined, ...parameters });
     else gtag('event', event, parameters);
   }
 

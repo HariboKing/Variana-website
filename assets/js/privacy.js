@@ -63,6 +63,22 @@
     metrics?.consent(value === 'accepted');
   }
 
+  // Keep the same choice across open tabs, including immediate withdrawal.
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    let updated = null;
+    try {
+      const saved = JSON.parse(event.newValue);
+      const age = Date.now() - saved?.updatedAt;
+      if (saved?.version === preferenceVersion && ['accepted', 'necessary'].includes(saved.choice)
+        && age >= 0 && age < maximumAge) updated = saved.choice;
+    } catch (_) { /* A removed or invalid preference is treated as no consent. */ }
+    choice = updated;
+    banner.hidden = !!choice;
+    if (preferences.open) preferences.close();
+    metrics?.consent(choice === 'accepted');
+  });
+
   document.addEventListener('click', event => {
     const selection = event.target.closest('[data-cookie-choice]');
     if (selection && (banner.contains(selection) || preferences.contains(selection))) {
