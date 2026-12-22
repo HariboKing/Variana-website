@@ -328,5 +328,11 @@
     "description": "Maak een programma van eisen (PvE) in zes stappen. Met functionele en niet-functionele eisen, MoSCoW, acceptatiecriteria, voorbeeld en invulformats.",
     "body_file": "paginas/kennis-programma-van-eisen.html",
     "url": "/kennisbank/concept-en-productontwikkeling/programma-van-eisen/"
+  },
+  "kennis-productontwikkeling.html": {
+    "title": "Productontwikkeling: stappenplan, Double Diamond en voorbeeld | Variana",
+    "description": "Werk productontwikkeling uit in zes stappen. Van klantbehoefte en PvE naar productontwerp, Double Diamond, prototypes, toetsing en invulformats.",
+    "body_file": "paginas/kennis-productontwikkeling.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/productontwikkeling/"
   }
 }
