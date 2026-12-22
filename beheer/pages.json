@@ -214,5 +214,11 @@
     "description": "Vergelijk de kosten van marktonderzoek, deskresearch, veldwerk en het Variana-analysepakket. Met prijsvoorbeelden, een berekening en offertechecklist.",
     "body_file": "paginas/kennis-kosten-marktonderzoek.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/kosten-marktonderzoek/"
+  },
+  "kennis-organisatieblauwdruk.html": {
+    "title": "Wat is een organisatieblauwdruk? Schema en voorbeeld | Variana",
+    "description": "Ontdek wat een organisatieblauwdruk is, wanneer je die nodig hebt en hoe je strategie vertaalt naar processen, werkpakketten, mensen, planning en financiën.",
+    "body_file": "paginas/kennis-organisatieblauwdruk.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/organisatieblauwdruk/"
   }
 }

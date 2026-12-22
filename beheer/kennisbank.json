@@ -181,7 +181,8 @@
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
         "ondernemingsplan-beoordelen",
-        "marktonderzoek-doen"
+        "marktonderzoek-doen",
+        "organisatieblauwdruk"
       ],
       "services": [
         "bedrijfsplan"
@@ -200,7 +201,8 @@
         "ondernemingsplan-voorbeeld",
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
-        "marktonderzoek-met-ai"
+        "marktonderzoek-met-ai",
+        "organisatieblauwdruk"
       ],
       "services": [
         "bedrijfsplan"
@@ -225,7 +227,8 @@
         "omgevingsanalyse",
         "swot-analyse",
         "stakeholderanalyse",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "organisatieblauwdruk"
       ],
       "services": [
         "bedrijfsplan"
@@ -279,7 +282,8 @@
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-met-chatgpt",
         "rapport-beoordelen",
-        "marktanalyse"
+        "marktanalyse",
+        "organisatieblauwdruk"
       ],
       "services": [
         "bedrijfsplan"
@@ -330,7 +334,8 @@
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
-        "kosten-marktonderzoek"
+        "kosten-marktonderzoek",
+        "organisatieblauwdruk"
       ],
       "services": [
         "analyse"
@@ -437,7 +442,8 @@
         "swot-analyse",
         "ondernemingsplan-voorbeeld",
         "destep-en-pestel-analyse",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "organisatieblauwdruk"
       ],
       "services": [
         "analyse"
@@ -476,7 +482,8 @@
         "concurrentieanalyse",
         "swot-analyse",
         "ondernemingsplan-voorbeeld",
-        "kosten-marktonderzoek"
+        "kosten-marktonderzoek",
+        "organisatieblauwdruk"
       ],
       "services": [
         "analyse"
@@ -498,6 +505,26 @@
       ],
       "services": [
         "analyse"
+      ]
+    },
+    {
+      "id": "organisatieblauwdruk",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "published",
+      "file": "kennis-organisatieblauwdruk.html",
+      "label": "Wat is een organisatieblauwdruk en wanneer heb je die nodig?",
+      "summary": "Verbind strategie met uitvoering: werk behoeften, product, processen, werkpakketten, capaciteit, middelen, planning en financiën uit tot een samenhangende organisatieblauwdruk.",
+      "related": [
+        "ondernemingsplan-maken",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-beoordelen",
+        "ondernemingsplan-maken-met-ai",
+        "stakeholderanalyse",
+        "doelgroepanalyse",
+        "marktanalyse"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -532,14 +559,6 @@
       "status": "planned",
       "label": "Verschil ondernemingsplan en bedrijfsplan",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-of-bedrijfsplan/",
-      "service": "bedrijfsplan"
-    },
-    {
-      "id": "organisatieblauwdruk",
-      "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Organisatieblauwdruk",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/organisatieblauwdruk/",
       "service": "bedrijfsplan"
     },
     {
