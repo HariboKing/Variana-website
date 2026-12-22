@@ -78,6 +78,7 @@ html[data-theme=light] .button.primary:hover { color: #fff; background: #125860;
 html[data-theme=light] .button.secondary { color: var(--text); border-color: #859faa; background: transparent; }
 html[data-theme=light] .button.secondary:hover { background: #dfe9ed; border-color: #527987; }
 html[data-theme=light] .text-link:hover { color: #123f49; }
+html[data-theme=light] .skip-link { background: #176d75; color: #fff; }
 
 html[data-theme=light] :is(.card, .question-card, .application-card, .case-card, .case-teaser, .future-card, .pricing-card, .pricing-license, .proposition-card, .architecture, .comparison, .callout, .domain-strip, .service-table-wrap) { background: var(--surface); border-color: var(--line); color: var(--text); }
 html[data-theme=light] :is(.question-card:hover, .application-card:hover, .case-teaser:hover) { background: #e0eaee; border-color: #86a4b0; }
@@ -150,5 +151,8 @@ html[data-theme=light] :is(.application-matcher, .system-explorer, .home-report-
  html[data-theme=light] .cinematic-hero::before { background: linear-gradient(0deg, #f4f6f7 0%, #f4f6f7bf 60%), linear-gradient(90deg, #f4f6f7f5 0%, #f4f6f7cc 70%, #f4f6f799); }
  html[data-theme=light] .section-hero--applications::before { background-image: linear-gradient(0deg, #f4f6f7, #f4f6f726 90%), url('../images/variana-toepassingen-achtergrond.webp'); }
  html[data-theme=light] .section-hero--blueprint::before { background-image: linear-gradient(0deg, #f4f6f7, #f4f6f726 90%), url('../images/variana-organisatieblauwdruk-achtergrond.webp'); }
+}
+@media (max-width: 600px) {
+ html[data-theme=light] .home .cinematic-hero .button.secondary { border-color: transparent; background: transparent; }
 }
 @media print { .header-preferences { display: none; } }
