@@ -340,7 +340,8 @@
         "marketingplan",
         "customer-journey",
         "probleemanalyse",
-        "behoefteanalyse"
+        "behoefteanalyse",
+        "klantonderzoek"
       ],
       "services": [
         "analyse"
@@ -369,7 +370,8 @@
         "organisatieblauwdruk",
         "strategisch-plan",
         "marketingplan",
-        "diensten-vergelijken"
+        "diensten-vergelijken",
+        "klantonderzoek"
       ],
       "services": [
         "analyse"
@@ -534,7 +536,8 @@
         "customer-journey",
         "value-proposition-canvas",
         "probleemanalyse",
-        "behoefteanalyse"
+        "behoefteanalyse",
+        "klantonderzoek"
       ],
       "services": [
         "analyse"
@@ -552,7 +555,8 @@
         "marktanalyse",
         "marktonderzoek-met-ai",
         "doelgroepanalyse",
-        "kosten-ondernemingsplan"
+        "kosten-ondernemingsplan",
+        "klantonderzoek"
       ],
       "services": [
         "analyse"
@@ -638,7 +642,8 @@
         "adviesrapport",
         "value-proposition-canvas",
         "probleemanalyse",
-        "behoefteanalyse"
+        "behoefteanalyse",
+        "klantonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -851,7 +856,8 @@
         "marktonderzoek-doen",
         "implementatieplan",
         "organisatieblauwdruk",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "klantonderzoek"
       ],
       "services": [
         "adviesrapport"
@@ -873,7 +879,8 @@
         "haalbaarheidsonderzoek",
         "concurrentieanalyse",
         "probleemanalyse",
-        "behoefteanalyse"
+        "behoefteanalyse",
+        "klantonderzoek"
       ],
       "services": [
         "adviesrapport"
@@ -895,7 +902,8 @@
         "haalbaarheidsonderzoek",
         "marktonderzoek-doen",
         "organisatieblauwdruk",
-        "behoefteanalyse"
+        "behoefteanalyse",
+        "klantonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -915,7 +923,8 @@
         "value-proposition-canvas",
         "stakeholderanalyse",
         "marktonderzoek-doen",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "klantonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -937,6 +946,28 @@
         "financieel-plan",
         "implementatieplan",
         "analyse-voorbereiden"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "klantonderzoek",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-klantonderzoek.html",
+      "label": "Klantonderzoek doen: van aannames naar bewijs",
+      "summary": "Zet klantonderzoek op in zes stappen, met steekproefberekening, interviewvragen, enquête, codeermatrix, hypotheseregister en herbruikbare werkbladen.",
+      "related": [
+        "marktonderzoek-doen",
+        "doelgroepanalyse",
+        "probleemanalyse",
+        "behoefteanalyse",
+        "value-proposition-canvas",
+        "customer-journey",
+        "marktanalyse",
+        "haalbaarheidsonderzoek",
+        "kosten-marktonderzoek"
       ],
       "services": [
         "analyse"
@@ -1022,14 +1053,6 @@
       "status": "planned",
       "label": "Brancheanalyse",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/brancheanalyse/",
-      "service": "analyse"
-    },
-    {
-      "id": "klantonderzoek",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Klantonderzoek",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
     }
   ],
@@ -1169,6 +1192,19 @@
         "interne bedrijfsanalyse",
         "vrio model",
         "vrio analyse"
+      ]
+    },
+    {
+      "id": "klantonderzoek-uitwerken",
+      "intent": "informational",
+      "target": "article:klantonderzoek",
+      "keywords": [
+        "klantonderzoek doen",
+        "klantonderzoek voorbeeld",
+        "klantonderzoek opzetten",
+        "interviewvragen klantonderzoek",
+        "enquête klantonderzoek",
+        "steekproef klantonderzoek"
       ]
     }
   ]

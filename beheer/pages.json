@@ -310,5 +310,11 @@
     "description": "Maak een interne bedrijfsanalyse in zes stappen. Met zeven onderzoeksgebieden, capaciteitsberekeningen, VRIO, financieel voorbeeld en invulformats.",
     "body_file": "paginas/kennis-interne-analyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/interne-analyse/"
+  },
+  "kennis-klantonderzoek.html": {
+    "title": "Klantonderzoek doen: stappenplan, enquête en voorbeeld | Variana",
+    "description": "Doe klantonderzoek in zes stappen. Bereken je steekproef, ontwerp interviews en enquêtes, voorkom bias en toets hypothesen met voorbeelden en invulformats.",
+    "body_file": "paginas/kennis-klantonderzoek.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/"
   }
 }
