@@ -256,5 +256,11 @@
     "description": "Vul het Business Model Canvas in met negen bouwstenen, een uitgewerkt voorbeeld, financiële scenario’s, toetscriteria en een Nederlandstalig invulcanvas.",
     "body_file": "paginas/kennis-business-model-canvas.html",
     "url": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/"
+  },
+  "kennis-financieel-plan.html": {
+    "title": "Financieel plan maken: vier begrotingen en voorbeeld | Variana",
+    "description": "Maak een financieel plan met vier samenhangende begrotingen, een uitgewerkt twaalfmaandsvoorbeeld, liquiditeitstoets, scenarioanalyse en invulstructuur.",
+    "body_file": "paginas/kennis-financieel-plan.html",
+    "url": "/kennisbank/financiele-planning/financieel-plan/"
   }
 }

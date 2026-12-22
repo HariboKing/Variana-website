@@ -188,7 +188,8 @@
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken",
         "strategisch-plan",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -240,7 +241,8 @@
         "haalbaarheidsonderzoek",
         "businesscase",
         "marketingplan",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -550,7 +552,8 @@
         "businesscase",
         "strategisch-plan",
         "marketingplan",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -595,7 +598,8 @@
         "businesscase",
         "strategisch-plan",
         "marketingplan",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "bedrijfsplan"
@@ -616,7 +620,8 @@
         "ondernemingsplan-beoordelen",
         "bedrijfsidee-uitwerken",
         "strategisch-plan",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "adviesrapport"
@@ -638,7 +643,8 @@
         "ondernemingsplan-maken",
         "marktanalyse",
         "marketingplan",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "adviesrapport"
@@ -660,7 +666,8 @@
         "ondernemingsplan-voorbeeld",
         "organisatieblauwdruk",
         "haalbaarheidsonderzoek",
-        "business-model-canvas"
+        "business-model-canvas",
+        "financieel-plan"
       ],
       "services": [
         "adviesrapport"
@@ -681,10 +688,32 @@
         "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
         "marketingplan",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "financieel-plan"
       ],
       "services": [
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "financieel-plan",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-financieel-plan.html",
+      "label": "Financieel plan maken: vier begrotingen en hun samenhang",
+      "summary": "Maak een financieel plan met de investerings-, financierings-, exploitatie- en liquiditeitsbegroting, een twaalfmaandsvoorbeeld, scenarioanalyse en invulstructuur.",
+      "related": [
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-maken",
+        "organisatieblauwdruk",
+        "haalbaarheidsonderzoek",
+        "businesscase",
+        "business-model-canvas",
+        "marketingplan",
+        "strategisch-plan"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -783,14 +812,6 @@
       "status": "planned",
       "label": "Implementatieplan",
       "proposedUrl": "/kennisbank/organisatie-en-realisatie/implementatieplan/",
-      "service": "bedrijfsplan"
-    },
-    {
-      "id": "financieel-plan",
-      "category": "financiele-planning",
-      "status": "planned",
-      "label": "Financieel plan",
-      "proposedUrl": "/kennisbank/financiele-planning/financieel-plan/",
       "service": "bedrijfsplan"
     },
     {
