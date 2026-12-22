@@ -338,7 +338,8 @@
         "haalbaarheidsonderzoek",
         "marketingplan",
         "customer-journey",
-        "probleemanalyse"
+        "probleemanalyse",
+        "behoefteanalyse"
       ],
       "services": [
         "analyse"
@@ -482,7 +483,8 @@
         "organisatieblauwdruk",
         "implementatieplan",
         "customer-journey",
-        "probleemanalyse"
+        "probleemanalyse",
+        "behoefteanalyse"
       ],
       "services": [
         "analyse"
@@ -527,7 +529,8 @@
         "marketingplan",
         "customer-journey",
         "value-proposition-canvas",
-        "probleemanalyse"
+        "probleemanalyse",
+        "behoefteanalyse"
       ],
       "services": [
         "analyse"
@@ -600,7 +603,8 @@
         "businesscase",
         "business-model-canvas",
         "value-proposition-canvas",
-        "probleemanalyse"
+        "probleemanalyse",
+        "behoefteanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -628,7 +632,8 @@
         "implementatieplan",
         "adviesrapport",
         "value-proposition-canvas",
-        "probleemanalyse"
+        "probleemanalyse",
+        "behoefteanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -859,7 +864,8 @@
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
         "concurrentieanalyse",
-        "probleemanalyse"
+        "probleemanalyse",
+        "behoefteanalyse"
       ],
       "services": [
         "adviesrapport"
@@ -880,7 +886,28 @@
         "value-proposition-canvas",
         "haalbaarheidsonderzoek",
         "marktonderzoek-doen",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "behoefteanalyse"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "behoefteanalyse",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-behoefteanalyse.html",
+      "label": "Behoefteanalyse maken: van probleem naar functionele behoefte",
+      "summary": "Onderzoek functionele behoeften in zes stappen, met probleem-ID’s, meetindicatoren, een prioriteitsindex, bewijsstatus en een tweedelige behoeftematrix.",
+      "related": [
+        "probleemanalyse",
+        "bedrijfsidee-uitwerken",
+        "doelgroepanalyse",
+        "value-proposition-canvas",
+        "stakeholderanalyse",
+        "marktonderzoek-doen",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -1089,6 +1116,18 @@
         "oorzakenanalyse maken",
         "ishikawa diagram voorbeeld",
         "5 whys methode"
+      ]
+    },
+    {
+      "id": "behoefteanalyse-uitwerken",
+      "intent": "informational",
+      "target": "article:behoefteanalyse",
+      "keywords": [
+        "behoefteanalyse maken",
+        "behoefteanalyse voorbeeld",
+        "behoeftebepaling",
+        "functionele behoefte",
+        "behoeftematrix"
       ]
     }
   ]

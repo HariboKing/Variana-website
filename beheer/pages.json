@@ -298,5 +298,11 @@
     "description": "Maak een probleemanalyse in zes stappen. Met probleemboom, 5 Why’s, Ishikawa-diagram, oorzaak-gevolgregister, praktijkvoorbeeld en invulformats.",
     "body_file": "paginas/kennis-probleemanalyse.html",
     "url": "/kennisbank/concept-en-productontwikkeling/probleemanalyse/"
+  },
+  "kennis-behoefteanalyse.html": {
+    "title": "Behoefteanalyse maken: stappenplan, voorbeeld en matrix | Variana",
+    "description": "Maak een behoefteanalyse in zes stappen. Van probleem naar functionele behoefte, met meetindicatoren, prioriteitsindex, voorbeeld en invulmatrix.",
+    "body_file": "paginas/kennis-behoefteanalyse.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/behoefteanalyse/"
   }
 }
