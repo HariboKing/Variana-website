@@ -172,5 +172,11 @@
     "description": "Leer marktonderzoek met AI uitvoeren, bronnen controleren en aannames in de praktijk valideren. Met zes voorbeeldprompts en een controleprotocol.",
     "body_file": "paginas/kennis-marktonderzoek-met-ai.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-met-ai/"
+  },
+  "kennis-concurrentieanalyse.html": {
+    "title": "Concurrentieanalyse maken: stappenplan, matrix en voorbeeld | Variana",
+    "description": "Leer een concurrentieanalyse maken in zes stappen. Met directe concurrenten, substituten, een praktijkvoorbeeld, concurrentiematrix en invulstructuur.",
+    "body_file": "paginas/kennis-concurrentieanalyse.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/concurrentieanalyse/"
   }
 }

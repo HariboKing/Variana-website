@@ -160,7 +160,8 @@
         "ondernemingsplan-met-chatgpt",
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
-        "marktonderzoek-met-ai"
+        "marktonderzoek-met-ai",
+        "concurrentieanalyse"
       ],
       "services": [
         "adviesrapport"
@@ -219,7 +220,8 @@
         "ondernemingsplan-met-chatgpt",
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
-        "marktanalyse"
+        "marktanalyse",
+        "concurrentieanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -291,7 +293,8 @@
         "ondernemingsplan-voorbeeld",
         "rapport-beoordelen",
         "marktanalyse",
-        "marktonderzoek-met-ai"
+        "marktonderzoek-met-ai",
+        "concurrentieanalyse"
       ],
       "services": [
         "analyse"
@@ -309,7 +312,8 @@
         "analyse-voorbereiden",
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-beoordelen",
-        "marktonderzoek-met-ai"
+        "marktonderzoek-met-ai",
+        "concurrentieanalyse"
       ],
       "services": [
         "analyse"
@@ -327,7 +331,26 @@
         "marktanalyse",
         "rapport-beoordelen",
         "ondernemingsplan-maken-met-ai",
-        "ondernemingsplan-met-chatgpt"
+        "ondernemingsplan-met-chatgpt",
+        "concurrentieanalyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "concurrentieanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-concurrentieanalyse.html",
+      "label": "Concurrentieanalyse maken: stappenplan, matrix en voorbeeld",
+      "summary": "Maak een concurrentieanalyse in zes stappen, vergelijk alternatieven met een concurrentiematrix en toets je onderscheidend vermogen met een praktijkvoorbeeld.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "marktonderzoek-met-ai",
+        "ondernemingsplan-voorbeeld",
+        "rapport-beoordelen"
       ],
       "services": [
         "analyse"
@@ -389,14 +412,6 @@
       "status": "planned",
       "label": "SWOT-analyse",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/swot-analyse/",
-      "service": "analyse"
-    },
-    {
-      "id": "concurrentieanalyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Concurrentieanalyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/concurrentieanalyse/",
       "service": "analyse"
     },
     {
