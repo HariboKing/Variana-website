@@ -252,7 +252,8 @@
         "financieel-plan",
         "implementatieplan",
         "diensten-vergelijken",
-        "functionele-oplossing"
+        "functionele-oplossing",
+        "minimum-viable-product"
       ],
       "services": [
         "bedrijfsplan"
@@ -372,7 +373,8 @@
         "strategisch-plan",
         "marketingplan",
         "diensten-vergelijken",
-        "klantonderzoek"
+        "klantonderzoek",
+        "minimum-viable-product"
       ],
       "services": [
         "analyse"
@@ -655,7 +657,8 @@
         "functionele-oplossing",
         "programma-van-eisen",
         "productontwikkeling",
-        "productrealisatie"
+        "productrealisatie",
+        "minimum-viable-product"
       ],
       "services": [
         "bedrijfsplan"
@@ -782,7 +785,8 @@
         "adviesrapport",
         "diensten-vergelijken",
         "interne-analyse",
-        "productrealisatie"
+        "productrealisatie",
+        "minimum-viable-product"
       ],
       "services": [
         "bedrijfsplan"
@@ -900,7 +904,8 @@
         "behoefteanalyse",
         "klantonderzoek",
         "functionele-oplossing",
-        "programma-van-eisen"
+        "programma-van-eisen",
+        "minimum-viable-product"
       ],
       "services": [
         "adviesrapport"
@@ -950,7 +955,8 @@
         "klantonderzoek",
         "functionele-oplossing",
         "programma-van-eisen",
-        "productontwikkeling"
+        "productontwikkeling",
+        "minimum-viable-product"
       ],
       "services": [
         "bedrijfsplan"
@@ -996,7 +1002,8 @@
         "kosten-marktonderzoek",
         "functionele-oplossing",
         "programma-van-eisen",
-        "productontwikkeling"
+        "productontwikkeling",
+        "minimum-viable-product"
       ],
       "services": [
         "analyse"
@@ -1043,7 +1050,8 @@
         "organisatieblauwdruk",
         "haalbaarheidsonderzoek",
         "productontwikkeling",
-        "productrealisatie"
+        "productrealisatie",
+        "minimum-viable-product"
       ],
       "services": [
         "bedrijfsplan"
@@ -1067,7 +1075,8 @@
         "customer-journey",
         "haalbaarheidsonderzoek",
         "concurrentieanalyse",
-        "productrealisatie"
+        "productrealisatie",
+        "minimum-viable-product"
       ],
       "services": [
         "bedrijfsplan"
@@ -1089,7 +1098,31 @@
         "implementatieplan",
         "organisatieblauwdruk",
         "businesscase",
-        "financieel-plan"
+        "financieel-plan",
+        "minimum-viable-product"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "minimum-viable-product",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-minimum-viable-product.html",
+      "label": "Minimum Viable Product ontwikkelen: experimenten en besliscriteria",
+      "summary": "Ontwikkel een MVP in zes stappen, met experimentkeuze, toetsbare hypothesen, een proefbegroting, drie beslisscenario’s en invulbare experiment- en resultaatkaarten.",
+      "related": [
+        "productontwikkeling",
+        "productrealisatie",
+        "programma-van-eisen",
+        "klantonderzoek",
+        "haalbaarheidsonderzoek",
+        "ondernemingsplan-voorbeeld",
+        "financieel-plan",
+        "marktanalyse",
+        "behoefteanalyse",
+        "value-proposition-canvas"
       ],
       "services": [
         "bedrijfsplan"
@@ -1383,6 +1416,18 @@
         "realisatieonderzoek",
         "realisatiemodel",
         "realisatieregister"
+      ]
+    },
+    {
+      "id": "minimum-viable-product-uitwerken",
+      "intent": "informational",
+      "target": "article:minimum-viable-product",
+      "keywords": [
+        "minimum viable product",
+        "MVP betekenis",
+        "MVP ontwikkelen",
+        "minimum viable product voorbeeld",
+        "MVP stappenplan"
       ]
     }
   ]

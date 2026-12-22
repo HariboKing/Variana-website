@@ -340,5 +340,11 @@
     "description": "Vertaal je productontwerp naar uitvoerbare vakmethoden en processen. Met realisatieonderzoek in zes stappen, bewijsstatus, toetsregister en invulformats.",
     "body_file": "paginas/kennis-productrealisatie.html",
     "url": "/kennisbank/concept-en-productontwikkeling/productrealisatie/"
+  },
+  "kennis-minimum-viable-product.html": {
+    "title": "Minimum Viable Product ontwikkelen: experimenten en besliscriteria | Variana",
+    "description": "Wat is een Minimum Viable Product? Leer een MVP ontwikkelen, test klantgedrag met duidelijke criteria en gebruik een praktisch voorbeeld en invulbare experimentkaart.",
+    "body_file": "paginas/kennis-minimum-viable-product.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/minimum-viable-product/"
   }
 }
