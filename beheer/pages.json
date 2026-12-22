@@ -196,5 +196,11 @@
     "description": "Maak een stakeholderanalyse in zes stappen. Breng belangen, invloed en afhankelijkheden in kaart met een uitgewerkt voorbeeld, matrices en registers.",
     "body_file": "paginas/kennis-stakeholderanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/stakeholderanalyse/"
+  },
+  "kennis-destep-en-pestel-analyse.html": {
+    "title": "DESTEP- en PESTEL-analyse: zes factoren en voorbeeld | Variana",
+    "description": "Leer een DESTEP- of PESTEL-analyse maken. Met de zes factoren, een vergelijking van beide modellen, een praktijkvoorbeeld, scenario’s en invulstructuur.",
+    "body_file": "paginas/kennis-destep-en-pestel-analyse.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/destep-en-pestel-analyse/"
   }
 }

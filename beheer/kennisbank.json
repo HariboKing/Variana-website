@@ -300,7 +300,8 @@
         "concurrentieanalyse",
         "omgevingsanalyse",
         "swot-analyse",
-        "stakeholderanalyse"
+        "stakeholderanalyse",
+        "destep-en-pestel-analyse"
       ],
       "services": [
         "analyse"
@@ -322,7 +323,8 @@
         "concurrentieanalyse",
         "omgevingsanalyse",
         "swot-analyse",
-        "stakeholderanalyse"
+        "stakeholderanalyse",
+        "destep-en-pestel-analyse"
       ],
       "services": [
         "analyse"
@@ -363,7 +365,8 @@
         "rapport-beoordelen",
         "omgevingsanalyse",
         "swot-analyse",
-        "stakeholderanalyse"
+        "stakeholderanalyse",
+        "destep-en-pestel-analyse"
       ],
       "services": [
         "analyse"
@@ -383,7 +386,8 @@
         "marktonderzoek-met-ai",
         "ondernemingsplan-voorbeeld",
         "swot-analyse",
-        "stakeholderanalyse"
+        "stakeholderanalyse",
+        "destep-en-pestel-analyse"
       ],
       "services": [
         "analyse"
@@ -402,7 +406,8 @@
         "concurrentieanalyse",
         "omgevingsanalyse",
         "ondernemingsplan-voorbeeld",
-        "stakeholderanalyse"
+        "stakeholderanalyse",
+        "destep-en-pestel-analyse"
       ],
       "services": [
         "analyse"
@@ -421,7 +426,27 @@
         "concurrentieanalyse",
         "omgevingsanalyse",
         "swot-analyse",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "destep-en-pestel-analyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "destep-en-pestel-analyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-destep-en-pestel-analyse.html",
+      "label": "DESTEP- en PESTEL-analyse: zes factoren met een praktijkvoorbeeld",
+      "summary": "Onderzoek de macro-omgeving met DESTEP of PESTEL, vertaal zes externe factoren naar bedrijfsbeslissingen en toets de financiële gevolgen.",
+      "related": [
+        "omgevingsanalyse",
+        "marktonderzoek-doen",
+        "swot-analyse",
+        "marktanalyse",
+        "stakeholderanalyse",
+        "concurrentieanalyse"
       ],
       "services": [
         "analyse"
@@ -476,14 +501,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "destep-en-pestel-analyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "DESTEP- en PESTEL-analyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/destep-en-pestel-analyse/",
-      "service": "analyse"
     },
     {
       "id": "doelgroepanalyse",
