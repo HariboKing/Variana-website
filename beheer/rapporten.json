@@ -6,7 +6,25 @@
       "description": "Een analyse van concurrenten, alternatieven en aandachtspunten rond een kartonnen verpakking voor droog kattenvoer.",
       "file": "assets/downloads/concurrentieanalyse-kattenvoerverpakking.pdf",
       "filename": "Concurrentieanalyse_kattenvoerverpakking.pdf",
-      "pages": 15
+      "pages": 15,
+      "asOf": "15 oktober 2026",
+      "highlights": [
+        {
+          "title": "Een doosvorm is al op de markt.",
+          "text": "Het rapport vindt kartonnen kattenvoerdozen bij Felix en Whiskas. De doosvorm alleen onderscheidt het concept dus niet.",
+          "page": 1
+        },
+        {
+          "title": "Alternatieven doen meer dan verpakken.",
+          "text": "De vergelijking omvat ook hersluitbare zakken, doseersystemen en herbruikbare voercontainers.",
+          "page": 1
+        },
+        {
+          "title": "De combinatie moet zich nog bewijzen.",
+          "text": "Voordelen in sluiten, doseren en productbescherming vragen technische en praktische toetsing.",
+          "page": 1
+        }
+      ]
     },
     {
       "id": "omgevingsanalyse",
@@ -14,7 +32,25 @@
       "description": "Externe ontwikkelingen en randvoorwaarden rond kattenvoerverpakking, met bevindingen, bronverwijzingen en onzekerheden.",
       "file": "assets/downloads/omgevingsanalyse-kattenvoerverpakking.pdf",
       "filename": "Omgevingsanalyse_kattenvoerverpakking.pdf",
-      "pages": 11
+      "pages": 11,
+      "asOf": "15 oktober 2026",
+      "highlights": [
+        {
+          "title": "Kanaalkeuze raakt de uitvoering.",
+          "text": "Het rapport verbindt kanaalkeuze aan schapmaat, logistiek, volumes en prijsdruk.",
+          "page": 2
+        },
+        {
+          "title": "Materiaaltarief is niet de totale kostprijs.",
+          "text": "Ook massa, proceskosten en productverlies tellen mee; de kostprijs is nog niet vastgesteld.",
+          "page": 2
+        },
+        {
+          "title": "Productie vraagt een praktijktest.",
+          "text": "Of bestaande vullijnen geschikt zijn, moet met het concept en een lijnproef worden onderzocht.",
+          "page": 2
+        }
+      ]
     }
   ]
 }

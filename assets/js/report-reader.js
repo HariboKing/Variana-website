@@ -10,14 +10,21 @@
     const meta = root.querySelector('[data-report-meta]');
     const open = root.querySelector('[data-report-open]');
     const download = root.querySelector('[data-report-download]');
+    const keypoints = root.querySelector('[data-report-keypoints]');
+    const highlightList = root.querySelector('[data-report-highlights]');
+    const asOf = root.querySelector('[data-report-as-of]');
     const reports = new Map(sources.map(source => {
       const file = source.querySelector('[data-report-source-open]');
       const downloadLink = source.querySelector('[data-report-source-download]');
+      let highlights = [];
+      try { highlights = JSON.parse(source.dataset.reportHighlights || '[]'); } catch (_) { /* Optional metadata can be absent on older pages. */ }
       return [source.dataset.reportSource, {
         label: source.dataset.reportLabel,
         description: source.dataset.reportDescription,
         pages: source.dataset.reportPages,
         size: source.dataset.reportSize,
+        asOf: source.dataset.reportAsOf || '',
+        highlights: Array.isArray(highlights) ? highlights : [],
         url: file.href,
         filename: downloadLink.getAttribute('download')
       }];
@@ -36,6 +43,25 @@
       panel.setAttribute('aria-labelledby', button.id);
       title.textContent = report.label;
       description.textContent = report.description;
+      if (keypoints && highlightList) {
+        const items = report.highlights.map(point => {
+          const item = document.createElement('li');
+          const heading = document.createElement('strong');
+          const text = document.createElement('span');
+          const page = document.createElement('small');
+          heading.textContent = point.title;
+          text.textContent = point.text;
+          page.textContent = `p. ${point.page}`;
+          item.append(heading, text, page);
+          return item;
+        });
+        highlightList.replaceChildren(...items);
+        keypoints.hidden = items.length === 0;
+      }
+      if (asOf) {
+        asOf.textContent = `Peildatum: ${report.asOf}`;
+        asOf.hidden = !report.asOf;
+      }
       meta.textContent = `${report.label} · PDF · ${report.pages} pagina’s · ${report.size}`;
       open.href = report.url;
       open.setAttribute('aria-label', `Open de ${report.label.toLocaleLowerCase('nl-NL')} in een apart venster`);

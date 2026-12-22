@@ -106,6 +106,10 @@ for filename, page in pages.items():
     body_class = 'home' if filename == 'index.html' else ('inner-page article-page' if filename.startswith('kennis-') else 'inner-page')
     if filename in ['blauwdruk.html','specialistische-modules.html','strategie.html','analytische-verdieping.html','organisatieontwikkeling.html','marketing.html','evaluatie.html','samenhang.html','plan-van-aanpak.html']:
         body_class += ' system-detail-page'
+    if filename in ('index.html', 'software.html'):
+        body_class += ' editorial-page'
+    if filename == 'software.html':
+        body_class += ' software-page'
     extra_scripts=''
     if '<!-- RESEARCH_EXPLORER -->' in source_body:
         research_css_version=hashlib.sha256((SITE/'assets/css/research.css').read_bytes()).hexdigest()[:12]
@@ -143,7 +147,11 @@ for filename, page in pages.items():
     if filename in hero_images:
         hero_css_version=hashlib.sha256((SITE/'assets/css/section-heroes.css').read_bytes()).hexdigest()[:12]
         hero_image=hero_images[filename]
-        extra_scripts+=f'<link rel="preload" as="image" href="assets/images/{hero_image}" type="image/webp"><link rel="stylesheet" href="assets/css/section-heroes.css?v={hero_css_version}">'
+        if filename == 'software.html':
+            extra_scripts += '<link rel="preload" as="image" href="assets/images/software/blauwdruk-concept-nl.png" type="image/png" fetchpriority="high">'
+        else:
+            extra_scripts += f'<link rel="preload" as="image" href="assets/images/{hero_image}" type="image/webp">'
+        extra_scripts += f'<link rel="stylesheet" href="assets/css/section-heroes.css?v={hero_css_version}">'
     if any(marker in source_body for marker in ['<!-- REPORT_READER -->','<!-- APPLICATION_MATCHER -->','<!-- SYSTEM_EXPLORER -->']) or any(marker in body for marker in ['id="contact-form"','data-image-zoom','<details','<video','<iframe']):
         pearl_css_version=hashlib.sha256((SITE/'assets/css/interactive-pearl.css').read_bytes()).hexdigest()[:12]
         extra_scripts+=f'<link rel="stylesheet" href="assets/css/interactive-pearl.css?v={pearl_css_version}">'
@@ -161,6 +169,9 @@ for filename, page in pages.items():
     canonical_path = url_map[filename]
     content = content.replace('<script src="assets/js/privacy.js', f'<script src="assets/js/metrics.js?v={metrics_js_version}" defer></script><script src="assets/js/privacy.js', 1)
     content = content.replace('</head>', seo_head(filename, page['title'], page['description'], canonical_path) + '</head>', 1)
+    if filename in ('index.html', 'software.html'):
+        editorial_version = hashlib.sha256((SITE/'assets/css/editorial.css').read_bytes()).hexdigest()[:12]
+        content = content.replace('</head>', f'<link rel="stylesheet" href="assets/css/editorial.css?v={editorial_version}">' + '</head>', 1)
     # Root HTML files remain valid offline and normalize old web addresses.
     legacy = render_clean_page(content,canonical_path,'',url_map,url_helper_version,legacy=True)
     (SITE/filename).write_text(legacy,encoding='utf-8')

@@ -1,0 +1,124 @@
+/* Focused presentation for Home and Software. The existing site palette stays intact. */
+.editorial-page { --section-space: clamp(52px, 5.5vw, 82px); }
+.editorial-page h2 { font-size: clamp(29px, 2.8vw, 39px); line-height: 1.22; letter-spacing: -.025em; }
+.editorial-page .section-heading { margin-bottom: 30px; }
+.editorial-page .section-kicker { margin-bottom: 12px; color: var(--teal-bright); font-size: 16px; font-weight: 600; }
+.editorial-page .product-frame { border-radius: 6px; }
+.editorial-page .product-frame-bar { font-family: var(--font); font-size: 15px; letter-spacing: normal; }
+.editorial-page .product-caption { font-size: 15px; }
+
+.home .cinematic-hero { min-height: 0; background-position: 70% 48%; }
+.home .cinematic-hero-inner { padding-block: clamp(48px, 5vw, 68px); }
+.home .cinematic-hero .hero-copy { max-width: 760px; }
+.home .cinematic-hero h1 { max-width: 21ch; font-size: clamp(40px, 4.2vw, 58px); line-height: 1.12; letter-spacing: -.035em; margin-bottom: 22px; }
+.home .cinematic-hero .hero-description { max-width: 570px; font-size: 18px; line-height: 1.7; margin-bottom: 25px; }
+.home .cinematic-hero::before { background: linear-gradient(0deg, #081322 0%, #08132212 42%), linear-gradient(90deg, #06101af5 0%, #06101ad9 32%, #06101a85 55%, #06101a26 80%); }
+.home .home-client-proof { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 30px; padding-block: 25px; text-align: left; border-bottom: 1px solid var(--line); }
+.home-client-proof .client-proof-title { color: #b7c8d5; font-size: 15px; line-height: 1.6; }
+.home-client-proof .client-logos { justify-content: flex-start; align-items: center; gap: 40px; }
+.home-client-proof .client-logo { width: 170px; height: 66px; padding: 8px; }
+.home-client-proof .client-logo img { max-height: 47px; }
+.home #diensten { padding-top: 52px; }
+.home #diensten .card { padding: 27px 28px; }
+.home #diensten .card p { font-size: 16px; line-height: 1.75; }
+.home #diensten .card .text-link { margin-top: 8px; }
+.home .home-report-reader { padding-top: 42px; }
+.home .report-reader-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; max-width: none; align-items: start; }
+.home .report-reader-intro h2 { max-width: 18ch; margin: 0; }
+.home .report-reader-intro > p { margin: 0; font-size: 17px; line-height: 1.8; }
+.home .report-keypoints { margin: 26px 0; padding-top: 20px; border-top: 1px solid #9aafb8; }
+.home .report-keypoints-title { color: #284b58; margin-bottom: 16px; font-size: 14px; font-weight: 600; }
+.home .report-keypoints-heading { display: flex; justify-content: space-between; gap: 12px 25px; flex-wrap: wrap; }
+.home .report-keypoints-date { color: #506873; font-size: 13px; margin-bottom: 16px; }
+.home .report-keypoints ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; list-style: none; margin: 0; padding: 0; }
+.home .report-keypoints li { min-width: 0; margin: 0; padding-left: 17px; border-left: 2px solid #819fa7; }
+.home .report-keypoints strong { display: block; color: #18313e; font-size: 17px; line-height: 1.4; margin-bottom: 9px; }
+.home .report-keypoints span { display: block; color: #3b5662; font-size: 15px; line-height: 1.65; }
+.home .report-keypoints small { display: block; color: #506873; font-size: 13px; margin-top: 8px; }
+.home .assignment-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: baseline; }
+.home .assignment-intro p { margin: 0; font-size: 17px; }
+.home .home-assignment-list > li { grid-template-columns: minmax(150px, .75fr) minmax(0, 1.05fr) minmax(0, 1.2fr); gap: 28px; align-items: start; padding: 27px 0; }
+.home .assignment-deliverable { color: var(--teal-bright); font-size: 15px; line-height: 1.65; }
+.home .home-assignment-list h3 { margin: 0; font-size: 21px; line-height: 1.4; letter-spacing: -.015em; }
+.home .home-assignment-list p { font-size: 16px; line-height: 1.75; }
+.home .desktop-presentation-grid { gap: 28px; }
+.home .desktop-presentation-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; max-width: none; }
+.home .desktop-presentation-copy h2 { margin: 0; max-width: 20ch; }
+.home .desktop-presentation-copy > div > p:not(.section-kicker):not(.product-note) { font-size: 18px; line-height: 1.8; }
+.home .home-contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; border-top: 1px solid var(--line); }
+.home-contact h2 { max-width: 23ch; margin-bottom: 16px; }
+.home-contact p { margin: 0; }
+.home-contact .button-row { margin: 0; }
+
+.software-page .software-hero.page-intro { min-height: 0; padding-block: clamp(44px, 5vw, 66px); }
+.software-page .software-hero::before { height: auto; inset: 0; opacity: .14; background-image: linear-gradient(90deg, #08132200, #081322 73%), url('../images/variana-desktop-achtergrond.webp'); background-position: left center; background-size: cover; }
+.software-page .software-hero::after { background: linear-gradient(0deg, var(--bg), #08132200 60%); }
+.software-page .software-product-intro { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.software-page .software-hero .section-hero-copy { grid-column: 2; grid-row: 1; width: auto; max-width: none; margin: 0; }
+.software-page .software-hero .section-hero-copy h1 { font-size: clamp(35px, 3.2vw, 47px); line-height: 1.17; letter-spacing: -.03em; margin: 20px 0; }
+.software-page .software-hero .section-hero-copy .lead { font-size: 18px; line-height: 1.7; }
+.software-page .software-hero .software-preview-scope { font-size: 15px; line-height: 1.75; color: #afc1d0; margin-bottom: 20px; }
+.software-page .software-hero .actions { margin-top: 24px; gap: 12px; align-items: start; }
+.software-page .software-hero-screen { grid-column: 1; grid-row: 1; width: 100%; }
+.software-page .software-hero-screen .zoom-image { display: block; }
+.software-page .software-hero-screen .zoom-image > span { display: block; padding: 11px 16px; font-weight: 600; }
+.software-page .demo-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; }
+.software-page .demo-intro h2 { max-width: 20ch; }
+.software-page .demo-intro p { font-size: 17px; }
+.software-page #demo-caption { font-size: 15px; }
+.software-page .software-feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin: 28px 0 36px; }
+.software-page .software-feature-list > li { border-bottom: 0; border-top: 1px solid var(--line); padding-top: 20px; margin: 0; }
+.software-page .software-feature-list h3 { font-size: 21px; }
+.software-page .software-feature-list p { font-size: 16px; }
+.software-page #lokaal .software-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; }
+.software-page .software-availability .cta-panel { padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding-top: 42px; }
+
+@media (max-width: 1050px) {
+ .home-client-proof .client-logos { gap: 20px; }
+ .home-client-proof .client-logo { width: 145px; }
+ .software-page .software-product-intro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; }
+ .software-page .software-hero .actions { flex-direction: column; }
+ .home .home-contact { grid-template-columns: 1fr; gap: 26px; }
+}
+@media (max-width: 800px) {
+ .home .home-client-proof { grid-template-columns: 1fr; gap: 12px; padding-block: 24px; }
+ .home-client-proof .client-logos { justify-content: space-between; gap: 18px; }
+ .home-client-proof .client-logo { width: min(27%, 170px); height: 54px; }
+ .home .report-reader-intro, .home .assignment-intro, .home .desktop-presentation-copy { grid-template-columns: 1fr; gap: 18px; }
+ .home .report-reader-intro h2, .home .desktop-presentation-copy h2 { max-width: 24ch; }
+ .home .home-assignment-list > li { grid-template-columns: 140px minmax(0, 1fr); gap: 10px 24px; }
+ .home .home-assignment-list p { grid-column: 2; }
+ .software-page .software-product-intro { display: flex; flex-direction: column; gap: 28px; align-items: stretch; }
+ .software-page .software-hero .section-hero-copy { max-width: 680px; }
+ .software-page .software-hero .actions { flex-direction: row; }
+ .software-page .software-hero-screen { width: 100%; }
+ .software-page .demo-intro, .software-page #lokaal .software-split { grid-template-columns: 1fr; gap: 20px; }
+ .software-page .software-feature-list { gap: 20px; }
+}
+@media (max-width: 600px) {
+ .editorial-page { --section-space: 48px; }
+ .home .cinematic-hero-inner { padding-block: 40px 45px; }
+ .home .cinematic-hero h1 { font-size: clamp(34px, 8.6vw, 43px); max-width: 19ch; }
+ .home .cinematic-hero .hero-description { max-width: none; font-size: 17px; line-height: 1.7; margin-bottom: 23px; }
+ .home .cinematic-hero .button { width: auto; min-height: 48px; }
+ .home .cinematic-hero .button.secondary { min-height: 42px; padding-left: 0; padding-right: 0; border-color: transparent; background: transparent; }
+ .home .cinematic-hero .button-row { align-items: start; flex-direction: column; gap: 5px; }
+ .home .cinematic-hero::before { background: linear-gradient(0deg, #081322 0%, #08132255 50%), linear-gradient(90deg, #06101af2 0%, #06101abf 68%, #06101a8c); }
+ .home .home-client-proof { padding-block: 21px; }
+ .home-client-proof .client-logos { gap: 10px; }
+ .home-client-proof .client-logo { width: 29%; padding: 3px; height: 45px; }
+ .home-client-proof .client-logo img { max-height: 34px; }
+ .home #diensten { padding-top: 40px; }
+ .home .report-keypoints ul { grid-template-columns: 1fr; gap: 18px; }
+ .home .report-keypoints li { padding-left: 14px; }
+ .home .home-assignment-list > li { grid-template-columns: 1fr; gap: 7px; padding-block: 23px; }
+ .home .home-assignment-list p { grid-column: auto; }
+ .home .home-assignment-list h3 { font-size: 22px; }
+ .home-contact .button-row { align-items: start; }
+ .software-page .software-hero.page-intro { padding-top: 34px; padding-bottom: 44px; }
+ .software-page .software-hero .section-hero-copy h1 { font-size: 36px; }
+ .software-page .software-hero .section-hero-copy .lead { font-size: 17px; }
+ .software-page .software-hero .actions { flex-direction: column; }
+ .software-page .software-hero .actions .button { width: auto; }
+ .software-page .software-feature-list { grid-template-columns: 1fr; gap: 0; }
+}
