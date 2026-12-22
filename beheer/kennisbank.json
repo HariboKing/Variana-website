@@ -223,7 +223,8 @@
         "marktanalyse",
         "concurrentieanalyse",
         "omgevingsanalyse",
-        "swot-analyse"
+        "swot-analyse",
+        "stakeholderanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -298,7 +299,8 @@
         "marktonderzoek-met-ai",
         "concurrentieanalyse",
         "omgevingsanalyse",
-        "swot-analyse"
+        "swot-analyse",
+        "stakeholderanalyse"
       ],
       "services": [
         "analyse"
@@ -319,7 +321,8 @@
         "marktonderzoek-met-ai",
         "concurrentieanalyse",
         "omgevingsanalyse",
-        "swot-analyse"
+        "swot-analyse",
+        "stakeholderanalyse"
       ],
       "services": [
         "analyse"
@@ -359,7 +362,8 @@
         "ondernemingsplan-voorbeeld",
         "rapport-beoordelen",
         "omgevingsanalyse",
-        "swot-analyse"
+        "swot-analyse",
+        "stakeholderanalyse"
       ],
       "services": [
         "analyse"
@@ -378,7 +382,8 @@
         "concurrentieanalyse",
         "marktonderzoek-met-ai",
         "ondernemingsplan-voorbeeld",
-        "swot-analyse"
+        "swot-analyse",
+        "stakeholderanalyse"
       ],
       "services": [
         "analyse"
@@ -396,6 +401,26 @@
         "marktanalyse",
         "concurrentieanalyse",
         "omgevingsanalyse",
+        "ondernemingsplan-voorbeeld",
+        "stakeholderanalyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "stakeholderanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-stakeholderanalyse.html",
+      "label": "Stakeholderanalyse maken: belangen, invloed en afhankelijkheden",
+      "summary": "Maak een stakeholderanalyse in zes stappen met een actorregister, stakeholdermatrix, relatiematrix, concrete acties en een herbruikbare invulstructuur.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "concurrentieanalyse",
+        "omgevingsanalyse",
+        "swot-analyse",
         "ondernemingsplan-voorbeeld"
       ],
       "services": [
@@ -451,14 +476,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "stakeholderanalyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Stakeholderanalyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/stakeholderanalyse/",
-      "service": "analyse"
     },
     {
       "id": "destep-en-pestel-analyse",

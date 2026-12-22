@@ -190,5 +190,11 @@
     "description": "Maak een SWOT-analyse in zes stappen. Met een uitgewerkt SWOT-voorbeeld, confrontatiematrix, financiële scenario’s en een invulstructuur.",
     "body_file": "paginas/kennis-swot-analyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/swot-analyse/"
+  },
+  "kennis-stakeholderanalyse.html": {
+    "title": "Stakeholderanalyse maken: stappenplan, matrix en voorbeeld | Variana",
+    "description": "Maak een stakeholderanalyse in zes stappen. Breng belangen, invloed en afhankelijkheden in kaart met een uitgewerkt voorbeeld, matrices en registers.",
+    "body_file": "paginas/kennis-stakeholderanalyse.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/stakeholderanalyse/"
   }
 }
