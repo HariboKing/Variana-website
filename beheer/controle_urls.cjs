@@ -90,10 +90,12 @@ function redirectTarget(documentPath, input) {
   let target;
   const location = { protocol: source.protocol, search: source.search, hash: source.hash,
     replace(value) { target = new URL(value, input).href; } };
-  vm.runInNewContext(script[1], { location });
+  vm.runInNewContext(script[1], { location: { ...location, href: input }, URL });
   return target;
 }
 const redirectCases = [
+  ['blog.html', 'https://variana.nl/blog.html?lang=en#onderwerpen', 'https://variana.nl/kennisbank/?lang=en&kb_migration=20261222#onderwerpen'],
+  ['blog/index.html', 'file:///C:/Variana%20voorbeeld/blog/index.html?lang=en', 'file:///C:/Variana%20voorbeeld/kennisbank.html?lang=en'],
   ['voorbeelden.html', 'https://variana.nl/voorbeelden.html', 'https://variana.nl/#voorbeeldrapport'],
   ['voorbeelden.html', 'https://variana.nl/voorbeelden.html?bron=oud#omgevingsanalyse', 'https://variana.nl/?bron=oud#omgevingsanalyse'],
   ['voorbeelden/index.html', 'https://variana.nl/voorbeelden/#concurrentieanalyse', 'https://variana.nl/#concurrentieanalyse'],

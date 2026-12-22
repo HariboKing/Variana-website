@@ -240,3 +240,9 @@ for legacy_file, target in [('toepassingen.html','/casus/'),('blog.html','/kenni
     folder=SITE/legacy_file[:-5]
     folder.mkdir(exist_ok=True)
     (folder/'index.html').write_text(redirect,encoding='utf-8')
+    if legacy_file == 'blog.html':
+        # A cache-cold destination prevents the historical reverse redirect
+        # (/kennisbank/ -> /blog/) from trapping returning visitors in a loop.
+        for path, offline in [(SITE/legacy_file, 'kennisbank.html'), (folder/'index.html', '../kennisbank.html')]:
+            script = "(()=>{const u=new URL('/kennisbank/',location.href);u.search=location.search;u.hash=location.hash;if(location.protocol==='file:'){location.replace("+json.dumps(offline)+"+location.search+location.hash);return;}u.searchParams.set('kb_migration','20261222');location.replace(u.href);})();"
+            path.write_text(redirect.replace('location.replace('+json.dumps(target)+'+location.search+location.hash)',script),encoding='utf-8')

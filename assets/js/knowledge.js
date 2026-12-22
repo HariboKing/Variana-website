@@ -1,6 +1,13 @@
 /* Search only published cards already present in the document. No requests or tracking. */
 (() => {
   'use strict';
+  // Retired knowledge URLs once redirected to /blog/. Remove the one-time
+  // migration marker after bypassing that older cached redirect document.
+  const address = new URL(location.href);
+  if (address.searchParams.has('kb_migration')) {
+    address.searchParams.delete('kb_migration');
+    history.replaceState(history.state, '', address.href);
+  }
   const navigation = document.querySelector('.knowledge-navigation');
   if (navigation && window.matchMedia('(max-width: 800px)').matches) navigation.open = false;
   const search = document.querySelector('#knowledge-search');
