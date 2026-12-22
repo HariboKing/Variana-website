@@ -148,5 +148,11 @@
     "description": "Maak een ondernemingsplan met ChatGPT met negen prompts, een vast uitgangspuntenregister, financiële rekenvoorbeelden en een controleprotocol.",
     "body_file": "paginas/kennis-ondernemingsplan-met-chatgpt.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-met-chatgpt/"
+  },
+  "kennis-ondernemingsplan-beoordelen.html": {
+    "title": "Ondernemingsplan beoordelen: checklist en scorekaart | Variana",
+    "description": "Beoordeel een ondernemingsplan op samenhang en haalbaarheid. Met acht criteria, financiële controles, een uitgewerkte scorekaart en checklist.",
+    "body_file": "paginas/kennis-ondernemingsplan-beoordelen.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-beoordelen/"
   }
 }

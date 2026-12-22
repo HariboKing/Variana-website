@@ -155,7 +155,8 @@
       "related": [
         "scenarios-vergelijken",
         "analyse-voorbereiden",
-        "ondernemingsplan-met-chatgpt"
+        "ondernemingsplan-met-chatgpt",
+        "ondernemingsplan-beoordelen"
       ],
       "services": [
         "adviesrapport"
@@ -173,7 +174,8 @@
         "scenarios-vergelijken",
         "ondernemingsplan-voorbeeld",
         "kosten-ondernemingsplan",
-        "ondernemingsplan-met-chatgpt"
+        "ondernemingsplan-met-chatgpt",
+        "ondernemingsplan-beoordelen"
       ],
       "services": [
         "bedrijfsplan"
@@ -208,7 +210,8 @@
         "ondernemingsplan-maken",
         "ondernemingsplan-maken-met-ai",
         "kosten-ondernemingsplan",
-        "ondernemingsplan-met-chatgpt"
+        "ondernemingsplan-met-chatgpt",
+        "ondernemingsplan-beoordelen"
       ],
       "services": [
         "bedrijfsplan"
@@ -241,6 +244,24 @@
         "ondernemingsplan-maken-met-ai",
         "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
+        "rapport-beoordelen",
+        "ondernemingsplan-beoordelen"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "ondernemingsplan-beoordelen",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "published",
+      "file": "kennis-ondernemingsplan-beoordelen.html",
+      "label": "Een ondernemingsplan beoordelen: checklist voor samenhang en haalbaarheid",
+      "summary": "Controleer de onderbouwing, markt, capaciteit, financiën en risico’s van een ondernemingsplan met een uitgewerkte scorekaart en invulbare checklist.",
+      "related": [
+        "ondernemingsplan-maken",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-met-chatgpt",
         "rapport-beoordelen"
       ],
       "services": [
@@ -287,14 +308,6 @@
       "status": "planned",
       "label": "Organisatieblauwdruk",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/organisatieblauwdruk/",
-      "service": "bedrijfsplan"
-    },
-    {
-      "id": "ondernemingsplan-beoordelen",
-      "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Ondernemingsplan beoordelen",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-beoordelen/",
       "service": "bedrijfsplan"
     },
     {
