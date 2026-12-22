@@ -154,5 +154,11 @@
     "description": "Beoordeel een ondernemingsplan op samenhang en haalbaarheid. Met acht criteria, financiële controles, een uitgewerkte scorekaart en checklist.",
     "body_file": "paginas/kennis-ondernemingsplan-beoordelen.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-beoordelen/"
+  },
+  "kennis-marktonderzoek-doen.html": {
+    "title": "Marktonderzoek doen: stappenplan en voorbeeld | Variana",
+    "description": "Leer marktonderzoek doen in zeven stappen. Met onderzoeksmethoden, vijf samenhangende analyses, een fictieve praktijkcasus en een invulstructuur.",
+    "body_file": "paginas/kennis-marktonderzoek-doen.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-doen/"
   }
 }

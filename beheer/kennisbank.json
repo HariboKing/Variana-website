@@ -123,7 +123,8 @@
       "summary": "Bereid je vraag en de benodigde informatie voor met de bestaande briefingchecklist.",
       "related": [
         "scenarios-vergelijken",
-        "rapport-beoordelen"
+        "rapport-beoordelen",
+        "marktonderzoek-doen"
       ],
       "services": [
         "analyse"
@@ -156,7 +157,8 @@
         "scenarios-vergelijken",
         "analyse-voorbereiden",
         "ondernemingsplan-met-chatgpt",
-        "ondernemingsplan-beoordelen"
+        "ondernemingsplan-beoordelen",
+        "marktonderzoek-doen"
       ],
       "services": [
         "adviesrapport"
@@ -175,7 +177,8 @@
         "ondernemingsplan-voorbeeld",
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
-        "ondernemingsplan-beoordelen"
+        "ondernemingsplan-beoordelen",
+        "marktonderzoek-doen"
       ],
       "services": [
         "bedrijfsplan"
@@ -211,7 +214,8 @@
         "ondernemingsplan-maken-met-ai",
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
-        "ondernemingsplan-beoordelen"
+        "ondernemingsplan-beoordelen",
+        "marktonderzoek-doen"
       ],
       "services": [
         "bedrijfsplan"
@@ -267,6 +271,23 @@
       "services": [
         "bedrijfsplan"
       ]
+    },
+    {
+      "id": "marktonderzoek-doen",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-marktonderzoek-doen.html",
+      "label": "Marktonderzoek doen: stappenplan voor bedrijven en nieuwe producten",
+      "summary": "Voer marktonderzoek uit in zeven stappen, met deskresearch, fieldresearch, vijf samenhangende analyses, praktijktests en een invulstructuur.",
+      "related": [
+        "analyse-voorbereiden",
+        "ondernemingsplan-maken",
+        "ondernemingsplan-voorbeeld",
+        "rapport-beoordelen"
+      ],
+      "services": [
+        "analyse"
+      ]
     }
   ],
   "planned": [
@@ -317,14 +338,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "marktonderzoek-doen",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Marktonderzoek doen",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-doen/",
-      "service": "analyse"
     },
     {
       "id": "marktanalyse",
@@ -599,7 +612,7 @@
     {
       "id": "onderzoek-uitvoeren",
       "intent": "informational",
-      "target": "planned:marktonderzoek-doen",
+      "target": "article:marktonderzoek-doen",
       "keywords": [
         "marktonderzoek uitvoeren",
         "marktonderzoek stappenplan"
