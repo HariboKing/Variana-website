@@ -62,3 +62,10 @@
  .knowledge-main > section + section { margin-top:36px; }
 }
 @media(max-width:520px) { .knowledge-topics { grid-template-columns:1fr; } .knowledge-topic-card { padding:20px; } }
+
+/* Business Model Canvas worksheet: preserve the nine-block layout at every screen width. */
+.knowledge-canvas { min-width:900px; table-layout:fixed; }
+.knowledge-canvas td { border:1px solid var(--line); background:var(--panel); }
+.knowledge-canvas td strong { display:block; color:var(--text); margin-bottom:6px; }
+.knowledge-canvas td span { display:block; }
+.knowledge-canvas td .knowledge-canvas-line { margin-top:8px; overflow:hidden; }

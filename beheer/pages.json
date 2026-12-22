@@ -250,5 +250,11 @@
     "description": "Maak een marketingplan in zeven stappen. Met doelgroepanalyse, positionering, marketingmix, marketingbudget, conversies, KPI’s en een invulstructuur.",
     "body_file": "paginas/kennis-marketingplan.html",
     "url": "/kennisbank/marketing-en-verkoop/marketingplan/"
+  },
+  "kennis-business-model-canvas.html": {
+    "title": "Business Model Canvas invullen: 9 bouwstenen en voorbeeld | Variana",
+    "description": "Vul het Business Model Canvas in met negen bouwstenen, een uitgewerkt voorbeeld, financiële scenario’s, toetscriteria en een Nederlandstalig invulcanvas.",
+    "body_file": "paginas/kennis-business-model-canvas.html",
+    "url": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/"
   }
 }

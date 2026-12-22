@@ -187,7 +187,8 @@
         "marktonderzoek-doen",
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken",
-        "strategisch-plan"
+        "strategisch-plan",
+        "business-model-canvas"
       ],
       "services": [
         "bedrijfsplan"
@@ -238,7 +239,8 @@
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
         "businesscase",
-        "marketingplan"
+        "marketingplan",
+        "business-model-canvas"
       ],
       "services": [
         "bedrijfsplan"
@@ -547,7 +549,8 @@
         "haalbaarheidsonderzoek",
         "businesscase",
         "strategisch-plan",
-        "marketingplan"
+        "marketingplan",
+        "business-model-canvas"
       ],
       "services": [
         "bedrijfsplan"
@@ -568,7 +571,8 @@
         "doelgroepanalyse",
         "marktonderzoek-doen",
         "haalbaarheidsonderzoek",
-        "businesscase"
+        "businesscase",
+        "business-model-canvas"
       ],
       "services": [
         "bedrijfsplan"
@@ -590,7 +594,8 @@
         "scenarios-vergelijken",
         "businesscase",
         "strategisch-plan",
-        "marketingplan"
+        "marketingplan",
+        "business-model-canvas"
       ],
       "services": [
         "bedrijfsplan"
@@ -610,7 +615,8 @@
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-beoordelen",
         "bedrijfsidee-uitwerken",
-        "strategisch-plan"
+        "strategisch-plan",
+        "business-model-canvas"
       ],
       "services": [
         "adviesrapport"
@@ -631,7 +637,8 @@
         "haalbaarheidsonderzoek",
         "ondernemingsplan-maken",
         "marktanalyse",
-        "marketingplan"
+        "marketingplan",
+        "business-model-canvas"
       ],
       "services": [
         "adviesrapport"
@@ -652,7 +659,29 @@
         "strategisch-plan",
         "ondernemingsplan-voorbeeld",
         "organisatieblauwdruk",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "business-model-canvas"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "business-model-canvas",
+      "category": "strategie-en-businessmodellen",
+      "status": "published",
+      "file": "kennis-business-model-canvas.html",
+      "label": "Business Model Canvas invullen: negen bouwstenen met voorbeeld",
+      "summary": "Vul de negen bouwstenen van het Business Model Canvas in, toets de samenhang met een uitgewerkt voorbeeld, bereken scenario’s en gebruik het herbruikbare canvas.",
+      "related": [
+        "strategisch-plan",
+        "businesscase",
+        "bedrijfsidee-uitwerken",
+        "haalbaarheidsonderzoek",
+        "ondernemingsplan-maken",
+        "ondernemingsplan-voorbeeld",
+        "marketingplan",
+        "organisatieblauwdruk"
       ],
       "services": [
         "adviesrapport"
@@ -747,14 +776,6 @@
       "label": "Klantonderzoek",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
-    },
-    {
-      "id": "business-model-canvas",
-      "category": "strategie-en-businessmodellen",
-      "status": "planned",
-      "label": "Business Model Canvas",
-      "proposedUrl": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/",
-      "service": "adviesrapport"
     },
     {
       "id": "implementatieplan",
