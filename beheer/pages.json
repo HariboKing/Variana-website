@@ -178,5 +178,11 @@
     "description": "Leer een concurrentieanalyse maken in zes stappen. Met directe concurrenten, substituten, een praktijkvoorbeeld, concurrentiematrix en invulstructuur.",
     "body_file": "paginas/kennis-concurrentieanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/concurrentieanalyse/"
+  },
+  "kennis-omgevingsanalyse.html": {
+    "title": "Omgevingsanalyse maken: DESTEP+, stappenplan en voorbeeld | Variana",
+    "description": "Maak een omgevingsanalyse in zes stappen met DESTEP+, broncontrole, praktijkvoorbeelden, financiële scenario’s en een invulstructuur.",
+    "body_file": "paginas/kennis-omgevingsanalyse.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/omgevingsanalyse/"
   }
 }

@@ -221,7 +221,8 @@
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
         "marktanalyse",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "omgevingsanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -294,7 +295,8 @@
         "rapport-beoordelen",
         "marktanalyse",
         "marktonderzoek-met-ai",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "omgevingsanalyse"
       ],
       "services": [
         "analyse"
@@ -313,7 +315,8 @@
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-beoordelen",
         "marktonderzoek-met-ai",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "omgevingsanalyse"
       ],
       "services": [
         "analyse"
@@ -332,7 +335,8 @@
         "rapport-beoordelen",
         "ondernemingsplan-maken-met-ai",
         "ondernemingsplan-met-chatgpt",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "omgevingsanalyse"
       ],
       "services": [
         "analyse"
@@ -350,7 +354,26 @@
         "marktanalyse",
         "marktonderzoek-met-ai",
         "ondernemingsplan-voorbeeld",
-        "rapport-beoordelen"
+        "rapport-beoordelen",
+        "omgevingsanalyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "omgevingsanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-omgevingsanalyse.html",
+      "label": "Omgevingsanalyse maken: externe ontwikkelingen vertalen naar keuzes",
+      "summary": "Onderzoek externe ontwikkelingen met DESTEP+, vertaal bevindingen naar productvoorwaarden en financiële scenario’s en leg vervolgacties vast.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "concurrentieanalyse",
+        "marktonderzoek-met-ai",
+        "ondernemingsplan-voorbeeld"
       ],
       "services": [
         "analyse"
@@ -420,14 +443,6 @@
       "status": "planned",
       "label": "Stakeholderanalyse",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/stakeholderanalyse/",
-      "service": "analyse"
-    },
-    {
-      "id": "omgevingsanalyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Omgevingsanalyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/omgevingsanalyse/",
       "service": "analyse"
     },
     {
