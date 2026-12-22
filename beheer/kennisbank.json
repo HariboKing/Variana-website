@@ -343,7 +343,8 @@
         "customer-journey",
         "probleemanalyse",
         "behoefteanalyse",
-        "klantonderzoek"
+        "klantonderzoek",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -375,7 +376,8 @@
         "diensten-vergelijken",
         "klantonderzoek",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -424,7 +426,8 @@
         "value-proposition-canvas",
         "interne-analyse",
         "productontwikkeling",
-        "productrealisatie"
+        "productrealisatie",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -471,7 +474,8 @@
         "doelgroepanalyse",
         "strategisch-plan",
         "interne-analyse",
-        "product-market-fit"
+        "product-market-fit",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -516,7 +520,8 @@
         "swot-analyse",
         "marktanalyse",
         "stakeholderanalyse",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -662,7 +667,8 @@
         "productontwikkeling",
         "productrealisatie",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "bedrijfsplan"
@@ -713,7 +719,8 @@
         "financieel-plan",
         "implementatieplan",
         "adviesrapport",
-        "interne-analyse"
+        "interne-analyse",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "adviesrapport"
@@ -791,7 +798,8 @@
         "interne-analyse",
         "productrealisatie",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "bedrijfsplan"
@@ -984,7 +992,8 @@
         "organisatieblauwdruk",
         "financieel-plan",
         "implementatieplan",
-        "analyse-voorbereiden"
+        "analyse-voorbereiden",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -1160,6 +1169,28 @@
       "services": [
         "bedrijfsplan"
       ]
+    },
+    {
+      "id": "vijfkrachtenmodel-porter",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-vijfkrachtenmodel-porter.html",
+      "label": "Vijfkrachtenmodel van Porter toepassen op jouw markt",
+      "summary": "Pas het vijfkrachtenmodel van Porter toe in zes stappen, met bewijsbeoordeling, financiële scenario’s en invulmatrices voor concurrentiedruk en strategische implicaties.",
+      "related": [
+        "concurrentieanalyse",
+        "marktanalyse",
+        "swot-analyse",
+        "destep-en-pestel-analyse",
+        "interne-analyse",
+        "strategisch-plan",
+        "financieel-plan",
+        "marktonderzoek-doen",
+        "haalbaarheidsonderzoek"
+      ],
+      "services": [
+        "analyse"
+      ]
     }
   ],
   "planned": [
@@ -1202,14 +1233,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "vijfkrachtenmodel-porter",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Vijfkrachtenmodel van Porter",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/vijfkrachtenmodel-porter/",
-      "service": "analyse"
     },
     {
       "id": "confrontatiematrix",
@@ -1474,6 +1497,19 @@
         "PMF",
         "product-market fit voorbeeld",
         "product-market fit toetsen"
+      ]
+    },
+    {
+      "id": "vijfkrachtenmodel-porter-toepassen",
+      "intent": "informational",
+      "target": "article:vijfkrachtenmodel-porter",
+      "keywords": [
+        "vijfkrachtenmodel van Porter",
+        "vijfkrachtenmodel Porter voorbeeld",
+        "Porter analyse",
+        "vijfkrachtenanalyse",
+        "Porter five forces",
+        "vijfkrachtenmodel invullen"
       ]
     }
   ]

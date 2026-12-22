@@ -352,5 +352,11 @@
     "description": "Wat is product-market fit en hoe meet je het? Toets betaalde vraag, klantbehoud en herhaalgedrag met voorbeelden, berekeningen en een invulbare validatiematrix.",
     "body_file": "paginas/kennis-product-market-fit.html",
     "url": "/kennisbank/concept-en-productontwikkeling/product-market-fit/"
+  },
+  "kennis-vijfkrachtenmodel-porter.html": {
+    "title": "Vijfkrachtenmodel van Porter toepassen op jouw markt | Variana",
+    "description": "Wat is het vijfkrachtenmodel van Porter? Onderzoek de concurrentiekrachten, beoordeel marktaantrekkelijkheid en vul de matrix in met een uitgewerkt voorbeeld.",
+    "body_file": "paginas/kennis-vijfkrachtenmodel-porter.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/vijfkrachtenmodel-porter/"
   }
 }
