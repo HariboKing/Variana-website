@@ -208,5 +208,11 @@
     "description": "Maak een doelgroepanalyse in zes stappen. Met probleem- en oplossingsdoelgroepen, marktsegmentatie, klantonderzoek, een matrix en invulstructuur.",
     "body_file": "paginas/kennis-doelgroepanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/doelgroepanalyse/"
+  },
+  "kennis-kosten-marktonderzoek.html": {
+    "title": "Wat kost marktonderzoek? Prijzen en kostenvoorbeeld | Variana",
+    "description": "Vergelijk de kosten van marktonderzoek, deskresearch, veldwerk en het Variana-analysepakket. Met prijsvoorbeelden, een berekening en offertechecklist.",
+    "body_file": "paginas/kennis-kosten-marktonderzoek.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/kosten-marktonderzoek/"
   }
 }

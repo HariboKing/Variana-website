@@ -241,7 +241,8 @@
       "related": [
         "ondernemingsplan-maken",
         "ondernemingsplan-maken-met-ai",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "kosten-marktonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -303,7 +304,8 @@
         "swot-analyse",
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "kosten-marktonderzoek"
       ],
       "services": [
         "analyse"
@@ -327,7 +329,8 @@
         "swot-analyse",
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "kosten-marktonderzoek"
       ],
       "services": [
         "analyse"
@@ -347,7 +350,8 @@
         "ondernemingsplan-maken-met-ai",
         "ondernemingsplan-met-chatgpt",
         "concurrentieanalyse",
-        "omgevingsanalyse"
+        "omgevingsanalyse",
+        "kosten-marktonderzoek"
       ],
       "services": [
         "analyse"
@@ -471,7 +475,26 @@
         "stakeholderanalyse",
         "concurrentieanalyse",
         "swot-analyse",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "kosten-marktonderzoek"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "kosten-marktonderzoek",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-kosten-marktonderzoek.html",
+      "label": "Wat kost marktonderzoek? Deskresearch, veldwerk en rapportage",
+      "summary": "Vergelijk prijzen van marktonderzoek, onderzoeksmethoden en het Variana-analysepakket, met een fictief kostenvoorbeeld en offertechecklist.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "marktonderzoek-met-ai",
+        "doelgroepanalyse",
+        "kosten-ondernemingsplan"
       ],
       "services": [
         "analyse"
@@ -557,14 +580,6 @@
       "status": "planned",
       "label": "Deskresearch en fieldresearch",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/deskresearch-en-fieldresearch/",
-      "service": "analyse"
-    },
-    {
-      "id": "kosten-marktonderzoek",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Kosten marktonderzoek",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/kosten-marktonderzoek/",
       "service": "analyse"
     },
     {
