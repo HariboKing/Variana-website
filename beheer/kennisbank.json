@@ -374,7 +374,8 @@
         "marketingplan",
         "diensten-vergelijken",
         "klantonderzoek",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "analyse"
@@ -469,7 +470,8 @@
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
         "strategisch-plan",
-        "interne-analyse"
+        "interne-analyse",
+        "product-market-fit"
       ],
       "services": [
         "analyse"
@@ -542,7 +544,8 @@
         "value-proposition-canvas",
         "probleemanalyse",
         "behoefteanalyse",
-        "klantonderzoek"
+        "klantonderzoek",
+        "product-market-fit"
       ],
       "services": [
         "analyse"
@@ -658,7 +661,8 @@
         "programma-van-eisen",
         "productontwikkeling",
         "productrealisatie",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "bedrijfsplan"
@@ -786,7 +790,8 @@
         "diensten-vergelijken",
         "interne-analyse",
         "productrealisatie",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "bedrijfsplan"
@@ -905,7 +910,8 @@
         "klantonderzoek",
         "functionele-oplossing",
         "programma-van-eisen",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "adviesrapport"
@@ -956,7 +962,8 @@
         "functionele-oplossing",
         "programma-van-eisen",
         "productontwikkeling",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "bedrijfsplan"
@@ -1003,7 +1010,8 @@
         "functionele-oplossing",
         "programma-van-eisen",
         "productontwikkeling",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "analyse"
@@ -1076,7 +1084,8 @@
         "haalbaarheidsonderzoek",
         "concurrentieanalyse",
         "productrealisatie",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "product-market-fit"
       ],
       "services": [
         "bedrijfsplan"
@@ -1122,7 +1131,31 @@
         "financieel-plan",
         "marktanalyse",
         "behoefteanalyse",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "product-market-fit"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "product-market-fit",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-product-market-fit.html",
+      "label": "Product-market fit toetsen: welke signalen zijn echt bewijs?",
+      "summary": "Toets product-market fit in zes stappen met betaalde conversie, klantbehoud, herhaalvraag, de 40%-regel, cohortanalyse en een herbruikbare validatiematrix.",
+      "related": [
+        "minimum-viable-product",
+        "klantonderzoek",
+        "behoefteanalyse",
+        "value-proposition-canvas",
+        "productontwikkeling",
+        "marktanalyse",
+        "swot-analyse",
+        "haalbaarheidsonderzoek",
+        "financieel-plan",
+        "doelgroepanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -1428,6 +1461,19 @@
         "MVP ontwikkelen",
         "minimum viable product voorbeeld",
         "MVP stappenplan"
+      ]
+    },
+    {
+      "id": "product-market-fit-toetsen",
+      "intent": "informational",
+      "target": "article:product-market-fit",
+      "keywords": [
+        "product market fit",
+        "product-market fit meten",
+        "product market fit vinden",
+        "PMF",
+        "product-market fit voorbeeld",
+        "product-market fit toetsen"
       ]
     }
   ]

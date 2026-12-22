@@ -346,5 +346,11 @@
     "description": "Wat is een Minimum Viable Product? Leer een MVP ontwikkelen, test klantgedrag met duidelijke criteria en gebruik een praktisch voorbeeld en invulbare experimentkaart.",
     "body_file": "paginas/kennis-minimum-viable-product.html",
     "url": "/kennisbank/concept-en-productontwikkeling/minimum-viable-product/"
+  },
+  "kennis-product-market-fit.html": {
+    "title": "Product-market fit toetsen: welke signalen zijn echt bewijs? | Variana",
+    "description": "Wat is product-market fit en hoe meet je het? Toets betaalde vraag, klantbehoud en herhaalgedrag met voorbeelden, berekeningen en een invulbare validatiematrix.",
+    "body_file": "paginas/kennis-product-market-fit.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/product-market-fit/"
   }
 }
