@@ -14,7 +14,7 @@ De basis is de aangeleverde **SEO-strategie Variana – kennisbank en zoekwoorde
 - `articles`: gepubliceerde artikelen met categorie, kaarttekst, gerelateerde artikelen en bijbehorende diensten.
 - `planned`: uitsluitend interne onderwerpreserveringen. Deze maken geen artikelpagina, link in de publieke navigatie of sitemapvermelding aan.
 
-De 38 onderwerpreserveringen komen uit de expliciet genoemde onderwerpen in de aangeleverde tekst. Het daarin genoemde Excel-bestand met 80 artikelvoorstellen, 337 zoekwoorden en 631 linkvoorstellen ontbreekt. Die aantallen, de overige titels en verbindingen zijn daarom niet ingevuld of als onderzocht gepresenteerd. Zoekvolume en prioriteiten zijn nog niet kwantitatief gevalideerd.
+De eerste 38 onderwerpreserveringen komen uit de expliciet genoemde onderwerpen in de aangeleverde tekst. Bij publicatie verhuist een onderwerp van `planned` naar `articles`. Het daarin genoemde Excel-bestand met 80 artikelvoorstellen, 337 zoekwoorden en 631 linkvoorstellen ontbreekt. Die aantallen, de overige titels en verbindingen zijn daarom niet ingevuld of als onderzocht gepresenteerd. Zoekvolume en prioriteiten zijn nog niet kwantitatief gevalideerd.
 
 ## Een aangeleverd artikel toevoegen
 

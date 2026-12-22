@@ -53,6 +53,10 @@ class KnowledgeArchitecture(unittest.TestCase):
     def test_publishing_updates_category_visibility_and_suppresses_unpublished_relations(self):
         changed=deepcopy(DATA)
         target=changed['categories'][0]['id']
+        # Isolate a category so this test stays valid as real articles are added.
+        for existing in changed['articles']:
+            if existing['category']==target:
+                existing['status']='draft'
         first=changed['articles'][0]
         first['category']=target
         first['related'].append(changed['planned'][0]['id'])

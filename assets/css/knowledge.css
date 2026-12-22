@@ -43,6 +43,15 @@
 .knowledge-article-layout .breadcrumb { font-size:13px; line-height:1.8; margin-bottom:24px; }
 .knowledge-article-layout .cta-panel { display:block; padding:24px; }
 .knowledge-article-layout .cta-panel .button { margin-top:12px; }
+.knowledge-table-scroll { max-width:100%; overflow-x:auto; margin:28px 0; border:1px solid var(--line); border-radius:6px; }
+.knowledge-content-table { width:100%; min-width:540px; border-collapse:collapse; text-align:left; font-size:15px; line-height:1.65; }
+.knowledge-content-table th, .knowledge-content-table td { padding:14px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+.knowledge-content-table thead { background:var(--panel); }
+.knowledge-content-table th { color:var(--text); font-weight:600; }
+.knowledge-content-table td { color:var(--muted); }
+.knowledge-content-table tbody th { width:30%; }
+.knowledge-content-table tbody tr:last-child > * { border-bottom:0; }
+.knowledge-content-table .knowledge-number { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 @media(max-width:1100px) { .knowledge-layout { grid-template-columns:225px minmax(0,1fr); gap:30px; } }
 @media(max-width:800px) {
  .knowledge-layout { grid-template-columns:1fr; gap:28px; }

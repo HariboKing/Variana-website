@@ -159,17 +159,24 @@
       "services": [
         "adviesrapport"
       ]
-    }
-  ],
-  "planned": [
+    },
     {
       "id": "ondernemingsplan-maken",
       "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Ondernemingsplan maken",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken/",
-      "service": "bedrijfsplan"
-    },
+      "status": "published",
+      "file": "kennis-ondernemingsplan-maken.html",
+      "label": "Ondernemingsplan maken: van bedrijfsidee tot uitvoerbaar plan",
+      "summary": "Werk je bedrijfsidee uit in zeven stappen, met een fictieve casus, financiële scenario’s en een checklist.",
+      "related": [
+        "analyse-voorbereiden",
+        "scenarios-vergelijken"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    }
+  ],
+  "planned": [
     {
       "id": "ondernemingsplan-maken-met-ai",
       "category": "bedrijfsplannen-en-ai",
@@ -502,7 +509,7 @@
     {
       "id": "plan-opstellen",
       "intent": "informational",
-      "target": "planned:ondernemingsplan-maken",
+      "target": "article:ondernemingsplan-maken",
       "keywords": [
         "bedrijfsplan maken",
         "ondernemingsplan opstellen",

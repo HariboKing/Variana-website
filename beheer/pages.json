@@ -118,5 +118,11 @@
     "title": "Cookieverklaring | Variana",
     "description": "Lees welke browseropslag Variana gebruikt en pas je cookievoorkeuren aan.",
     "body_file": "paginas/cookieverklaring.html"
+  },
+  "kennis-ondernemingsplan-maken.html": {
+    "title": "Ondernemingsplan maken: stappenplan en voorbeeld | Variana",
+    "description": "Maak een ondernemingsplan in zeven stappen. Met een fictief praktijkvoorbeeld, financiële scenario’s en een checklist voor je markt, uitvoering en financiën.",
+    "body_file": "paginas/kennis-ondernemingsplan-maken.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken/"
   }
 }
