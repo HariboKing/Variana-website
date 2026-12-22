@@ -169,7 +169,8 @@
       "summary": "Werk je bedrijfsidee uit in zeven stappen, met een fictieve casus, financiële scenario’s en een checklist.",
       "related": [
         "analyse-voorbereiden",
-        "scenarios-vergelijken"
+        "scenarios-vergelijken",
+        "ondernemingsplan-voorbeeld"
       ],
       "services": [
         "bedrijfsplan"
@@ -184,7 +185,23 @@
       "summary": "Gebruik AI voor je ondernemingsplan en controleer bronnen, aannames, cijfers en uitvoering aan de hand van een fictieve casus.",
       "related": [
         "ondernemingsplan-maken",
-        "rapport-beoordelen"
+        "rapport-beoordelen",
+        "ondernemingsplan-voorbeeld"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "ondernemingsplan-voorbeeld",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "published",
+      "file": "kennis-ondernemingsplan-voorbeeld.html",
+      "label": "Ondernemingsplan voorbeeld: een uitgewerkte casus met invulstructuur",
+      "summary": "Bekijk een compleet fictief ondernemingsplan met markt- en concurrentieonderzoek, marketing, uitvoering, financiële begrotingen en een invulstructuur.",
+      "related": [
+        "ondernemingsplan-maken",
+        "ondernemingsplan-maken-met-ai"
       ],
       "services": [
         "bedrijfsplan"
@@ -192,14 +209,6 @@
     }
   ],
   "planned": [
-    {
-      "id": "ondernemingsplan-voorbeeld",
-      "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Ondernemingsplan voorbeeld",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-voorbeeld/",
-      "service": "bedrijfsplan"
-    },
     {
       "id": "kosten-ondernemingsplan",
       "category": "bedrijfsplannen-en-ai",
@@ -526,7 +535,7 @@
     {
       "id": "plan-voorbeeld",
       "intent": "informational",
-      "target": "planned:ondernemingsplan-voorbeeld",
+      "target": "article:ondernemingsplan-voorbeeld",
       "keywords": [
         "bedrijfsplan voorbeeld",
         "ondernemingsplan template"

@@ -130,5 +130,11 @@
     "description": "Maak een ondernemingsplan met AI. Lees hoe je eigen gegevens, broncontrole, financiële berekeningen en uitvoeringsafspraken verbindt in een fictief voorbeeld.",
     "body_file": "paginas/kennis-ondernemingsplan-maken-met-ai.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken-met-ai/"
+  },
+  "kennis-ondernemingsplan-voorbeeld.html": {
+    "title": "Ondernemingsplan voorbeeld: uitgewerkte casus en template | Variana",
+    "description": "Bekijk een uitgewerkt ondernemingsplan met fictieve casus, marktanalyse, financiële begrotingen en een invulstructuur voor je eigen bedrijf.",
+    "body_file": "paginas/kennis-ondernemingsplan-voorbeeld.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-voorbeeld/"
   }
 }
