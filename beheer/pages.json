@@ -220,5 +220,11 @@
     "description": "Ontdek wat een organisatieblauwdruk is, wanneer je die nodig hebt en hoe je strategie vertaalt naar processen, werkpakketten, mensen, planning en financiën.",
     "body_file": "paginas/kennis-organisatieblauwdruk.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/organisatieblauwdruk/"
+  },
+  "kennis-bedrijfsidee-uitwerken.html": {
+    "title": "Bedrijfsidee uitwerken: zes stappen en conceptkaart | Variana",
+    "description": "Werk je bedrijfsidee uit van concept naar toetsbare hypothesen. Met een conceptkaart, pilotcriteria, financieel rekenvoorbeeld en invulstructuur.",
+    "body_file": "paginas/kennis-bedrijfsidee-uitwerken.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/bedrijfsidee-uitwerken/"
   }
 }

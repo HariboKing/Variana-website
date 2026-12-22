@@ -182,7 +182,8 @@
         "ondernemingsplan-met-chatgpt",
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "bedrijfsidee-uitwerken"
       ],
       "services": [
         "bedrijfsplan"
@@ -202,7 +203,8 @@
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
         "marktonderzoek-met-ai",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "bedrijfsidee-uitwerken"
       ],
       "services": [
         "bedrijfsplan"
@@ -228,7 +230,8 @@
         "swot-analyse",
         "stakeholderanalyse",
         "doelgroepanalyse",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "bedrijfsidee-uitwerken"
       ],
       "services": [
         "bedrijfsplan"
@@ -309,7 +312,8 @@
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
-        "kosten-marktonderzoek"
+        "kosten-marktonderzoek",
+        "bedrijfsidee-uitwerken"
       ],
       "services": [
         "analyse"
@@ -483,7 +487,8 @@
         "swot-analyse",
         "ondernemingsplan-voorbeeld",
         "kosten-marktonderzoek",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "bedrijfsidee-uitwerken"
       ],
       "services": [
         "analyse"
@@ -521,7 +526,27 @@
         "ondernemingsplan-maken-met-ai",
         "stakeholderanalyse",
         "doelgroepanalyse",
-        "marktanalyse"
+        "marktanalyse",
+        "bedrijfsidee-uitwerken"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "bedrijfsidee-uitwerken",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-bedrijfsidee-uitwerken.html",
+      "label": "Bedrijfsidee uitwerken: van eerste concept naar toetsbare hypothesen",
+      "summary": "Werk een bedrijfsidee uit in zes stappen, van probleem en behoefte naar alternatieve oplossingen, toetsbare hypothesen, een financiële toets en een onderbouwd vervolgbesluit.",
+      "related": [
+        "organisatieblauwdruk",
+        "ondernemingsplan-maken",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-maken-met-ai",
+        "doelgroepanalyse",
+        "marktonderzoek-doen"
       ],
       "services": [
         "bedrijfsplan"
@@ -640,14 +665,6 @@
       "label": "Business Model Canvas",
       "proposedUrl": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/",
       "service": "adviesrapport"
-    },
-    {
-      "id": "bedrijfsidee-uitwerken",
-      "category": "concept-en-productontwikkeling",
-      "status": "planned",
-      "label": "Bedrijfsidee uitwerken",
-      "proposedUrl": "/kennisbank/concept-en-productontwikkeling/bedrijfsidee-uitwerken/",
-      "service": "bedrijfsplan"
     },
     {
       "id": "haalbaarheidsonderzoek",
