@@ -127,7 +127,8 @@
         "marktonderzoek-doen",
         "marktanalyse",
         "adviesrapport",
-        "diensten-vergelijken"
+        "diensten-vergelijken",
+        "interne-analyse"
       ],
       "services": [
         "analyse"
@@ -414,7 +415,8 @@
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
         "marketingplan",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "interne-analyse"
       ],
       "services": [
         "analyse"
@@ -436,7 +438,8 @@
         "swot-analyse",
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
-        "probleemanalyse"
+        "probleemanalyse",
+        "interne-analyse"
       ],
       "services": [
         "analyse"
@@ -458,7 +461,8 @@
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
-        "strategisch-plan"
+        "strategisch-plan",
+        "interne-analyse"
       ],
       "services": [
         "analyse"
@@ -579,7 +583,8 @@
         "implementatieplan",
         "diensten-vergelijken",
         "customer-journey",
-        "probleemanalyse"
+        "probleemanalyse",
+        "interne-analyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -681,7 +686,8 @@
         "business-model-canvas",
         "financieel-plan",
         "implementatieplan",
-        "adviesrapport"
+        "adviesrapport",
+        "interne-analyse"
       ],
       "services": [
         "adviesrapport"
@@ -755,7 +761,8 @@
         "strategisch-plan",
         "implementatieplan",
         "adviesrapport",
-        "diensten-vergelijken"
+        "diensten-vergelijken",
+        "interne-analyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -777,7 +784,8 @@
         "stakeholderanalyse",
         "ondernemingsplan-voorbeeld",
         "adviesrapport",
-        "customer-journey"
+        "customer-journey",
+        "interne-analyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -911,6 +919,27 @@
       ],
       "services": [
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "interne-analyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-interne-analyse.html",
+      "label": "Interne analyse maken: prestaties, middelen en knelpunten",
+      "summary": "Beoordeel interne prestaties, financiële ruimte, capaciteit en strategische middelen in zes stappen, met VRIO, een praktijkvoorbeeld en invulformats.",
+      "related": [
+        "swot-analyse",
+        "omgevingsanalyse",
+        "concurrentieanalyse",
+        "strategisch-plan",
+        "organisatieblauwdruk",
+        "financieel-plan",
+        "implementatieplan",
+        "analyse-voorbereiden"
+      ],
+      "services": [
+        "analyse"
       ]
     }
   ],
@@ -1128,6 +1157,18 @@
         "behoeftebepaling",
         "functionele behoefte",
         "behoeftematrix"
+      ]
+    },
+    {
+      "id": "interne-analyse-uitwerken",
+      "intent": "informational",
+      "target": "article:interne-analyse",
+      "keywords": [
+        "interne analyse maken",
+        "interne analyse voorbeeld",
+        "interne bedrijfsanalyse",
+        "vrio model",
+        "vrio analyse"
       ]
     }
   ]
