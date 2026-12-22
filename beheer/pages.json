@@ -232,5 +232,11 @@
     "description": "Voer een haalbaarheidsonderzoek uit naar markt, techniek, organisatie en financiën. Met zes stappen, scenario’s, go/no-go-criteria en invulstructuur.",
     "body_file": "paginas/kennis-haalbaarheidsonderzoek.html",
     "url": "/kennisbank/concept-en-productontwikkeling/haalbaarheidsonderzoek/"
+  },
+  "kennis-businesscase.html": {
+    "title": "Businesscase maken: voorbeeld, ROI, NCW en invulmodel | Variana",
+    "description": "Maak een businesscase in zes stappen. Vergelijk kosten, baten en alternatieven met terugverdientijd, ROI, netto contante waarde, liquiditeit en een invulmodel.",
+    "body_file": "paginas/kennis-businesscase.html",
+    "url": "/kennisbank/strategie-en-businessmodellen/businesscase/"
   }
 }

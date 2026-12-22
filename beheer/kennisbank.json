@@ -141,7 +141,8 @@
       "related": [
         "rapport-beoordelen",
         "analyse-voorbereiden",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "businesscase"
       ],
       "services": [
         "adviesrapport",
@@ -233,7 +234,8 @@
         "doelgroepanalyse",
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "businesscase"
       ],
       "services": [
         "bedrijfsplan"
@@ -289,7 +291,8 @@
         "rapport-beoordelen",
         "marktanalyse",
         "organisatieblauwdruk",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "businesscase"
       ],
       "services": [
         "bedrijfsplan"
@@ -532,7 +535,8 @@
         "doelgroepanalyse",
         "marktanalyse",
         "bedrijfsidee-uitwerken",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "businesscase"
       ],
       "services": [
         "bedrijfsplan"
@@ -552,7 +556,8 @@
         "ondernemingsplan-maken-met-ai",
         "doelgroepanalyse",
         "marktonderzoek-doen",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "businesscase"
       ],
       "services": [
         "bedrijfsplan"
@@ -571,10 +576,30 @@
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
-        "scenarios-vergelijken"
+        "scenarios-vergelijken",
+        "businesscase"
       ],
       "services": [
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "businesscase",
+      "category": "strategie-en-businessmodellen",
+      "status": "published",
+      "file": "kennis-businesscase.html",
+      "label": "Businesscase maken: kosten, baten, alternatieven en besliscriteria",
+      "summary": "Vergelijk investeringsalternatieven in zes stappen met kosten, baten, terugverdientijd, ROI, netto contante waarde, liquiditeit en toetsbare besliscriteria.",
+      "related": [
+        "haalbaarheidsonderzoek",
+        "organisatieblauwdruk",
+        "scenarios-vergelijken",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-beoordelen",
+        "bedrijfsidee-uitwerken"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -666,14 +691,6 @@
       "label": "Klantonderzoek",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
-    },
-    {
-      "id": "businesscase",
-      "category": "strategie-en-businessmodellen",
-      "status": "planned",
-      "label": "Businesscase",
-      "proposedUrl": "/kennisbank/strategie-en-businessmodellen/businesscase/",
-      "service": "adviesrapport"
     },
     {
       "id": "strategisch-plan",
