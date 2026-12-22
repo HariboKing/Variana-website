@@ -242,7 +242,8 @@
         "businesscase",
         "marketingplan",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "implementatieplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -466,7 +467,8 @@
         "ondernemingsplan-voorbeeld",
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "implementatieplan"
       ],
       "services": [
         "analyse"
@@ -553,7 +555,8 @@
         "strategisch-plan",
         "marketingplan",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "implementatieplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -599,7 +602,8 @@
         "strategisch-plan",
         "marketingplan",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "implementatieplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -644,7 +648,8 @@
         "marktanalyse",
         "marketingplan",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "implementatieplan"
       ],
       "services": [
         "adviesrapport"
@@ -667,7 +672,8 @@
         "organisatieblauwdruk",
         "haalbaarheidsonderzoek",
         "business-model-canvas",
-        "financieel-plan"
+        "financieel-plan",
+        "implementatieplan"
       ],
       "services": [
         "adviesrapport"
@@ -710,7 +716,28 @@
         "businesscase",
         "business-model-canvas",
         "marketingplan",
-        "strategisch-plan"
+        "strategisch-plan",
+        "implementatieplan"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "implementatieplan",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-implementatieplan.html",
+      "label": "Implementatieplan maken: van besluit naar uitvoering",
+      "summary": "Vertaal een besluit naar werkpakketten, verantwoordelijkheden, tijd- en capaciteitsplanning, budget, beslisgates, KPI’s en overdracht.",
+      "related": [
+        "strategisch-plan",
+        "organisatieblauwdruk",
+        "financieel-plan",
+        "haalbaarheidsonderzoek",
+        "marketingplan",
+        "stakeholderanalyse",
+        "ondernemingsplan-voorbeeld"
       ],
       "services": [
         "bedrijfsplan"
@@ -805,14 +832,6 @@
       "label": "Klantonderzoek",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/",
       "service": "analyse"
-    },
-    {
-      "id": "implementatieplan",
-      "category": "organisatie-en-realisatie",
-      "status": "planned",
-      "label": "Implementatieplan",
-      "proposedUrl": "/kennisbank/organisatie-en-realisatie/implementatieplan/",
-      "service": "bedrijfsplan"
     },
     {
       "id": "adviesrapport",

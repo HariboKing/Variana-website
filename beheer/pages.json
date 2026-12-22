@@ -262,5 +262,11 @@
     "description": "Maak een financieel plan met vier samenhangende begrotingen, een uitgewerkt twaalfmaandsvoorbeeld, liquiditeitstoets, scenarioanalyse en invulstructuur.",
     "body_file": "paginas/kennis-financieel-plan.html",
     "url": "/kennisbank/financiele-planning/financieel-plan/"
+  },
+  "kennis-implementatieplan.html": {
+    "title": "Implementatieplan maken: zeven stappen en voorbeeld | Variana",
+    "description": "Maak een implementatieplan in zeven stappen met werkpakketten, planning, capaciteit, mijlpalen, begroting, beslisgates, KPI’s en een invulstructuur.",
+    "body_file": "paginas/kennis-implementatieplan.html",
+    "url": "/kennisbank/organisatie-en-realisatie/implementatieplan/"
   }
 }
