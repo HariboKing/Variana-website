@@ -237,7 +237,8 @@
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
-        "businesscase"
+        "businesscase",
+        "marketingplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -322,7 +323,8 @@
         "doelgroepanalyse",
         "kosten-marktonderzoek",
         "bedrijfsidee-uitwerken",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "marketingplan"
       ],
       "services": [
         "analyse"
@@ -349,7 +351,8 @@
         "doelgroepanalyse",
         "kosten-marktonderzoek",
         "organisatieblauwdruk",
-        "strategisch-plan"
+        "strategisch-plan",
+        "marketingplan"
       ],
       "services": [
         "analyse"
@@ -393,7 +396,8 @@
         "swot-analyse",
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "marketingplan"
       ],
       "services": [
         "analyse"
@@ -499,7 +503,8 @@
         "ondernemingsplan-voorbeeld",
         "kosten-marktonderzoek",
         "organisatieblauwdruk",
-        "bedrijfsidee-uitwerken"
+        "bedrijfsidee-uitwerken",
+        "marketingplan"
       ],
       "services": [
         "analyse"
@@ -541,7 +546,8 @@
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
         "businesscase",
-        "strategisch-plan"
+        "strategisch-plan",
+        "marketingplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -583,7 +589,8 @@
         "marktonderzoek-doen",
         "scenarios-vergelijken",
         "businesscase",
-        "strategisch-plan"
+        "strategisch-plan",
+        "marketingplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -623,7 +630,29 @@
         "organisatieblauwdruk",
         "haalbaarheidsonderzoek",
         "ondernemingsplan-maken",
-        "marktanalyse"
+        "marktanalyse",
+        "marketingplan"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "marketingplan",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-marketingplan.html",
+      "label": "Marketingplan maken: doelgroep, positionering, marketingmix en uitvoering",
+      "summary": "Maak een marketingplan in zeven stappen, met doelgroepkeuze, positionering, 7P-marketingmix, conversies, budget, concrete acties en KPI’s.",
+      "related": [
+        "doelgroepanalyse",
+        "marktonderzoek-doen",
+        "concurrentieanalyse",
+        "marktanalyse",
+        "strategisch-plan",
+        "ondernemingsplan-voorbeeld",
+        "organisatieblauwdruk",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "adviesrapport"
@@ -725,14 +754,6 @@
       "status": "planned",
       "label": "Business Model Canvas",
       "proposedUrl": "/kennisbank/strategie-en-businessmodellen/business-model-canvas/",
-      "service": "adviesrapport"
-    },
-    {
-      "id": "marketingplan",
-      "category": "marketing-en-verkoop",
-      "status": "planned",
-      "label": "Marketingplan",
-      "proposedUrl": "/kennisbank/marketing-en-verkoop/marketingplan/",
       "service": "adviesrapport"
     },
     {

@@ -244,5 +244,11 @@
     "description": "Maak een strategisch plan met zeven stappen, SWOT, een beslismatrix, doelen, KPI’s, financiële aansluiting en een herbruikbare invulstructuur.",
     "body_file": "paginas/kennis-strategisch-plan.html",
     "url": "/kennisbank/strategie-en-businessmodellen/strategisch-plan/"
+  },
+  "kennis-marketingplan.html": {
+    "title": "Marketingplan maken: zeven stappen, 7P en voorbeeld | Variana",
+    "description": "Maak een marketingplan in zeven stappen. Met doelgroepanalyse, positionering, marketingmix, marketingbudget, conversies, KPI’s en een invulstructuur.",
+    "body_file": "paginas/kennis-marketingplan.html",
+    "url": "/kennisbank/marketing-en-verkoop/marketingplan/"
   }
 }
