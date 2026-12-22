@@ -1,0 +1,7 @@
+{
+  "default": "nl",
+  "languages": [
+    { "code": "nl", "label": "Nederlands", "short": "NL", "locale": "nl-NL", "flag": "nl" },
+    { "code": "en", "label": "English", "short": "EN", "locale": "en-GB", "flag": "gb", "catalog": "assets/i18n/en.json" }
+  ]
+}

@@ -17,6 +17,11 @@ BASE = Path(__file__).resolve().parent
 SITE = BASE.parent if BASE.name == 'beheer' else BASE.parent / 'outputs' / 'variana-website'
 SITE.mkdir(parents=True, exist_ok=True)
 pages = json.loads((BASE/'pages.json').read_text(encoding='utf-8'))
+language_config = json.loads((BASE / 'talen.json').read_text(encoding='utf-8'))
+language_codes = [item['code'] for item in language_config['languages']]
+if len(set(language_codes)) != len(language_codes) or language_config['default'] not in language_codes:
+    raise ValueError('Invalid or duplicate language codes')
+
 url_map = page_url_map(pages)
 url_helper_version = hashlib.sha256((SITE/'assets/js/page-urls.js').read_bytes()).hexdigest()[:12]
 
@@ -33,16 +38,35 @@ def brand(is_header=False):
     return f'<a class="brand" href="index.html"{attrs}><img src="assets/images/variana-mark.png" alt="" width="38" height="38"><span class="brand-name">VARIANA</span><em class="brand-tagline" lang="en"{tagline_id}>{BRAND_TAGLINE}</em></a>'
 
 def language_switch():
-    nl_flag = '<svg width="21" height="14" viewBox="0 0 21 14" aria-hidden="true"><path fill="#ae1c28" d="M0 0h21v4.67H0z"/><path fill="#fff" d="M0 4.67h21v4.66H0z"/><path fill="#21468b" d="M0 9.33h21V14H0z"/></svg>'
-    en_flag = '<svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></svg>'
-    return f'<div class="language-switch" data-language-switch data-i18n-skip role="group" aria-label="Kies taal"><button type="button" data-set-language="nl" aria-label="Nederlands" aria-pressed="true" lang="nl">{nl_flag}<span>NL</span></button><button type="button" data-set-language="en" aria-label="English" aria-pressed="false" lang="en">{en_flag}<span>EN</span></button><span class="language-status" data-language-status role="status" aria-live="polite"></span></div>'
+    flags = {'nl': '<svg width="21" height="14" viewBox="0 0 21 14" aria-hidden="true"><path fill="#ae1c28" d="M0 0h21v4.67H0z"/><path fill="#fff" d="M0 4.67h21v4.66H0z"/><path fill="#21468b" d="M0 9.33h21V14H0z"/></svg>', 'gb': '<svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></svg>'}
+    buttons = []
+    current_flag = ''
+    for language in language_config['languages']:
+        code = language['code']
+        flag = flags.get(language.get('flag'), '<span aria-hidden="true">' + html.escape(language['short']) + '</span>')
+        if code == language_config['default']:
+            current_flag = flag
+        catalog_attrs = ''
+        if language.get('catalog'):
+            catalog_file = (SITE / language['catalog']).resolve()
+            if not catalog_file.is_relative_to((SITE / 'assets/i18n').resolve()) or not catalog_file.is_file():
+                raise ValueError(f'Invalid language catalogue: {code}')
+            version = hashlib.sha256(catalog_file.read_bytes()).hexdigest()[:12]
+            catalog_attrs = f' data-language-catalog="{html.escape(language["catalog"], quote=True)}" data-language-version="{version}"'
+        buttons.append(f'<button type="button" data-set-language="{html.escape(code, quote=True)}" data-language-label="{html.escape(language["label"], quote=True)}" data-language-locale="{html.escape(language["locale"], quote=True)}"{catalog_attrs} aria-pressed="{str(code == language_config["default"]).lower()}" lang="{html.escape(code, quote=True)}" disabled><span data-language-flag>{flag}</span><span>{html.escape(language["label"])}</span><span class="language-check" aria-hidden="true">✓</span></button>')
+    return f'<details class="language-switch" data-language-switch data-i18n-skip><summary aria-label="Kies taal: Nederlands" title="Kies taal"><span class="language-current-flag" data-language-current data-language="{language_config["default"]}">{current_flag}</span><svg class="language-chevron" viewBox="0 0 8 5" aria-hidden="true"><path d="m1 1 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></summary><div class="language-options" role="group" aria-label="Beschikbare talen">{"".join(buttons)}</div><span class="language-status" data-language-status role="status" aria-live="polite"></span></details>'
+
+def theme_switch():
+    sun = '<svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>'
+    moon = '<svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.7A8.5 8.5 0 0 1 9.3 3.8a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>'
+    return f'<button type="button" class="theme-toggle" data-theme-toggle data-i18n-skip aria-label="Lichte weergave" title="Schakel naar lichte weergave" aria-pressed="false" hidden>{sun}{moon}</button>'
 
 def header(filename):
     links = ''
     for url, label in nav_items:
         active = url.split('#')[0] == filename or (url == 'toepassingen.html' and filename in ['analyse.html','adviesrapport.html','bedrijfsplan.html']) or (url=='kennisbank.html' and filename.startswith('kennis-')) or (url=='hoe-het-werkt.html' and filename in ['blauwdruk.html','specialistische-modules.html','strategie.html','analytische-verdieping.html','organisatieontwikkeling.html','marketing.html','evaluatie.html','samenhang.html']) or (url=='toepassingen.html' and filename=='plan-van-aanpak.html')
         links += f'<a href="{url}"'+(' aria-current="page"' if active else '')+f'>{label}</a>'
-    return f'''<a class="skip-link" href="#main">Ga naar inhoud</a><header class="site-header"><div class="container nav-inner">{brand(is_header=True)}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></button><nav id="main-navigation" aria-label="Hoofdnavigatie">{links}<a class="button primary nav-cta" href="/casus/">Start met je idee of vraag</a></nav>{language_switch()}</div></header>'''
+    return f'''<a class="skip-link" href="#main">Ga naar inhoud</a><header class="site-header"><div class="container nav-inner">{brand(is_header=True)}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span></button><nav id="main-navigation" aria-label="Hoofdnavigatie">{links}<a class="button primary nav-cta" href="/casus/">Start met je idee of vraag</a></nav><div class="header-preferences">{language_switch()}{theme_switch()}</div></div></header>'''
 
 def footer():
     return f'''<footer class="site-footer"><div class="container footer-grid"><div class="footer-brand">{brand()}<p>Onderzoek en uitwerkingen voor je volgende stap.</p><p>Variana · TWOC B.V.<br>(The Wind Of Change)</p></div><div><h2>Laat uitwerken</h2><a href="analyse.html">Marktanalyses</a><a href="bedrijfsplan.html">Blauwdrukken en bedrijfsplannen</a><a href="specialistische-modules.html">Specifieke vragen en modules</a></div><div><h2>Variana</h2><a href="contact.html">Kom in contact</a><a href="mailto:info@variana.nl">info@variana.nl</a><p class="footer-fact">KvK 54288509</p><p class="footer-fact">Btw-id NL858804335B01</p><div class="footer-legal"><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacyverklaring.html">Privacyverklaring</a></div><a href="cookieverklaring.html">Cookieverklaring</a><button type="button" class="footer-cookie-link" data-cookie-settings>Cookievoorkeuren</button></div><div><h2>Meer</h2><a href="blog.html">Blog</a><a href="https://www.linkedin.com/company/variana/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div><div class="container footer-bottom"><span>© 2026 Variana</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span><span>Domburglaan 28 · 2554 AR Den Haag</span></div></footer>'''
@@ -172,6 +196,12 @@ for filename, page in pages.items():
     if filename in ('index.html', 'software.html'):
         editorial_version = hashlib.sha256((SITE/'assets/css/editorial.css').read_bytes()).hexdigest()[:12]
         content = content.replace('</head>', f'<link rel="stylesheet" href="assets/css/editorial.css?v={editorial_version}">' + '</head>', 1)
+    theme_version = hashlib.sha256((SITE/'assets/js/theme.js').read_bytes()).hexdigest()[:12]
+    preferences_version = hashlib.sha256((SITE/'assets/css/preferences.css').read_bytes()).hexdigest()[:12]
+    content = content.replace('<html lang="nl">', '<html lang="nl" data-theme="dark">', 1)
+    content = content.replace('<meta name="color-scheme" content="dark">', '<meta name="color-scheme" content="dark light">', 1)
+    content = content.replace('<link rel="stylesheet" href="assets/css/styles.css', f'<script src="assets/js/theme.js?v={theme_version}"></script><link rel="stylesheet" href="assets/css/styles.css', 1)
+    content = content.replace('</head>', f'<link rel="stylesheet" href="assets/css/preferences.css?v={preferences_version}">' + '</head>', 1)
     # Root HTML files remain valid offline and normalize old web addresses.
     legacy = render_clean_page(content,canonical_path,'',url_map,url_helper_version,legacy=True)
     (SITE/filename).write_text(legacy,encoding='utf-8')

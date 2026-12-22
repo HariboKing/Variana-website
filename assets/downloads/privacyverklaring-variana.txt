@@ -1,6 +1,6 @@
 Privacyverklaring Variana
 
-Versie 21 december 2026
+Versie 22 december 2026
 
 In deze privacyverklaring leggen wij uit welke persoonsgegevens wij via onze website en dienstverlening verwerken en waarvoor wij die gebruiken. Variana respecteert je privacy en houdt zich aan de eisen van de Algemene Verordening Gegevensbescherming (AVG).
 
@@ -95,6 +95,8 @@ Deze rechten gelden voor zover zij op de situatie van toepassing zijn. Als wij n
 De website is voorbereid op analytische meting met Google Analytics, eventueel via Google Tag Manager. De meting blijft uit zolang de koppeling niet is ingericht of je geen toestemming hebt gegeven. Bij activering vragen we opnieuw toestemming; een eerdere keuze zonder analytische meting geldt niet als toestemming daarvoor. De meting is bedoeld voor paginaweergaven, het openen en downloaden van voorbeeldrapporten, klikken naar de casusomgeving en succesvol verstuurde contactaanvragen. Ingevulde contact- en casusgegevens worden niet als meetgegevens meegestuurd. We gebruiken geen advertentietags. Lettertypes, afbeeldingen, video en voorbeeldrapporten worden vanuit de website zelf aangeboden. Wij onthouden je cookievoorkeur op je apparaat. Je kunt deze aanpassen via Cookievoorkeuren in de footer.
 
 De casusomgeving opent via Google Apps Script en gebruikt functionele browseropslag voor onder meer een geopende casus, een beveiligde bestelstatus en een verkopers- of beheerderssessie. Google kan voor de werking en beveiliging van zijn eigen omgeving cookies gebruiken. Het gebruik daarvan kan mede afhangen van je Google-aanmelding en browserinstellingen.
+
+We onthouden je gekozen lichte of donkere weergave in lokale browseropslag. Deze voorkeur blijft op je apparaat totdat je hem wijzigt of de browseropslag verwijdert. Dit gegeven wordt niet als meetgegeven verzonden.
 
 Meer informatie staat in onze Cookieverklaring: https://variana.nl/cookieverklaring/.
 
