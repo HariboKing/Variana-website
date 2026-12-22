@@ -344,7 +344,8 @@
         "probleemanalyse",
         "behoefteanalyse",
         "klantonderzoek",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "marktpotentieel"
       ],
       "services": [
         "analyse"
@@ -377,7 +378,8 @@
         "klantonderzoek",
         "minimum-viable-product",
         "product-market-fit",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "marktpotentieel"
       ],
       "services": [
         "analyse"
@@ -550,7 +552,8 @@
         "probleemanalyse",
         "behoefteanalyse",
         "klantonderzoek",
-        "product-market-fit"
+        "product-market-fit",
+        "marktpotentieel"
       ],
       "services": [
         "analyse"
@@ -668,7 +671,8 @@
         "productrealisatie",
         "minimum-viable-product",
         "product-market-fit",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "marktpotentieel"
       ],
       "services": [
         "bedrijfsplan"
@@ -799,7 +803,8 @@
         "productrealisatie",
         "minimum-viable-product",
         "product-market-fit",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "marktpotentieel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1020,7 +1025,8 @@
         "programma-van-eisen",
         "productontwikkeling",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "marktpotentieel"
       ],
       "services": [
         "analyse"
@@ -1141,7 +1147,8 @@
         "marktanalyse",
         "behoefteanalyse",
         "value-proposition-canvas",
-        "product-market-fit"
+        "product-market-fit",
+        "marktpotentieel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1164,7 +1171,8 @@
         "swot-analyse",
         "haalbaarheidsonderzoek",
         "financieel-plan",
-        "doelgroepanalyse"
+        "doelgroepanalyse",
+        "marktpotentieel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1186,7 +1194,30 @@
         "strategisch-plan",
         "financieel-plan",
         "marktonderzoek-doen",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "marktpotentieel"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "marktpotentieel",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-marktpotentieel.html",
+      "label": "Marktpotentieel berekenen met TAM, SAM en SOM",
+      "summary": "Bereken marktpotentieel in zes stappen met bottom-up- en top-down-berekeningen, verwervingsscenario’s, capaciteitstoetsen en drie invulformats.",
+      "related": [
+        "marktanalyse",
+        "marktonderzoek-doen",
+        "doelgroepanalyse",
+        "klantonderzoek",
+        "product-market-fit",
+        "minimum-viable-product",
+        "financieel-plan",
+        "haalbaarheidsonderzoek",
+        "vijfkrachtenmodel-porter"
       ],
       "services": [
         "analyse"
@@ -1240,14 +1271,6 @@
       "status": "planned",
       "label": "Confrontatiematrix",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/confrontatiematrix/",
-      "service": "analyse"
-    },
-    {
-      "id": "marktpotentieel",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Marktpotentieel (TAM, SAM en SOM)",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktpotentieel/",
       "service": "analyse"
     },
     {
@@ -1510,6 +1533,20 @@
         "vijfkrachtenanalyse",
         "Porter five forces",
         "vijfkrachtenmodel invullen"
+      ]
+    },
+    {
+      "id": "marktpotentieel-berekenen",
+      "intent": "informational",
+      "target": "article:marktpotentieel",
+      "keywords": [
+        "marktpotentieel berekenen",
+        "marktgrootte berekenen",
+        "marktomvang berekenen",
+        "TAM SAM SOM",
+        "TAM SAM SOM berekenen",
+        "marktpotentieel voorbeeld",
+        "market sizing"
       ]
     }
   ]

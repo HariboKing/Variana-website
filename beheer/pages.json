@@ -358,5 +358,11 @@
     "description": "Wat is het vijfkrachtenmodel van Porter? Onderzoek de concurrentiekrachten, beoordeel marktaantrekkelijkheid en vul de matrix in met een uitgewerkt voorbeeld.",
     "body_file": "paginas/kennis-vijfkrachtenmodel-porter.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/vijfkrachtenmodel-porter/"
+  },
+  "kennis-marktpotentieel.html": {
+    "title": "Marktpotentieel berekenen met TAM, SAM en SOM | Variana",
+    "description": "Bereken je marktpotentieel met TAM, SAM en SOM. Gebruik top-down en bottom-up berekeningen, een praktijkvoorbeeld en een invulbaar rekenformat.",
+    "body_file": "paginas/kennis-marktpotentieel.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/marktpotentieel/"
   }
 }
