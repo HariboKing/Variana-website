@@ -166,5 +166,11 @@
     "description": "Maak een marktanalyse in zes stappen. Bereken TAM, SAM en SOM, onderzoek marktstructuur en trends en toets commerciële haalbaarheid met een voorbeeld.",
     "body_file": "paginas/kennis-marktanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktanalyse/"
+  },
+  "kennis-marktonderzoek-met-ai.html": {
+    "title": "Marktonderzoek met AI: prompts en praktijkvalidatie | Variana",
+    "description": "Leer marktonderzoek met AI uitvoeren, bronnen controleren en aannames in de praktijk valideren. Met zes voorbeeldprompts en een controleprotocol.",
+    "body_file": "paginas/kennis-marktonderzoek-met-ai.html",
+    "url": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-met-ai/"
   }
 }

@@ -159,7 +159,8 @@
         "analyse-voorbereiden",
         "ondernemingsplan-met-chatgpt",
         "ondernemingsplan-beoordelen",
-        "marktonderzoek-doen"
+        "marktonderzoek-doen",
+        "marktonderzoek-met-ai"
       ],
       "services": [
         "adviesrapport"
@@ -197,7 +198,8 @@
         "rapport-beoordelen",
         "ondernemingsplan-voorbeeld",
         "kosten-ondernemingsplan",
-        "ondernemingsplan-met-chatgpt"
+        "ondernemingsplan-met-chatgpt",
+        "marktonderzoek-met-ai"
       ],
       "services": [
         "bedrijfsplan"
@@ -251,7 +253,8 @@
         "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
         "rapport-beoordelen",
-        "ondernemingsplan-beoordelen"
+        "ondernemingsplan-beoordelen",
+        "marktonderzoek-met-ai"
       ],
       "services": [
         "bedrijfsplan"
@@ -287,7 +290,8 @@
         "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
         "rapport-beoordelen",
-        "marktanalyse"
+        "marktanalyse",
+        "marktonderzoek-met-ai"
       ],
       "services": [
         "analyse"
@@ -304,7 +308,26 @@
         "marktonderzoek-doen",
         "analyse-voorbereiden",
         "ondernemingsplan-voorbeeld",
-        "ondernemingsplan-beoordelen"
+        "ondernemingsplan-beoordelen",
+        "marktonderzoek-met-ai"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "marktonderzoek-met-ai",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-marktonderzoek-met-ai.html",
+      "label": "Marktonderzoek met AI: wat kan AI onderzoeken en wat moet je valideren?",
+      "summary": "Gebruik AI voor marktverkenning, broncontrole en samenhangende analyses, met zes voorbeeldprompts, praktijkvalidatie en een controleprotocol.",
+      "related": [
+        "marktonderzoek-doen",
+        "marktanalyse",
+        "rapport-beoordelen",
+        "ondernemingsplan-maken-met-ai",
+        "ondernemingsplan-met-chatgpt"
       ],
       "services": [
         "analyse"
@@ -438,14 +461,6 @@
       "status": "planned",
       "label": "Deskresearch en fieldresearch",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/deskresearch-en-fieldresearch/",
-      "service": "analyse"
-    },
-    {
-      "id": "marktonderzoek-met-ai",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Marktonderzoek met AI",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-met-ai/",
       "service": "analyse"
     },
     {
