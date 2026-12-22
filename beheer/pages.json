@@ -136,5 +136,11 @@
     "description": "Bekijk een uitgewerkt ondernemingsplan met fictieve casus, marktanalyse, financiële begrotingen en een invulstructuur voor je eigen bedrijf.",
     "body_file": "paginas/kennis-ondernemingsplan-voorbeeld.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-voorbeeld/"
+  },
+  "kennis-kosten-ondernemingsplan.html": {
+    "title": "Wat kost een ondernemingsplan laten maken? | Variana",
+    "description": "Vergelijk de kosten van een ondernemingsplan laten maken, prijsfactoren, zelf schrijven met AI en uitbesteden. Met rekenvoorbeeld en reguliere tarieven.",
+    "body_file": "paginas/kennis-kosten-ondernemingsplan.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/kosten-ondernemingsplan/"
   }
 }

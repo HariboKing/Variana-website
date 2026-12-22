@@ -170,7 +170,8 @@
       "related": [
         "analyse-voorbereiden",
         "scenarios-vergelijken",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "kosten-ondernemingsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -186,7 +187,8 @@
       "related": [
         "ondernemingsplan-maken",
         "rapport-beoordelen",
-        "ondernemingsplan-voorbeeld"
+        "ondernemingsplan-voorbeeld",
+        "kosten-ondernemingsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -201,7 +203,24 @@
       "summary": "Bekijk een compleet fictief ondernemingsplan met markt- en concurrentieonderzoek, marketing, uitvoering, financiële begrotingen en een invulstructuur.",
       "related": [
         "ondernemingsplan-maken",
-        "ondernemingsplan-maken-met-ai"
+        "ondernemingsplan-maken-met-ai",
+        "kosten-ondernemingsplan"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "kosten-ondernemingsplan",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "published",
+      "file": "kennis-kosten-ondernemingsplan.html",
+      "label": "Wat kost een ondernemingsplan laten maken? Scope, prijzen en verschillen",
+      "summary": "Vergelijk de kosten van zelf schrijven, AI en uitbesteden, met prijsvoorbeelden, een fictieve berekening en de reguliere Variana-tarieven.",
+      "related": [
+        "ondernemingsplan-maken",
+        "ondernemingsplan-maken-met-ai",
+        "ondernemingsplan-voorbeeld"
       ],
       "services": [
         "bedrijfsplan"
@@ -209,14 +228,6 @@
     }
   ],
   "planned": [
-    {
-      "id": "kosten-ondernemingsplan",
-      "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Kosten ondernemingsplan",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/kosten-ondernemingsplan/",
-      "service": "bedrijfsplan"
-    },
     {
       "id": "ondernemingsplan-met-chatgpt",
       "category": "bedrijfsplannen-en-ai",
@@ -553,7 +564,7 @@
     {
       "id": "plan-kosten",
       "intent": "informational",
-      "target": "planned:kosten-ondernemingsplan",
+      "target": "article:kosten-ondernemingsplan",
       "keywords": [
         "kosten bedrijfsplan",
         "prijs ondernemingsplan"
