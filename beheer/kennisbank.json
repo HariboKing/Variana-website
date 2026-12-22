@@ -124,7 +124,8 @@
       "related": [
         "scenarios-vergelijken",
         "rapport-beoordelen",
-        "marktonderzoek-doen"
+        "marktonderzoek-doen",
+        "marktanalyse"
       ],
       "services": [
         "analyse"
@@ -215,7 +216,8 @@
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
         "ondernemingsplan-beoordelen",
-        "marktonderzoek-doen"
+        "marktonderzoek-doen",
+        "marktanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -266,7 +268,8 @@
         "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
         "ondernemingsplan-met-chatgpt",
-        "rapport-beoordelen"
+        "rapport-beoordelen",
+        "marktanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -283,7 +286,25 @@
         "analyse-voorbereiden",
         "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
-        "rapport-beoordelen"
+        "rapport-beoordelen",
+        "marktanalyse"
+      ],
+      "services": [
+        "analyse"
+      ]
+    },
+    {
+      "id": "marktanalyse",
+      "category": "marktonderzoek-en-analyses",
+      "status": "published",
+      "file": "kennis-marktanalyse.html",
+      "label": "Marktanalyse maken: marktgrootte, structuur, trends en kansen",
+      "summary": "Maak een marktanalyse met broncontrole, TAM, SAM en SOM, marktstructuur, trends en een toets van de commerciële haalbaarheid.",
+      "related": [
+        "marktonderzoek-doen",
+        "analyse-voorbereiden",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-beoordelen"
       ],
       "services": [
         "analyse"
@@ -338,14 +359,6 @@
       "label": "Bedrijfsplansoftware vergelijken",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/bedrijfsplansoftware-vergelijken/",
       "service": "bedrijfsplan"
-    },
-    {
-      "id": "marktanalyse",
-      "category": "marktonderzoek-en-analyses",
-      "status": "planned",
-      "label": "Marktanalyse",
-      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktanalyse/",
-      "service": "analyse"
     },
     {
       "id": "swot-analyse",
