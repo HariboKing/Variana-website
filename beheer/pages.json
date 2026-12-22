@@ -292,5 +292,11 @@
     "description": "Maak een Value Proposition Canvas in zes stappen. Met klantprofiel, waardekaart, jobs, pains, gains, voorbeelden, toetscriteria en een invulformat.",
     "body_file": "paginas/kennis-value-proposition-canvas.html",
     "url": "/kennisbank/strategie-en-businessmodellen/value-proposition-canvas/"
+  },
+  "kennis-probleemanalyse.html": {
+    "title": "Probleemanalyse maken: stappenplan, probleemboom en voorbeeld | Variana",
+    "description": "Maak een probleemanalyse in zes stappen. Met probleemboom, 5 Why’s, Ishikawa-diagram, oorzaak-gevolgregister, praktijkvoorbeeld en invulformats.",
+    "body_file": "paginas/kennis-probleemanalyse.html",
+    "url": "/kennisbank/concept-en-productontwikkeling/probleemanalyse/"
   }
 }

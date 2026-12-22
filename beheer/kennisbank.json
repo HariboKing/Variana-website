@@ -337,7 +337,8 @@
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
         "marketingplan",
-        "customer-journey"
+        "customer-journey",
+        "probleemanalyse"
       ],
       "services": [
         "analyse"
@@ -433,7 +434,8 @@
         "ondernemingsplan-voorbeeld",
         "swot-analyse",
         "stakeholderanalyse",
-        "destep-en-pestel-analyse"
+        "destep-en-pestel-analyse",
+        "probleemanalyse"
       ],
       "services": [
         "analyse"
@@ -479,7 +481,8 @@
         "doelgroepanalyse",
         "organisatieblauwdruk",
         "implementatieplan",
-        "customer-journey"
+        "customer-journey",
+        "probleemanalyse"
       ],
       "services": [
         "analyse"
@@ -523,7 +526,8 @@
         "bedrijfsidee-uitwerken",
         "marketingplan",
         "customer-journey",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "probleemanalyse"
       ],
       "services": [
         "analyse"
@@ -571,7 +575,8 @@
         "financieel-plan",
         "implementatieplan",
         "diensten-vergelijken",
-        "customer-journey"
+        "customer-journey",
+        "probleemanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -594,7 +599,8 @@
         "haalbaarheidsonderzoek",
         "businesscase",
         "business-model-canvas",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "probleemanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -621,7 +627,8 @@
         "financieel-plan",
         "implementatieplan",
         "adviesrapport",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "probleemanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -851,10 +858,32 @@
         "doelgroepanalyse",
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
-        "concurrentieanalyse"
+        "concurrentieanalyse",
+        "probleemanalyse"
       ],
       "services": [
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "probleemanalyse",
+      "category": "concept-en-productontwikkeling",
+      "status": "published",
+      "file": "kennis-probleemanalyse.html",
+      "label": "Probleemanalyse maken: oorzaken, gevolgen en probleemeigenaren",
+      "summary": "Onderzoek een probleem in zes stappen met een probleemboom, 5 Why’s, Ishikawa, oorzaak-gevolgregister en invulformats voor toetsbare probleemstellingen.",
+      "related": [
+        "bedrijfsidee-uitwerken",
+        "omgevingsanalyse",
+        "stakeholderanalyse",
+        "doelgroepanalyse",
+        "value-proposition-canvas",
+        "haalbaarheidsonderzoek",
+        "marktonderzoek-doen",
+        "organisatieblauwdruk"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -1047,6 +1076,19 @@
         "value proposition canvas voorbeeld",
         "waardepropositiecanvas",
         "waardepropositie maken"
+      ]
+    },
+    {
+      "id": "probleemanalyse-uitwerken",
+      "intent": "informational",
+      "target": "article:probleemanalyse",
+      "keywords": [
+        "probleemanalyse maken",
+        "probleemanalyse voorbeeld",
+        "probleemboom maken",
+        "oorzakenanalyse maken",
+        "ishikawa diagram voorbeeld",
+        "5 whys methode"
       ]
     }
   ]
