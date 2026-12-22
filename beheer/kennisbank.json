@@ -336,7 +336,8 @@
         "kosten-marktonderzoek",
         "bedrijfsidee-uitwerken",
         "haalbaarheidsonderzoek",
-        "marketingplan"
+        "marketingplan",
+        "customer-journey"
       ],
       "services": [
         "analyse"
@@ -476,7 +477,8 @@
         "destep-en-pestel-analyse",
         "doelgroepanalyse",
         "organisatieblauwdruk",
-        "implementatieplan"
+        "implementatieplan",
+        "customer-journey"
       ],
       "services": [
         "analyse"
@@ -518,7 +520,8 @@
         "kosten-marktonderzoek",
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken",
-        "marketingplan"
+        "marketingplan",
+        "customer-journey"
       ],
       "services": [
         "analyse"
@@ -565,7 +568,8 @@
         "business-model-canvas",
         "financieel-plan",
         "implementatieplan",
-        "diensten-vergelijken"
+        "diensten-vergelijken",
+        "customer-journey"
       ],
       "services": [
         "bedrijfsplan"
@@ -685,7 +689,8 @@
         "haalbaarheidsonderzoek",
         "business-model-canvas",
         "financieel-plan",
-        "implementatieplan"
+        "implementatieplan",
+        "customer-journey"
       ],
       "services": [
         "adviesrapport"
@@ -707,7 +712,8 @@
         "ondernemingsplan-voorbeeld",
         "marketingplan",
         "organisatieblauwdruk",
-        "financieel-plan"
+        "financieel-plan",
+        "customer-journey"
       ],
       "services": [
         "adviesrapport"
@@ -752,7 +758,8 @@
         "marketingplan",
         "stakeholderanalyse",
         "ondernemingsplan-voorbeeld",
-        "adviesrapport"
+        "adviesrapport",
+        "customer-journey"
       ],
       "services": [
         "bedrijfsplan"
@@ -801,6 +808,26 @@
         "adviesrapport",
         "analyse",
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "customer-journey",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-customer-journey.html",
+      "label": "Customer journey maken: contactmomenten, frictie en bewijs",
+      "summary": "Breng de klantreis in zes stappen in kaart, met twee samenhangende B2B-klantreizen, een B2C-voorbeeld, meetbare verbeteracties en een tweedelige invulmatrix.",
+      "related": [
+        "marketingplan",
+        "doelgroepanalyse",
+        "business-model-canvas",
+        "stakeholderanalyse",
+        "marktonderzoek-doen",
+        "implementatieplan",
+        "organisatieblauwdruk"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -970,6 +997,17 @@
       "keywords": [
         "marktonderzoek uitvoeren",
         "marktonderzoek stappenplan"
+      ]
+    },
+    {
+      "id": "klantreis-uitwerken",
+      "intent": "informational",
+      "target": "article:customer-journey",
+      "keywords": [
+        "customer journey maken",
+        "customer journey map",
+        "customer journey voorbeeld",
+        "klantreis in kaart brengen"
       ]
     }
   ]

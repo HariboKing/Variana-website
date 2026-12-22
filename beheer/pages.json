@@ -280,5 +280,11 @@
     "description": "Ontdek het verschil tussen een marktanalyse, adviesrapport en bedrijfsplan of blauwdruk. Vergelijk de drie uitwerkingen met een voorbeeld en keuzehulp.",
     "body_file": "paginas/kennis-diensten-vergelijken.html",
     "url": "/kennisbank/advies-besluitvorming-en-ai/diensten-vergelijken/"
+  },
+  "kennis-customer-journey.html": {
+    "title": "Customer journey maken: zes stappen, voorbeelden en invulformat | Variana",
+    "description": "Maak een customer journey map in zes stappen. Met B2B- en B2C-voorbeelden, touchpoints, fricties, bewijs, KPI’s en een herbruikbare klantreismatrix.",
+    "body_file": "paginas/kennis-customer-journey.html",
+    "url": "/kennisbank/marketing-en-verkoop/customer-journey/"
   }
 }
