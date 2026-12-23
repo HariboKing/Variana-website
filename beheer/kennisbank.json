@@ -635,7 +635,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "go-to-market-strategie"
       ],
       "services": [
         "analyse"
@@ -893,7 +894,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "go-to-market-strategie"
       ],
       "services": [
         "adviesrapport"
@@ -1018,7 +1020,8 @@
         "financieringsbegroting",
         "risicoanalyse",
         "beslismatrix",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1090,7 +1093,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "go-to-market-strategie"
       ],
       "services": [
         "adviesrapport"
@@ -1424,7 +1428,8 @@
         "prijsstrategie",
         "omzetprognose",
         "unit-economics",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1551,7 +1556,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "go-to-market-strategie"
       ],
       "services": [
         "adviesrapport",
@@ -1610,7 +1616,8 @@
         "strategisch-plan",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "go-to-market-strategie"
       ],
       "services": [
         "adviesrapport",
@@ -1673,7 +1680,8 @@
         "minimum-viable-product",
         "financieel-plan",
         "salesplan",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "go-to-market-strategie"
       ],
       "services": [
         "adviesrapport",
@@ -1715,7 +1723,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "risicoanalyse",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "go-to-market-strategie"
       ],
       "services": [
         "adviesrapport",
@@ -1865,7 +1874,8 @@
         "financiele-scenarioanalyse",
         "risicoanalyse",
         "beslismatrix",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan",
@@ -2025,7 +2035,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -2058,7 +2069,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -2216,7 +2228,8 @@
         "risicoanalyse",
         "beslismatrix",
         "ondernemingsplan-investeerders",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -2279,7 +2292,8 @@
         "scenarios-vergelijken",
         "risicoanalyse",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -2395,10 +2409,39 @@
         "liquiditeitsbegroting",
         "salesplan",
         "product-market-fit",
-        "ondernemingsplan-maken"
+        "ondernemingsplan-maken",
+        "go-to-market-strategie"
       ],
       "services": [
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "go-to-market-strategie",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-go-to-market-strategie.html",
+      "label": "Go-to-marketstrategie: van validatie naar marktintroductie",
+      "summary": "Maak een go-to-marketstrategie met een gefaseerde marktintroductie, verkoopkanalen, KPI’s, capaciteitstoets en vier invulformats.",
+      "related": [
+        "marketingplan",
+        "salesplan",
+        "product-market-fit",
+        "customer-journey",
+        "implementatieplan",
+        "bedrijf-startklaar-maken",
+        "capaciteitsplanning",
+        "omzetprognose",
+        "liquiditeitsbegroting",
+        "financiele-scenarioanalyse",
+        "doelgroepanalyse",
+        "positionering-en-usp",
+        "marketingmix",
+        "unit-economics",
+        "groeistrategie"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -3394,6 +3437,21 @@
         "go no go checklist",
         "bedrijf startklaar checklist"
       ]
+    },
+    {
+      "id": "go-to-market-strategie",
+      "intent": "informational",
+      "target": "article:go-to-market-strategie",
+      "keywords": [
+        "go to market strategie",
+        "go-to-market plan",
+        "marktintroductie strategie",
+        "product lanceren",
+        "go-to-marketstrategie",
+        "go-to-marketstrategie maken",
+        "marktintroductieplan",
+        "gtm strategie"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3896,6 +3954,11 @@
           },
           {
             "article": "salesplan",
+            "role": "verdieping",
+            "step": "marketingplan"
+          },
+          {
+            "article": "go-to-market-strategie",
             "role": "verdieping",
             "step": "marketingplan"
           }
