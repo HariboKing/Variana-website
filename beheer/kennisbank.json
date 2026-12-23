@@ -616,7 +616,8 @@
         "verdienmodel",
         "marktsegmentatie",
         "positionering-en-usp",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "analyse"
@@ -824,7 +825,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "adviesrapport"
@@ -885,7 +887,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -911,7 +914,8 @@
         "interne-analyse",
         "programma-van-eisen",
         "productrealisatie",
-        "groeistrategie"
+        "groeistrategie",
+        "salesplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -982,7 +986,8 @@
         "productontwikkeling",
         "marktsegmentatie",
         "positionering-en-usp",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "adviesrapport"
@@ -1123,7 +1128,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "analyse"
@@ -1252,7 +1258,8 @@
         "verdienmodel",
         "positionering-en-usp",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -1331,7 +1338,8 @@
         "verdienmodel",
         "groeistrategie",
         "marktsegmentatie",
-        "prijsstrategie"
+        "prijsstrategie",
+        "salesplan"
       ],
       "services": [
         "analyse"
@@ -1359,7 +1367,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "adviesrapport"
@@ -1416,7 +1425,8 @@
         "groeistrategie",
         "positionering-en-usp",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "adviesrapport",
@@ -1444,7 +1454,8 @@
         "verdienmodel",
         "strategisch-plan",
         "prijsstrategie",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "adviesrapport",
@@ -1472,7 +1483,8 @@
         "marktpotentieel",
         "minimum-viable-product",
         "product-market-fit",
-        "marketingmix"
+        "marketingmix",
+        "salesplan"
       ],
       "services": [
         "adviesrapport",
@@ -1499,7 +1511,35 @@
         "productontwikkeling",
         "productrealisatie",
         "minimum-viable-product",
-        "financieel-plan"
+        "financieel-plan",
+        "salesplan"
+      ],
+      "services": [
+        "adviesrapport",
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "salesplan",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-salesplan.html",
+      "label": "Salesplan maken: doelgroep, kanalen, pipeline en opvolging",
+      "summary": "Maak een verkoopplan in zes stappen met verkoopkanalen, kwalificatie, conversies, salespipeline, acquisitiekosten, capaciteit en drie invulformats.",
+      "related": [
+        "marketingplan",
+        "marketingmix",
+        "marktsegmentatie",
+        "doelgroepanalyse",
+        "positionering-en-usp",
+        "prijsstrategie",
+        "marktpotentieel",
+        "customer-journey",
+        "klantonderzoek",
+        "financieel-plan",
+        "implementatieplan",
+        "verdienmodel",
+        "minimum-viable-product"
       ],
       "services": [
         "adviesrapport",
@@ -2124,6 +2164,25 @@
         "4 p's marketing",
         "7 p's marketing",
         "marketingmix invullen"
+      ]
+    },
+    {
+      "id": "salesplan-maken",
+      "intent": "informational",
+      "target": "article:salesplan",
+      "keywords": [
+        "salesplan maken",
+        "salesplan",
+        "salesplan voorbeeld",
+        "verkoopplan maken",
+        "verkoopplan",
+        "salesfunnel",
+        "salesfunnel berekenen",
+        "salespipeline",
+        "salespipeline voorbeeld",
+        "salesplan invulformat",
+        "verkoopcapaciteit",
+        "acquisitiekosten berekenen"
       ]
     }
   ],

@@ -395,5 +395,11 @@
     "description": "Maak een marketingmix met de 4P, 5P en 7P. Ontwerp product, prijs, distributie, promotie, mensen, proces en bewijs met voorbeelden en drie invulformats.",
     "body_file": "paginas/kennis-marketingmix.html",
     "url": "/kennisbank/marketing-en-verkoop/marketingmix/"
+  },
+  "kennis-salesplan.html": {
+    "title": "Salesplan maken: doelgroep, kanalen, pipeline en opvolging | Variana",
+    "description": "Maak een salesplan met concrete verkoopdoelen, een salesfunnel, pipeline, opvolging en capaciteitsberekening. Met praktijkvoorbeeld en invulformats.",
+    "body_file": "paginas/kennis-salesplan.html",
+    "url": "/kennisbank/marketing-en-verkoop/salesplan/"
   }
 }
