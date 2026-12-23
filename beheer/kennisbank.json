@@ -761,7 +761,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan"
@@ -795,7 +796,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "adviesrapport"
@@ -934,7 +936,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan"
@@ -1462,7 +1465,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "werkkapitaal"
       ],
       "services": [
         "adviesrapport"
@@ -1496,7 +1500,8 @@
         "personeelsplan",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "werkkapitaal"
       ],
       "services": [
         "adviesrapport",
@@ -1656,7 +1661,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "werkkapitaal"
       ],
       "services": [
         "adviesrapport",
@@ -1690,7 +1696,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan",
@@ -1793,7 +1800,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan",
@@ -1941,7 +1949,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan"
@@ -1970,7 +1979,8 @@
         "product-market-fit",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan"
@@ -1998,7 +2008,8 @@
         "marketingplan",
         "groeistrategie",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan"
@@ -2025,7 +2036,8 @@
         "haalbaarheidsonderzoek",
         "salesplan",
         "groeistrategie",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "werkkapitaal"
       ],
       "services": [
         "bedrijfsplan"
@@ -2051,7 +2063,34 @@
         "personeelsplan",
         "haalbaarheidsonderzoek",
         "werkpakketten",
-        "implementatieplan"
+        "implementatieplan",
+        "werkkapitaal"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "werkkapitaal",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-werkkapitaal.html",
+      "label": "Werkkapitaal berekenen: voorraad, debiteuren en crediteuren",
+      "summary": "Bereken netto-operationeel werkkapitaal, DSO, DIO, DPO en de kascyclus met maandvoorbeelden, betaaltermijnscenario’s en vier invulformats.",
+      "related": [
+        "financieel-plan",
+        "investeringsbegroting",
+        "exploitatiebegroting",
+        "omzetprognose",
+        "unit-economics",
+        "break-even-berekenen",
+        "businesscase",
+        "haalbaarheidsonderzoek",
+        "groeistrategie",
+        "salesplan",
+        "bedrijfsprocessen",
+        "capaciteitsplanning",
+        "verdienmodel"
       ],
       "services": [
         "bedrijfsplan"
@@ -2932,6 +2971,28 @@
         "investeringsbegroting onderneming",
         "investeringsbegroting opstellen"
       ]
+    },
+    {
+      "id": "werkkapitaal-berekenen",
+      "intent": "informational",
+      "target": "article:werkkapitaal",
+      "keywords": [
+        "werkkapitaal berekenen",
+        "werkkapitaal",
+        "netto werkkapitaal",
+        "werkkapitaal behoefte",
+        "werkkapitaal formule",
+        "netto-operationeel werkkapitaal",
+        "werkkapitaal voorbeeld",
+        "werkkapitaalbehoefte berekenen",
+        "DSO berekenen",
+        "DIO berekenen",
+        "DPO berekenen",
+        "cash conversion cycle berekenen",
+        "debiteurendagen berekenen",
+        "crediteurendagen berekenen",
+        "werkkapitaal invulformat"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3611,6 +3672,11 @@
           },
           {
             "article": "investeringsbegroting",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "werkkapitaal",
             "role": "verdieping",
             "step": "financieel-plan"
           }

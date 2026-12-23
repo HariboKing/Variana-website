@@ -479,5 +479,11 @@
     "description": "Maak een investeringsbegroting met aanschaf, huur, aanloopkosten en kasruimte. Inclusief uitgewerkt voorbeeld, berekeningen en invulformats.",
     "body_file": "paginas/kennis-investeringsbegroting.html",
     "url": "/kennisbank/financiele-planning/investeringsbegroting/"
+  },
+  "kennis-werkkapitaal.html": {
+    "title": "Werkkapitaal berekenen: formule, voorbeeld en invulformat | Variana",
+    "description": "Bereken netto werkkapitaal met voorraad, debiteuren en crediteuren. Leer DSO, DIO en DPO toepassen met voorbeelden en invulformats.",
+    "body_file": "paginas/kennis-werkkapitaal.html",
+    "url": "/kennisbank/financiele-planning/werkkapitaal/"
   }
 }
