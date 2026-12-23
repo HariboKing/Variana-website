@@ -551,5 +551,11 @@
     "description": "Leer bedrijfsprocessen verbeteren met PDCA, oorzaakanalyse en een meetbaar experiment. Inclusief voorbeeld, verbeterregister en vier invulformats.",
     "body_file": "paginas/kennis-bedrijfsprocessen-verbeteren.html",
     "url": "/kennisbank/organisatie-en-realisatie/bedrijfsprocessen-verbeteren/"
+  },
+  "kennis-service-blueprint.html": {
+    "title": "Service Blueprint maken: voorbeeld, stappen en template | Variana",
+    "description": "Maak een Service Blueprint die klantreis en interne processen verbindt. Inclusief frontstage, backstage, uitgewerkt voorbeeld en invulbare template.",
+    "body_file": "paginas/kennis-service-blueprint.html",
+    "url": "/kennisbank/marketing-en-verkoop/service-blueprint/"
   }
 }

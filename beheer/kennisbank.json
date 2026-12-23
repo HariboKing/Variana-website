@@ -897,7 +897,8 @@
         "werkpakketten",
         "unit-economics",
         "exploitatiebegroting",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "service-blueprint"
       ],
       "services": [
         "adviesrapport"
@@ -1026,7 +1027,8 @@
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -1100,7 +1102,8 @@
         "marketingmix",
         "salesplan",
         "go-to-market-strategie",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "adviesrapport"
@@ -1248,7 +1251,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "service-blueprint"
       ],
       "services": [
         "analyse"
@@ -1369,7 +1373,8 @@
         "projectplanning",
         "risicoanalyse",
         "bedrijf-startklaar-maken",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -1437,7 +1442,8 @@
         "unit-economics",
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -1771,7 +1777,8 @@
         "werkkapitaal",
         "bedrijf-aansturen",
         "financieel-management",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan",
@@ -1891,7 +1898,8 @@
         "go-to-market-strategie",
         "bedrijf-aansturen",
         "financieel-management",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan",
@@ -1922,7 +1930,8 @@
         "functieprofiel",
         "projectplanning",
         "bedrijf-aansturen",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -2361,7 +2370,8 @@
         "bedrijf-startklaar-maken",
         "bedrijf-aansturen",
         "financieel-management",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -2451,7 +2461,8 @@
         "ondernemingsplan-maken",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -2480,7 +2491,8 @@
         "marketingmix",
         "unit-economics",
         "groeistrategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "service-blueprint"
       ],
       "services": [
         "adviesrapport"
@@ -2510,7 +2522,8 @@
         "functieprofiel",
         "unit-economics",
         "financieel-management",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "adviesrapport"
@@ -2539,7 +2552,8 @@
         "risicoanalyse",
         "bedrijfsprocessen",
         "ondernemingsplan-investeerders",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint"
       ],
       "services": [
         "bedrijfsplan"
@@ -2567,7 +2581,36 @@
         "customer-journey",
         "beslismatrix",
         "financiele-scenarioanalyse",
-        "unit-economics"
+        "unit-economics",
+        "service-blueprint"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "service-blueprint",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-service-blueprint.html",
+      "label": "Service Blueprint maken: van klantreis naar interne processen",
+      "summary": "Maak een Service Blueprint die klantreis en interne processen verbindt. Inclusief frontstage, backstage, uitgewerkt voorbeeld en invulbare template.",
+      "related": [
+        "customer-journey",
+        "bedrijfsprocessen",
+        "organisatiestructuur",
+        "bedrijfsprocessen-verbeteren",
+        "bedrijf-aansturen",
+        "financieel-management",
+        "capaciteitsplanning",
+        "risicoanalyse",
+        "productrealisatie",
+        "implementatieplan",
+        "bedrijf-startklaar-maken",
+        "klantonderzoek",
+        "product-market-fit",
+        "go-to-market-strategie",
+        "marketingplan"
       ],
       "services": [
         "adviesrapport"
@@ -3626,6 +3669,21 @@
         "oorzaakanalyse",
         "procesverbetering voorbeeld"
       ]
+    },
+    {
+      "id": "service-blueprint",
+      "intent": "informational",
+      "target": "article:service-blueprint",
+      "keywords": [
+        "service blueprint maken",
+        "service blueprint voorbeeld",
+        "service blueprint template",
+        "service blueprint klantreis",
+        "service blueprinting",
+        "service design blueprint",
+        "service blueprint stappen",
+        "frontstage backstage service blueprint"
+      ]
     }
   ],
   "developmentRoute": {
@@ -4135,6 +4193,11 @@
             "article": "go-to-market-strategie",
             "role": "verdieping",
             "step": "marketingplan"
+          },
+          {
+            "article": "service-blueprint",
+            "role": "verdieping",
+            "step": "customer-journey"
           }
         ],
         "feedback": [
