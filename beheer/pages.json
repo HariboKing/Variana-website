@@ -419,5 +419,11 @@
     "description": "Maak een competentieanalyse vanuit werkpakketten. Bepaal kennis, vaardigheden, minimumniveaus en tekorten met een competentiematrix, voorbeeld en invulformat.",
     "body_file": "paginas/kennis-competentieanalyse.html",
     "url": "/kennisbank/organisatie-en-realisatie/competentieanalyse/"
+  },
+  "kennis-capaciteitsplanning.html": {
+    "title": "Capaciteitsplanning maken: uren, FTE en knelpunten | Variana",
+    "description": "Maak een capaciteitsplanning met urenramingen, FTE, bezettingsgraad en knelpunten. Vergelijk werklast en beschikbare capaciteit met voorbeelden en invulformats.",
+    "body_file": "paginas/kennis-capaciteitsplanning.html",
+    "url": "/kennisbank/organisatie-en-realisatie/capaciteitsplanning/"
   }
 }

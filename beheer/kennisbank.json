@@ -674,7 +674,8 @@
         "productrealisatie",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -744,7 +745,8 @@
         "groeistrategie",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -900,7 +902,8 @@
         "salesplan",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -930,7 +933,8 @@
         "salesplan",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1112,7 +1116,8 @@
         "vijfkrachtenmodel-porter",
         "groeistrategie",
         "bedrijfsprocessen",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "analyse"
@@ -1258,7 +1263,8 @@
         "marketingmix",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1291,7 +1297,8 @@
         "salesplan",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1371,7 +1378,8 @@
         "groeistrategie",
         "marktsegmentatie",
         "prijsstrategie",
-        "salesplan"
+        "salesplan",
+        "capaciteitsplanning"
       ],
       "services": [
         "analyse"
@@ -1428,7 +1436,8 @@
         "product-market-fit",
         "scenarios-vergelijken",
         "marktsegmentatie",
-        "prijsstrategie"
+        "prijsstrategie",
+        "capaciteitsplanning"
       ],
       "services": [
         "adviesrapport",
@@ -1516,7 +1525,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "capaciteitsplanning"
       ],
       "services": [
         "adviesrapport",
@@ -1575,7 +1585,8 @@
         "minimum-viable-product",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "adviesrapport",
@@ -1604,7 +1615,8 @@
         "financieel-plan",
         "minimum-viable-product",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan",
@@ -1632,7 +1644,8 @@
         "minimum-viable-product",
         "financieel-plan",
         "businesscase",
-        "competentieanalyse"
+        "competentieanalyse",
+        "capaciteitsplanning"
       ],
       "services": [
         "bedrijfsplan",
@@ -1659,7 +1672,36 @@
         "haalbaarheidsonderzoek",
         "salesplan",
         "financieel-plan",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "capaciteitsplanning"
+      ],
+      "services": [
+        "bedrijfsplan",
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "capaciteitsplanning",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-capaciteitsplanning.html",
+      "label": "Capaciteitsplanning maken: uren, FTE en knelpunten",
+      "summary": "Bereken benodigde uren, beschikbare capaciteit en FTE, toets pieken en reserves met twee praktijkvoorbeelden en drie invulformats.",
+      "related": [
+        "werkpakketten",
+        "competentieanalyse",
+        "bedrijfsprocessen",
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "productrealisatie",
+        "interne-analyse",
+        "groeistrategie",
+        "salesplan",
+        "financieel-plan",
+        "haalbaarheidsonderzoek",
+        "minimum-viable-product",
+        "prijsstrategie",
+        "marktpotentieel"
       ],
       "services": [
         "bedrijfsplan",
@@ -2361,6 +2403,27 @@
         "competentie gap analyse",
         "competentieanalyse invulformat"
       ]
+    },
+    {
+      "id": "capaciteitsplanning-maken",
+      "intent": "informational",
+      "target": "article:capaciteitsplanning",
+      "keywords": [
+        "capaciteitsplanning",
+        "capaciteitsplanning maken",
+        "capaciteitsplanning voorbeeld",
+        "capaciteitsanalyse",
+        "capaciteitsanalyse maken",
+        "capaciteit berekenen",
+        "FTE berekenen",
+        "benodigde FTE berekenen",
+        "bezettingsgraad berekenen",
+        "werklast berekenen",
+        "urenraming maken",
+        "capaciteitsplanning invulformat",
+        "resource levelling",
+        "resource smoothing"
+      ]
     }
   ],
   "developmentRoute": {
@@ -2932,6 +2995,11 @@
           },
           {
             "article": "competentieanalyse",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "capaciteitsplanning",
             "role": "verdieping",
             "step": "organisatieblauwdruk"
           }
