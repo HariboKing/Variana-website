@@ -251,7 +251,8 @@
         "business-model-canvas",
         "financieel-plan",
         "diensten-vergelijken",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -763,7 +764,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -799,7 +801,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "adviesrapport"
@@ -940,7 +943,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -978,7 +982,8 @@
         "projectplanning",
         "omzetprognose",
         "investeringsbegroting",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1506,7 +1511,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "adviesrapport",
@@ -1808,7 +1814,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan",
@@ -1927,7 +1934,8 @@
         "omzetprognose",
         "exploitatiebegroting",
         "investeringsbegroting",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1959,7 +1967,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1990,7 +1999,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2020,7 +2030,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2049,7 +2060,8 @@
         "groeistrategie",
         "investeringsbegroting",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2077,7 +2089,8 @@
         "werkpakketten",
         "implementatieplan",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2104,7 +2117,8 @@
         "bedrijfsprocessen",
         "capaciteitsplanning",
         "verdienmodel",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "financieringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2131,7 +2145,36 @@
         "salesplan",
         "capaciteitsplanning",
         "projectplanning",
-        "implementatieplan"
+        "implementatieplan",
+        "financieringsbegroting"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "financieringsbegroting",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-financieringsbegroting.html",
+      "label": "Financieringsbegroting maken: financieringsbehoefte en dekking",
+      "summary": "Bereken je financieringsbehoefte, kasbuffer en financieringsgat. Vergelijk dekking met twee uitgewerkte voorbeelden en vijf invulformats.",
+      "related": [
+        "financieel-plan",
+        "investeringsbegroting",
+        "liquiditeitsbegroting",
+        "exploitatiebegroting",
+        "werkkapitaal",
+        "omzetprognose",
+        "unit-economics",
+        "break-even-berekenen",
+        "haalbaarheidsonderzoek",
+        "businesscase",
+        "groeistrategie",
+        "capaciteitsplanning",
+        "projectplanning",
+        "implementatieplan",
+        "ondernemingsplan-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -3049,6 +3092,21 @@
         "kasprognose",
         "cashflowprognose"
       ]
+    },
+    {
+      "id": "financieringsbegroting-maken",
+      "intent": "informational",
+      "target": "article:financieringsbegroting",
+      "keywords": [
+        "financieringsbegroting maken",
+        "financieringsplan",
+        "financieringsbegroting voorbeeld",
+        "financiering begroten",
+        "financieringsbegroting",
+        "financieringsbegroting opstellen",
+        "financieringsbehoefte berekenen",
+        "financieringsgat berekenen"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3738,6 +3796,11 @@
           },
           {
             "article": "liquiditeitsbegroting",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "financieringsbegroting",
             "role": "verdieping",
             "step": "financieel-plan"
           }

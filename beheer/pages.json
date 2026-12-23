@@ -491,5 +491,11 @@
     "description": "Maak een liquiditeitsbegroting met een twaalfmaands voorbeeld, betaaltermijnscenario’s, kasbufferberekening en vier invulformats.",
     "body_file": "paginas/kennis-liquiditeitsbegroting.html",
     "url": "/kennisbank/financiele-planning/liquiditeitsbegroting/"
+  },
+  "kennis-financieringsbegroting.html": {
+    "title": "Financieringsbegroting maken: voorbeeld, formule en format | Variana",
+    "description": "Bereken je financieringsbehoefte, kasbuffer en financieringsgat. Vergelijk dekking met twee uitgewerkte voorbeelden en vijf invulformats.",
+    "body_file": "paginas/kennis-financieringsbegroting.html",
+    "url": "/kennisbank/financiele-planning/financieringsbegroting/"
   }
 }
