@@ -758,7 +758,8 @@
         "projectplanning",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "bedrijfsplan"
@@ -790,7 +791,8 @@
         "werkpakketten",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "adviesrapport"
@@ -927,7 +929,8 @@
         "projectplanning",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1420,7 +1423,8 @@
         "salesplan",
         "capaciteitsplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "break-even-berekenen"
       ],
       "services": [
         "analyse"
@@ -1452,7 +1456,8 @@
         "salesplan",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "adviesrapport"
@@ -1485,7 +1490,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "adviesrapport",
@@ -1577,7 +1583,8 @@
         "capaciteitsplanning",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "adviesrapport",
@@ -1643,7 +1650,8 @@
         "projectplanning",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "adviesrapport",
@@ -1777,7 +1785,8 @@
         "projectplanning",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "bedrijfsplan",
@@ -1837,7 +1846,8 @@
         "projectplanning",
         "omzetprognose",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1920,7 +1930,8 @@
         "businesscase",
         "product-market-fit",
         "unit-economics",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1947,7 +1958,8 @@
         "haalbaarheidsonderzoek",
         "groeistrategie",
         "product-market-fit",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "break-even-berekenen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1973,6 +1985,33 @@
         "projectplanning",
         "salesplan",
         "marketingplan",
+        "groeistrategie",
+        "break-even-berekenen"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "break-even-berekenen",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-break-even-berekenen.html",
+      "label": "Break-evenpunt berekenen: formule, voorbeeld en beperkingen",
+      "summary": "Bereken break-evenafzet, break-evenomzet, doelresultaat en veiligheidsmarge met een grafiek, verkoopmix, kostenstappen en drie invulformats.",
+      "related": [
+        "financieel-plan",
+        "omzetprognose",
+        "unit-economics",
+        "exploitatiebegroting",
+        "prijsstrategie",
+        "verdienmodel",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "marktpotentieel",
+        "businesscase",
+        "haalbaarheidsonderzoek",
+        "salesplan",
         "groeistrategie"
       ],
       "services": [
@@ -2819,6 +2858,26 @@
         "exploitatiebegroting per maand",
         "winstbegroting"
       ]
+    },
+    {
+      "id": "break-even-berekenen",
+      "intent": "informational",
+      "target": "article:break-even-berekenen",
+      "keywords": [
+        "break even berekenen",
+        "break-evenpunt berekenen",
+        "break-even analyse",
+        "break-evenanalyse",
+        "break even point",
+        "break even omzet",
+        "break-evenafzet berekenen",
+        "break-evenomzet berekenen",
+        "break even formule",
+        "break-even voorbeeld",
+        "break-even grafiek",
+        "veiligheidsmarge berekenen",
+        "break-even invulformat"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3490,6 +3549,11 @@
             "article": "exploitatiebegroting",
             "role": "verdieping",
             "step": "financieel-plan"
+          },
+          {
+            "article": "break-even-berekenen",
+            "role": "verdieping",
+            "step": "haalbaarheid-financieel"
           }
         ],
         "feedback": [

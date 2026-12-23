@@ -467,5 +467,11 @@
     "description": "Maak een exploitatiebegroting met omzet, variabele en vaste kosten en resultaat. Inclusief maandvoorbeeld, scenario’s en invulformat.",
     "body_file": "paginas/kennis-exploitatiebegroting.html",
     "url": "/kennisbank/financiele-planning/exploitatiebegroting/"
+  },
+  "kennis-break-even-berekenen.html": {
+    "title": "Break-evenpunt berekenen: formule en rekenvoorbeeld | Variana",
+    "description": "Bereken je break-evenafzet en break-evenomzet met duidelijke formules, een uitgewerkt voorbeeld, capaciteitstoets en invulformat.",
+    "body_file": "paginas/kennis-break-even-berekenen.html",
+    "url": "/kennisbank/financiele-planning/break-even-berekenen/"
   }
 }
