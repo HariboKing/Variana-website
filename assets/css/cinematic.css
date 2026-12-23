@@ -100,3 +100,7 @@
 @media (max-width: 360px) {
   .cinematic-hero { background-position: 70% center; }
 }
+
+@media (width <= 600px) {
+  .cinematic-hero { background-image: url('../images/variana-city-hero-mobile.webp'); }
+}

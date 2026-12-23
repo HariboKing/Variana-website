@@ -125,3 +125,15 @@
   .development-io { grid-template-columns: minmax(0, 1fr); }
   .development-io dd { margin-bottom: 8px; }
 }
+
+.knowledge-index-layout { padding-top: clamp(26px, 4vw, 48px); }
+.service-route-invite {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-inline-start: 2px solid var(--teal);
+  background: var(--surface);
+}
+.service-route-invite p { margin: 0 0 4px; color: var(--text); font-weight: 600; }
+.service-route-invite .text-link { font-size: 15px; text-decoration: underline; text-underline-offset: .18em; }

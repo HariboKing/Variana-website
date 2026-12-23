@@ -41,7 +41,7 @@ BRAND_TAGLINE = 'Virtual Assistant for Research, Intelligence And Navigational A
 def brand(is_header=False):
     attrs = ' aria-label="Variana, naar home" aria-describedby="header-brand-tagline"' if is_header else ''
     tagline_id = ' id="header-brand-tagline"' if is_header else ''
-    return f'<a class="brand" href="index.html"{attrs}><img src="assets/images/variana-mark.png" alt="" width="38" height="38"><span class="brand-name">VARIANA</span><em class="brand-tagline" lang="en"{tagline_id}>{BRAND_TAGLINE}</em></a>'
+    return f'<a class="brand" href="index.html"{attrs}><img src="assets/images/variana-mark-small.webp" alt="" width="38" height="38"><span class="brand-name">VARIANA</span><em class="brand-tagline" lang="en"{tagline_id}>{BRAND_TAGLINE}</em></a>'
 
 def language_switch():
     flags = {'nl': '<svg width="21" height="14" viewBox="0 0 21 14" aria-hidden="true"><path fill="#ae1c28" d="M0 0h21v4.67H0z"/><path fill="#fff" d="M0 4.67h21v4.66H0z"/><path fill="#21468b" d="M0 9.33h21V14H0z"/></svg>', 'gb': '<svg width="21" height="14" viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="m0 0 60 40m0-40L0 40"/><path stroke="#c8102e" stroke-width="3" d="m0 0 60 40m0-40L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="7" d="M30 0v40M0 20h60"/></svg>'}
@@ -166,7 +166,7 @@ for filename, page in pages.items():
         extra_scripts+=f'<link rel="stylesheet" href="assets/css/system-explorer.css?v={system_css_version}"><script src="assets/js/system-explorer.js?v={system_js_version}" defer></script>'
     if filename=='index.html':
         cinematic_css_version=hashlib.sha256((SITE/'assets/css/cinematic.css').read_bytes()).hexdigest()[:12]
-        extra_scripts=f'<link rel="preload" as="image" href="assets/images/variana-city-hero.webp" type="image/webp" fetchpriority="high"><link rel="stylesheet" href="assets/css/cinematic.css?v={cinematic_css_version}">'
+        extra_scripts=f'<link rel="preload" as="image" href="assets/images/variana-city-hero-mobile.webp" type="image/webp" media="(width <= 600px)" fetchpriority="high"><link rel="preload" as="image" href="assets/images/variana-city-hero.webp" type="image/webp" media="(width > 600px)" fetchpriority="high"><link rel="stylesheet" href="assets/css/cinematic.css?v={cinematic_css_version}">'
     if '<!-- PROPOSITIONS -->' in source_body or 'desktop-presentation' in body or filename == 'software.html':
         product_css_version=hashlib.sha256((SITE/'assets/css/product.css').read_bytes()).hexdigest()[:12]
         extra_scripts+=f'<link rel="stylesheet" href="assets/css/product.css?v={product_css_version}">'
@@ -214,7 +214,7 @@ for filename, page in pages.items():
     preferences_version = hashlib.sha256((SITE/'assets/css/preferences.css').read_bytes()).hexdigest()[:12]
     content = content.replace('<html lang="nl">', '<html lang="nl" data-theme="dark">', 1)
     content = content.replace('<meta name="color-scheme" content="dark">', '<meta name="color-scheme" content="dark light">', 1)
-    content = content.replace('<link rel="stylesheet" href="assets/css/styles.css', f'<script src="assets/js/theme.js?v={theme_version}"></script><link rel="stylesheet" href="assets/css/styles.css', 1)
+    content = content.replace('<link rel="stylesheet" href="assets/css/styles.css', f'<script>document.documentElement.classList.add(\'js\')</script><script src="assets/js/theme.js?v={theme_version}"></script><link rel="stylesheet" href="assets/css/styles.css', 1)
     content = content.replace('</head>', f'<link rel="stylesheet" href="assets/css/preferences.css?v={preferences_version}">' + '</head>', 1)
     for markup in knowledge_schema(page, knowledge, url_map):
         content = content.replace('</head>', '<script type="application/ld+json">'+json.dumps(markup,ensure_ascii=False).replace('<','\\u003c')+'</script></head>', 1)
