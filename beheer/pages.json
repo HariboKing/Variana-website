@@ -521,5 +521,11 @@
     "description": "Maak een ondernemingsplan voor investeerders en financiers. Onderbouw je financieringsvraag met cijfers, bewijs, scenario’s en vijf invulformats.",
     "body_file": "paginas/kennis-ondernemingsplan-investeerders.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-investeerders/"
+  },
+  "kennis-bedrijf-startklaar-maken.html": {
+    "title": "Bedrijf startklaar maken: checklist en vrijgavebesluit | Variana",
+    "description": "Maak je bedrijf operationeel startklaar met een startcheck, harde vrijgavecriteria, een praktisch voorbeeld en vier invulformats voor uitvoering.",
+    "body_file": "paginas/kennis-bedrijf-startklaar-maken.html",
+    "url": "/kennisbank/organisatie-en-realisatie/bedrijf-startklaar-maken/"
   }
 }

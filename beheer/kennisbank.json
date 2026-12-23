@@ -261,7 +261,8 @@
         "diensten-vergelijken",
         "organisatiestructuur",
         "financieringsbegroting",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -698,7 +699,8 @@
         "functieprofiel",
         "projectplanning",
         "investeringsbegroting",
-        "risicoanalyse"
+        "risicoanalyse",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -784,7 +786,8 @@
         "financiele-scenarioanalyse",
         "risicoanalyse",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -972,7 +975,8 @@
         "financiele-scenarioanalyse",
         "risicoanalyse",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -1013,7 +1017,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -1352,7 +1357,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "risicoanalyse"
+        "risicoanalyse",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -1417,7 +1423,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -1707,7 +1714,8 @@
         "break-even-berekenen",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "risicoanalyse"
+        "risicoanalyse",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "adviesrapport",
@@ -1778,7 +1786,8 @@
         "projectplanning",
         "investeringsbegroting",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan",
@@ -1811,7 +1820,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "risicoanalyse"
+        "risicoanalyse",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan",
@@ -1854,7 +1864,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan",
@@ -1918,7 +1929,8 @@
         "break-even-berekenen",
         "investeringsbegroting",
         "financiele-scenarioanalyse",
-        "risicoanalyse"
+        "risicoanalyse",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -1977,7 +1989,8 @@
         "investeringsbegroting",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "risicoanalyse"
+        "risicoanalyse",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -2202,7 +2215,8 @@
         "financiele-scenarioanalyse",
         "risicoanalyse",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -2295,7 +2309,8 @@
         "salesplan",
         "organisatieblauwdruk",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijf-startklaar-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -2353,6 +2368,34 @@
         "ondernemingsplan-beoordelen",
         "strategisch-plan",
         "beslismatrix"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "bedrijf-startklaar-maken",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-bedrijf-startklaar-maken.html",
+      "label": "Een bedrijf operationeel startklaar maken: vrijgave en overdracht",
+      "summary": "Maak je bedrijf operationeel startklaar met een startcheck, harde vrijgavecriteria, een praktisch voorbeeld en vier invulformats voor uitvoering.",
+      "related": [
+        "implementatieplan",
+        "projectplanning",
+        "capaciteitsplanning",
+        "risicoanalyse",
+        "haalbaarheidsonderzoek",
+        "werkpakketten",
+        "productrealisatie",
+        "competentieanalyse",
+        "personeelsplan",
+        "organisatieblauwdruk",
+        "financieel-plan",
+        "liquiditeitsbegroting",
+        "salesplan",
+        "product-market-fit",
+        "ondernemingsplan-maken"
       ],
       "services": [
         "bedrijfsplan"
@@ -3336,6 +3379,21 @@
         "ondernemingsplan voor financiers",
         "businessplan voor financiering"
       ]
+    },
+    {
+      "id": "bedrijf-startklaar-maken",
+      "intent": "informational",
+      "target": "article:bedrijf-startklaar-maken",
+      "keywords": [
+        "bedrijf startklaar maken",
+        "operationeel startklaar",
+        "checklist marktintroductie",
+        "operationele startgereedheid",
+        "startgereedheidscheck",
+        "operational readiness check",
+        "go no go checklist",
+        "bedrijf startklaar checklist"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3943,6 +4001,11 @@
           {
             "article": "risicoanalyse",
             "role": "verdieping",
+            "step": "implementatieplan"
+          },
+          {
+            "article": "bedrijf-startklaar-maken",
+            "role": "validatie",
             "step": "implementatieplan"
           }
         ],
