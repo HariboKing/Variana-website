@@ -557,5 +557,11 @@
     "description": "Maak een Service Blueprint die klantreis en interne processen verbindt. Inclusief frontstage, backstage, uitgewerkt voorbeeld en invulbare template.",
     "body_file": "paginas/kennis-service-blueprint.html",
     "url": "/kennisbank/marketing-en-verkoop/service-blueprint/"
+  },
+  "kennis-marketingcampagne.html": {
+    "title": "Marketingcampagne opstellen: stappenplan en voorbeeld | Variana",
+    "description": "Leer een marketingcampagne opstellen met briefing, kanaalkeuze, budget, KPI’s, een uitgewerkt campagnevoorbeeld en praktische invulformats.",
+    "body_file": "paginas/kennis-marketingcampagne.html",
+    "url": "/kennisbank/marketing-en-verkoop/marketingcampagne/"
   }
 }

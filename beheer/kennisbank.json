@@ -898,7 +898,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "go-to-market-strategie",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport"
@@ -1103,7 +1104,8 @@
         "salesplan",
         "go-to-market-strategie",
         "bedrijfsprocessen-verbeteren",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport"
@@ -1252,7 +1254,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "analyse"
@@ -1443,7 +1446,8 @@
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "bedrijfsplan"
@@ -1601,7 +1605,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport",
@@ -1631,7 +1636,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport",
@@ -1665,7 +1671,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport",
@@ -1695,7 +1702,8 @@
         "financieel-plan",
         "salesplan",
         "bedrijfsprocessen",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport",
@@ -1739,7 +1747,8 @@
         "risicoanalyse",
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport",
@@ -1899,7 +1908,8 @@
         "bedrijf-aansturen",
         "financieel-management",
         "bedrijfsprocessen-verbeteren",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "bedrijfsplan",
@@ -2103,7 +2113,8 @@
         "go-to-market-strategie",
         "bedrijf-aansturen",
         "financieel-management",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "marketingcampagne"
       ],
       "services": [
         "bedrijfsplan"
@@ -2269,7 +2280,8 @@
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "financieel-management"
+        "financieel-management",
+        "marketingcampagne"
       ],
       "services": [
         "bedrijfsplan"
@@ -2336,7 +2348,8 @@
         "ondernemingsplan-investeerders",
         "go-to-market-strategie",
         "financieel-management",
-        "bedrijfsprocessen-verbeteren"
+        "bedrijfsprocessen-verbeteren",
+        "marketingcampagne"
       ],
       "services": [
         "bedrijfsplan"
@@ -2462,7 +2475,8 @@
         "go-to-market-strategie",
         "bedrijf-aansturen",
         "bedrijfsprocessen-verbeteren",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "bedrijfsplan"
@@ -2492,7 +2506,8 @@
         "unit-economics",
         "groeistrategie",
         "bedrijf-aansturen",
-        "service-blueprint"
+        "service-blueprint",
+        "marketingcampagne"
       ],
       "services": [
         "adviesrapport"
@@ -2611,6 +2626,34 @@
         "product-market-fit",
         "go-to-market-strategie",
         "marketingplan"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "marketingcampagne",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-marketingcampagne.html",
+      "label": "Marketingcampagne opstellen: briefing, kanalen, budget en KPI’s",
+      "summary": "Leer een marketingcampagne opstellen met briefing, kanaalkeuze, budget, KPI’s, een uitgewerkt campagnevoorbeeld en praktische invulformats.",
+      "related": [
+        "marketingplan",
+        "go-to-market-strategie",
+        "salesplan",
+        "customer-journey",
+        "marketingmix",
+        "marktsegmentatie",
+        "positionering-en-usp",
+        "prijsstrategie",
+        "klantonderzoek",
+        "product-market-fit",
+        "unit-economics",
+        "capaciteitsplanning",
+        "bedrijf-startklaar-maken",
+        "liquiditeitsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "adviesrapport"
@@ -3684,6 +3727,21 @@
         "service blueprint stappen",
         "frontstage backstage service blueprint"
       ]
+    },
+    {
+      "id": "marketingcampagne",
+      "intent": "informational",
+      "target": "article:marketingcampagne",
+      "keywords": [
+        "marketingcampagne opstellen",
+        "marketingcampagne maken",
+        "campagneplan voorbeeld",
+        "marketingcampagne stappenplan",
+        "marketingcampagne voorbeeld",
+        "campagnebriefing",
+        "campagnebudget berekenen",
+        "campagneplan maken"
+      ]
     }
   ],
   "developmentRoute": {
@@ -4198,6 +4256,11 @@
             "article": "service-blueprint",
             "role": "verdieping",
             "step": "customer-journey"
+          },
+          {
+            "article": "marketingcampagne",
+            "role": "verdieping",
+            "step": "marketingplan"
           }
         ],
         "feedback": [
