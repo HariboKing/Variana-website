@@ -201,7 +201,8 @@
         "strategisch-plan",
         "adviesrapport",
         "groeistrategie",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "beslismatrix"
       ],
       "services": [
         "adviesrapport",
@@ -368,7 +369,8 @@
         "rapport-beoordelen",
         "marktanalyse",
         "haalbaarheidsonderzoek",
-        "businesscase"
+        "businesscase",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -541,7 +543,8 @@
         "strategisch-plan",
         "interne-analyse",
         "product-market-fit",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "beslismatrix"
       ],
       "services": [
         "analyse"
@@ -770,7 +773,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -808,7 +812,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "beslismatrix"
       ],
       "services": [
         "adviesrapport"
@@ -837,7 +842,8 @@
         "interne-analyse",
         "vijfkrachtenmodel-porter",
         "groeistrategie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "beslismatrix"
       ],
       "services": [
         "adviesrapport"
@@ -952,7 +958,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -992,7 +999,8 @@
         "investeringsbegroting",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -1756,7 +1764,8 @@
         "functieprofiel",
         "projectplanning",
         "investeringsbegroting",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan",
@@ -1831,7 +1840,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan",
@@ -2114,7 +2124,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -2173,7 +2184,8 @@
         "implementatieplan",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -2203,7 +2215,8 @@
         "implementatieplan",
         "ondernemingsplan-maken",
         "financiele-scenarioanalyse",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -2232,7 +2245,8 @@
         "capaciteitsplanning",
         "personeelsplan",
         "scenarios-vergelijken",
-        "risicoanalyse"
+        "risicoanalyse",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
@@ -2260,10 +2274,39 @@
         "competentieanalyse",
         "productrealisatie",
         "salesplan",
-        "organisatieblauwdruk"
+        "organisatieblauwdruk",
+        "beslismatrix"
       ],
       "services": [
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "beslismatrix",
+      "category": "advies-besluitvorming-en-ai",
+      "status": "published",
+      "file": "kennis-beslismatrix.html",
+      "label": "Beslismatrix maken: alternatieven transparant vergelijken",
+      "summary": "Maak een gewogen beslismatrix met harde eisen, scores en gewichten. Bekijk een uitgewerkt voorbeeld, gevoeligheidsanalyse en invulformats.",
+      "related": [
+        "strategisch-plan",
+        "scenarios-vergelijken",
+        "businesscase",
+        "swot-analyse",
+        "risicoanalyse",
+        "haalbaarheidsonderzoek",
+        "financieel-plan",
+        "financiele-scenarioanalyse",
+        "investeringsbegroting",
+        "liquiditeitsbegroting",
+        "financieringsbegroting",
+        "capaciteitsplanning",
+        "implementatieplan",
+        "werkpakketten",
+        "ondernemingsplan-beoordelen"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -3223,6 +3266,21 @@
         "risicomatrix maken",
         "risicoanalyse project"
       ]
+    },
+    {
+      "id": "beslismatrix-maken",
+      "intent": "informational",
+      "target": "article:beslismatrix",
+      "keywords": [
+        "beslismatrix maken",
+        "beslismatrix voorbeeld",
+        "multicriteria analyse",
+        "keuze matrix",
+        "gewogen beslismatrix",
+        "keuzematrix maken",
+        "beslismatrix",
+        "mcda"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3618,6 +3676,11 @@
             "article": "haalbaarheidsonderzoek",
             "role": "validatie",
             "step": "verdienmodel"
+          },
+          {
+            "article": "beslismatrix",
+            "role": "verdieping",
+            "step": "strategisch-plan"
           }
         ],
         "feedback": [

@@ -509,5 +509,11 @@
     "description": "Maak een risicoanalyse met risicomatrix, risicoregister, beheersmaatregelen en stopcriteria. Leer de methode met een praktijkvoorbeeld en invulformats.",
     "body_file": "paginas/kennis-risicoanalyse.html",
     "url": "/kennisbank/organisatie-en-realisatie/risicoanalyse/"
+  },
+  "kennis-beslismatrix.html": {
+    "title": "Beslismatrix maken: voorbeeld, gewichten en invulformat | Variana",
+    "description": "Maak een gewogen beslismatrix met harde eisen, scores en gewichten. Bekijk een uitgewerkt voorbeeld, gevoeligheidsanalyse en invulformats.",
+    "body_file": "paginas/kennis-beslismatrix.html",
+    "url": "/kennisbank/advies-besluitvorming-en-ai/beslismatrix/"
   }
 }
