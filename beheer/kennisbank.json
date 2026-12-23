@@ -1025,7 +1025,8 @@
         "beslismatrix",
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -1098,7 +1099,8 @@
         "positionering-en-usp",
         "marketingmix",
         "salesplan",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "adviesrapport"
@@ -1366,7 +1368,8 @@
         "functieprofiel",
         "projectplanning",
         "risicoanalyse",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -1767,7 +1770,8 @@
         "projectplanning",
         "werkkapitaal",
         "bedrijf-aansturen",
-        "financieel-management"
+        "financieel-management",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan",
@@ -1804,7 +1808,8 @@
         "investeringsbegroting",
         "risicoanalyse",
         "beslismatrix",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan",
@@ -1885,7 +1890,8 @@
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "financieel-management"
+        "financieel-management",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan",
@@ -1915,7 +1921,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -2012,7 +2019,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "risicoanalyse",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -2085,7 +2093,8 @@
         "financiele-scenarioanalyse",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "financieel-management"
+        "financieel-management",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -2317,7 +2326,8 @@
         "beslismatrix",
         "ondernemingsplan-investeerders",
         "go-to-market-strategie",
-        "financieel-management"
+        "financieel-management",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -2350,7 +2360,8 @@
         "ondernemingsplan-investeerders",
         "bedrijf-startklaar-maken",
         "bedrijf-aansturen",
-        "financieel-management"
+        "financieel-management",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -2379,7 +2390,8 @@
         "implementatieplan",
         "werkpakketten",
         "ondernemingsplan-beoordelen",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "adviesrapport"
@@ -2438,7 +2450,8 @@
         "product-market-fit",
         "ondernemingsplan-maken",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
@@ -2496,7 +2509,8 @@
         "salesplan",
         "functieprofiel",
         "unit-economics",
-        "financieel-management"
+        "financieel-management",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "adviesrapport"
@@ -2524,10 +2538,39 @@
         "capaciteitsplanning",
         "risicoanalyse",
         "bedrijfsprocessen",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijfsprocessen-verbeteren"
       ],
       "services": [
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "bedrijfsprocessen-verbeteren",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-bedrijfsprocessen-verbeteren.html",
+      "label": "Bedrijfsprocessen verbeteren: meten, oorzaken vinden en bijsturen",
+      "summary": "Leer bedrijfsprocessen verbeteren met PDCA, oorzaakanalyse en een meetbaar experiment. Inclusief voorbeeld, verbeterregister en vier invulformats.",
+      "related": [
+        "bedrijfsprocessen",
+        "bedrijf-aansturen",
+        "financieel-management",
+        "capaciteitsplanning",
+        "risicoanalyse",
+        "werkpakketten",
+        "implementatieplan",
+        "productrealisatie",
+        "projectplanning",
+        "organisatiestructuur",
+        "bedrijf-startklaar-maken",
+        "customer-journey",
+        "beslismatrix",
+        "financiele-scenarioanalyse",
+        "unit-economics"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -3568,6 +3611,21 @@
         "afwijkingsanalyse begroting",
         "kassturing"
       ]
+    },
+    {
+      "id": "bedrijfsprocessen-verbeteren",
+      "intent": "informational",
+      "target": "article:bedrijfsprocessen-verbeteren",
+      "keywords": [
+        "bedrijfsprocessen verbeteren",
+        "procesverbetering",
+        "continu verbeteren",
+        "procesoptimalisatie",
+        "pdca cyclus",
+        "pdca voorbeeld",
+        "oorzaakanalyse",
+        "procesverbetering voorbeeld"
+      ]
     }
   ],
   "developmentRoute": {
@@ -4189,6 +4247,11 @@
           },
           {
             "article": "bedrijf-aansturen",
+            "role": "verdieping",
+            "step": "implementatieplan"
+          },
+          {
+            "article": "bedrijfsprocessen-verbeteren",
             "role": "verdieping",
             "step": "implementatieplan"
           }

@@ -545,5 +545,11 @@
     "description": "Leer financieel sturen met begroting versus realisatie, afwijkingsanalyse, rolling forecast en kassturing. Inclusief uitgewerkt voorbeeld en invulformats.",
     "body_file": "paginas/kennis-financieel-management.html",
     "url": "/kennisbank/financiele-planning/financieel-management/"
+  },
+  "kennis-bedrijfsprocessen-verbeteren.html": {
+    "title": "Bedrijfsprocessen verbeteren: PDCA, voorbeeld en format | Variana",
+    "description": "Leer bedrijfsprocessen verbeteren met PDCA, oorzaakanalyse en een meetbaar experiment. Inclusief voorbeeld, verbeterregister en vier invulformats.",
+    "body_file": "paginas/kennis-bedrijfsprocessen-verbeteren.html",
+    "url": "/kennisbank/organisatie-en-realisatie/bedrijfsprocessen-verbeteren/"
   }
 }
