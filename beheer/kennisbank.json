@@ -671,7 +671,8 @@
         "interne-analyse",
         "functionele-oplossing",
         "programma-van-eisen",
-        "productrealisatie"
+        "productrealisatie",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -738,7 +739,8 @@
         "vijfkrachtenmodel-porter",
         "marktpotentieel",
         "verdienmodel",
-        "groeistrategie"
+        "groeistrategie",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -826,7 +828,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "bedrijfsprocessen"
       ],
       "services": [
         "adviesrapport"
@@ -888,7 +891,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -915,7 +919,8 @@
         "programma-van-eisen",
         "productrealisatie",
         "groeistrategie",
-        "salesplan"
+        "salesplan",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1095,7 +1100,8 @@
         "implementatieplan",
         "analyse-voorbereiden",
         "vijfkrachtenmodel-porter",
-        "groeistrategie"
+        "groeistrategie",
+        "bedrijfsprocessen"
       ],
       "services": [
         "analyse"
@@ -1153,7 +1159,8 @@
         "ondernemingsplan-voorbeeld",
         "programma-van-eisen",
         "productontwikkeling",
-        "productrealisatie"
+        "productrealisatie",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1177,7 +1184,8 @@
         "haalbaarheidsonderzoek",
         "productontwikkeling",
         "productrealisatie",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1205,7 +1213,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "groeistrategie",
-        "marketingmix"
+        "marketingmix",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1229,7 +1238,8 @@
         "businesscase",
         "financieel-plan",
         "minimum-viable-product",
-        "marketingmix"
+        "marketingmix",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1259,7 +1269,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "bedrijfsprocessen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1512,7 +1523,8 @@
         "productrealisatie",
         "minimum-viable-product",
         "financieel-plan",
-        "salesplan"
+        "salesplan",
+        "bedrijfsprocessen"
       ],
       "services": [
         "adviesrapport",
@@ -1539,11 +1551,39 @@
         "financieel-plan",
         "implementatieplan",
         "verdienmodel",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "bedrijfsprocessen"
       ],
       "services": [
         "adviesrapport",
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "bedrijfsprocessen",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-bedrijfsprocessen.html",
+      "label": "Bedrijfsprocessen in kaart brengen: primair en ondersteunend",
+      "summary": "Breng primaire, ondersteunende en besturende processen in kaart met SIPOC, swimlanes, overdrachtscontroles, praktijktoetsen en drie invulformats.",
+      "related": [
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "productrealisatie",
+        "productontwikkeling",
+        "programma-van-eisen",
+        "functionele-oplossing",
+        "interne-analyse",
+        "haalbaarheidsonderzoek",
+        "salesplan",
+        "marketingplan",
+        "marketingmix",
+        "financieel-plan",
+        "minimum-viable-product"
+      ],
+      "services": [
+        "bedrijfsplan",
+        "adviesrapport"
       ]
     }
   ],
@@ -2184,6 +2224,26 @@
         "verkoopcapaciteit",
         "acquisitiekosten berekenen"
       ]
+    },
+    {
+      "id": "bedrijfsprocessen-in-kaart-brengen",
+      "intent": "informational",
+      "target": "article:bedrijfsprocessen",
+      "keywords": [
+        "bedrijfsprocessen in kaart brengen",
+        "bedrijfsprocessen",
+        "bedrijfsprocessen beschrijven",
+        "primaire processen",
+        "ondersteunende processen",
+        "besturende processen",
+        "proceslandschap",
+        "proceskaart maken",
+        "SIPOC",
+        "SIPOC voorbeeld",
+        "swimlane",
+        "swimlane diagram",
+        "procesbeschrijving voorbeeld"
+      ]
     }
   ],
   "developmentRoute": {
@@ -2742,6 +2802,11 @@
             "article": "marketingplan",
             "role": "verdieping",
             "step": "implementatieplan"
+          },
+          {
+            "article": "bedrijfsprocessen",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
           }
         ],
         "feedback": [

@@ -401,5 +401,11 @@
     "description": "Maak een salesplan met concrete verkoopdoelen, een salesfunnel, pipeline, opvolging en capaciteitsberekening. Met praktijkvoorbeeld en invulformats.",
     "body_file": "paginas/kennis-salesplan.html",
     "url": "/kennisbank/marketing-en-verkoop/salesplan/"
+  },
+  "kennis-bedrijfsprocessen.html": {
+    "title": "Bedrijfsprocessen in kaart brengen: primair en ondersteunend | Variana",
+    "description": "Breng bedrijfsprocessen in kaart met SIPOC, swimlanes en procesbeschrijvingen. Met een uitgewerkt praktijkvoorbeeld en invulbare proceskaarten.",
+    "body_file": "paginas/kennis-bedrijfsprocessen.html",
+    "url": "/kennisbank/organisatie-en-realisatie/bedrijfsprocessen/"
   }
 }
