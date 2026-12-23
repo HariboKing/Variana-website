@@ -432,7 +432,8 @@
         "interne-analyse",
         "productontwikkeling",
         "productrealisatie",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "positionering-en-usp"
       ],
       "services": [
         "analyse"
@@ -558,7 +559,8 @@
         "product-market-fit",
         "marktpotentieel",
         "verdienmodel",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "analyse"
@@ -734,7 +736,8 @@
         "adviesrapport",
         "interne-analyse",
         "vijfkrachtenmodel-porter",
-        "groeistrategie"
+        "groeistrategie",
+        "positionering-en-usp"
       ],
       "services": [
         "adviesrapport"
@@ -761,7 +764,8 @@
         "implementatieplan",
         "customer-journey",
         "value-proposition-canvas",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "adviesrapport"
@@ -819,7 +823,8 @@
         "marktpotentieel",
         "verdienmodel",
         "groeistrategie",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "bedrijfsplan"
@@ -914,7 +919,8 @@
         "value-proposition-canvas",
         "klantonderzoek",
         "productontwikkeling",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "adviesrapport"
@@ -943,7 +949,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "verdienmodel",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "adviesrapport"
@@ -1049,7 +1056,8 @@
         "product-market-fit",
         "marktpotentieel",
         "groeistrategie",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "analyse"
@@ -1173,7 +1181,8 @@
         "value-proposition-canvas",
         "product-market-fit",
         "marktpotentieel",
-        "verdienmodel"
+        "verdienmodel",
+        "positionering-en-usp"
       ],
       "services": [
         "bedrijfsplan"
@@ -1200,7 +1209,8 @@
         "marktpotentieel",
         "verdienmodel",
         "groeistrategie",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "bedrijfsplan"
@@ -1274,7 +1284,8 @@
         "haalbaarheidsonderzoek",
         "vijfkrachtenmodel-porter",
         "groeistrategie",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "positionering-en-usp"
       ],
       "services": [
         "adviesrapport"
@@ -1327,7 +1338,34 @@
         "verdienmodel",
         "product-market-fit",
         "financieel-plan",
-        "groeistrategie"
+        "groeistrategie",
+        "positionering-en-usp"
+      ],
+      "services": [
+        "adviesrapport",
+        "analyse"
+      ]
+    },
+    {
+      "id": "positionering-en-usp",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-positionering-en-usp.html",
+      "label": "Positionering en USP bepalen: onderscheid, klantwaarde en bewijs",
+      "summary": "Bepaal je positionering en USP met zes stappen, klantcriteria, alternatieven, een perceptuele kaart, toetsbare onderscheidingsclaims en drie invulformats.",
+      "related": [
+        "marktsegmentatie",
+        "doelgroepanalyse",
+        "concurrentieanalyse",
+        "value-proposition-canvas",
+        "klantonderzoek",
+        "marketingplan",
+        "customer-journey",
+        "minimum-viable-product",
+        "product-market-fit",
+        "financieel-plan",
+        "verdienmodel",
+        "strategisch-plan"
       ],
       "services": [
         "adviesrapport",
@@ -1704,6 +1742,23 @@
         "marktsegmentatie invulformat",
         "targetingstrategie",
         "marktsegmenten bepalen"
+      ]
+    },
+    {
+      "id": "positionering-en-usp-bepalen",
+      "intent": "informational",
+      "target": "article:positionering-en-usp",
+      "keywords": [
+        "positionering bepalen",
+        "positionering voorbeeld",
+        "USP bepalen",
+        "unique selling proposition",
+        "USP voorbeeld",
+        "positioneringsmatrix",
+        "positioneringskaart",
+        "positioneringszin",
+        "positionering en USP",
+        "perceptuele kaart"
       ]
     }
   ]

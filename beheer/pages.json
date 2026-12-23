@@ -382,5 +382,11 @@
     "description": "Maak een marktsegmentatie met het STP-model, B2B- en B2C-segmentatie, een commercieel rekenvoorbeeld en drie invulformats voor selectie en validatie.",
     "body_file": "paginas/kennis-marktsegmentatie.html",
     "url": "/kennisbank/marketing-en-verkoop/marktsegmentatie/"
+  },
+  "kennis-positionering-en-usp.html": {
+    "title": "Positionering en USP bepalen: onderscheid, klantwaarde en bewijs | Variana",
+    "description": "Bepaal je positionering en USP in zes stappen met een positioneringsmatrix, perceptuele kaart, klantwaarde, bewijscriteria en drie invulformats.",
+    "body_file": "paginas/kennis-positionering-en-usp.html",
+    "url": "/kennisbank/marketing-en-verkoop/positionering-en-usp/"
   }
 }
