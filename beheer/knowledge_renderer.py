@@ -3,7 +3,7 @@ import html
 import json
 import re
 
-from development_route import article_route, load_route, role_labels, route_index, route_sidebar, service_route
+from development_route import article_route, load_route, plan_phase_overview, role_labels, route_index, route_sidebar, service_route
 
 esc = html.escape
 
@@ -156,6 +156,8 @@ def decorate_article(body, article, data):
     related = [a for a in published(data) if a['id'] in article.get('related', [])]
     extra = '<section class="knowledge-related"><h2>Lees ook.</h2>' + article_cards(data,related) + '</section>' if related else ''
     body = body.replace('</section>', '<p class="development-article-link"><a href="#article-route-title">Bekijk invoer, resultaat en vervolgstappen</a></p></section>', 1)
+    if article['id'] == 'ondernemingsplan-maken':
+        body = body.replace('</section>', '</section>' + plan_phase_overview(data, article['id']), 1)
     return '<div class="container knowledge-layout knowledge-article-layout">' + sidebar(data,category['id'],article['id']) + '<div class="knowledge-main">' + body + article_route(data, article) + extra + services(data,article.get('services')) + '</div></div>'
 
 

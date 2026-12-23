@@ -119,6 +119,21 @@ def route_index(data):
             '<h3>De negen ontwikkelfasen</h3><ol class="development-overview">' + phases + '</ol></section>')
 
 
+
+def plan_phase_overview(data, article_id):
+    phases = data['developmentRoute']['phases']
+    items = []
+    for phase in phases:
+        current = any(step['article'] == article_id for step in phase['steps'])
+        phase_link = link(phase_href(data, phase), phase['label'])
+        if current:
+            phase_link = f'<strong aria-current="step">{phase_link}</strong>'
+        items.append(f'<li>{phase_link}</li>')
+    return ('<section class="section container development-route article-development" '
+            'aria-labelledby="plan-phase-overview"><h2 id="plan-phase-overview">De negen ontwikkelfasen</h2>'
+            '<ol class="development-jump">' + ''.join(items) + '</ol></section>')
+
+
 def route_sidebar(data):
     phases = (link(phase_href(data, phase), phase["label"]) for phase in data["developmentRoute"]["phases"])
     return ('<details class="knowledge-category"><summary>Ontwikkelroute</summary><div>'
