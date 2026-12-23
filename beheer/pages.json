@@ -455,5 +455,11 @@
     "description": "Maak een onderbouwde omzetprognose met marktgegevens, verkoopfunnel en capaciteit. Inclusief maandberekening, scenario’s en invulformat.",
     "body_file": "paginas/kennis-omzetprognose.html",
     "url": "/kennisbank/financiele-planning/omzetprognose/"
+  },
+  "kennis-unit-economics.html": {
+    "title": "Unit economics berekenen: marge, CAC en CLV + voorbeeld | Variana",
+    "description": "Bereken unit economics, contributiemarge, CAC, klantwaarde en terugverdientijd. Inclusief uitgewerkt voorbeeld, scenario’s en invulformats.",
+    "body_file": "paginas/kennis-unit-economics.html",
+    "url": "/kennisbank/financiele-planning/unit-economics/"
   }
 }

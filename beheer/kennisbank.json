@@ -756,7 +756,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "bedrijfsplan"
@@ -786,7 +787,8 @@
         "groeistrategie",
         "prijsstrategie",
         "werkpakketten",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport"
@@ -848,7 +850,8 @@
         "marketingmix",
         "salesplan",
         "bedrijfsprocessen",
-        "werkpakketten"
+        "werkpakketten",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport"
@@ -919,7 +922,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "bedrijfsplan"
@@ -1357,7 +1361,8 @@
         "marktsegmentatie",
         "positionering-en-usp",
         "prijsstrategie",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "bedrijfsplan"
@@ -1410,7 +1415,8 @@
         "prijsstrategie",
         "salesplan",
         "capaciteitsplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "analyse"
@@ -1440,7 +1446,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport"
@@ -1471,7 +1478,8 @@
         "prijsstrategie",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport",
@@ -1561,7 +1569,8 @@
         "marketingmix",
         "salesplan",
         "capaciteitsplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport",
@@ -1625,7 +1634,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "projectplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport",
@@ -1757,7 +1767,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "bedrijfsplan",
@@ -1815,7 +1826,8 @@
         "salesplan",
         "functieprofiel",
         "projectplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "unit-economics"
       ],
       "services": [
         "bedrijfsplan"
@@ -1895,6 +1907,33 @@
         "projectplanning",
         "implementatieplan",
         "businesscase",
+        "product-market-fit",
+        "unit-economics"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "unit-economics",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-unit-economics.html",
+      "label": "Unit economics berekenen: marge en kosten per eenheid of klant",
+      "summary": "Bereken marge per eenheid, acquisitiekosten, klantwaarde (CLV), CLV/CAC en terugverdientijd, met praktijkvoorbeelden, scenario’s en drie invulformats.",
+      "related": [
+        "verdienmodel",
+        "prijsstrategie",
+        "omzetprognose",
+        "financieel-plan",
+        "salesplan",
+        "marketingplan",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "marktpotentieel",
+        "businesscase",
+        "haalbaarheidsonderzoek",
+        "groeistrategie",
         "product-market-fit"
       ],
       "services": [
@@ -2703,6 +2742,27 @@
         "omzetprognose invulformat",
         "omzetprognose per maand"
       ]
+    },
+    {
+      "id": "unit-economics-berekenen",
+      "intent": "informational",
+      "target": "article:unit-economics",
+      "keywords": [
+        "unit economics berekenen",
+        "unit economics",
+        "unit economics voorbeeld",
+        "contributiemarge",
+        "contributiemarge berekenen",
+        "marge per klant",
+        "CAC berekenen",
+        "customer acquisition cost",
+        "customer lifetime value berekenen",
+        "CLV berekenen",
+        "LTV CAC ratio",
+        "CAC terugverdientijd",
+        "unit economics invulformat",
+        "dekkingsbijdrage berekenen"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3362,6 +3422,11 @@
           },
           {
             "article": "omzetprognose",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "unit-economics",
             "role": "verdieping",
             "step": "financieel-plan"
           }
