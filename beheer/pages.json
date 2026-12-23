@@ -413,5 +413,11 @@
     "description": "Maak een work breakdown structure (WBS) met duidelijke werkpakketten, activiteiten, afhankelijkheden en acceptatiecriteria. Inclusief voorbeeld en invulformat.",
     "body_file": "paginas/kennis-werkpakketten.html",
     "url": "/kennisbank/organisatie-en-realisatie/werkpakketten/"
+  },
+  "kennis-competentieanalyse.html": {
+    "title": "Competentieanalyse: benodigde kennis en vaardigheden vaststellen | Variana",
+    "description": "Maak een competentieanalyse vanuit werkpakketten. Bepaal kennis, vaardigheden, minimumniveaus en tekorten met een competentiematrix, voorbeeld en invulformat.",
+    "body_file": "paginas/kennis-competentieanalyse.html",
+    "url": "/kennisbank/organisatie-en-realisatie/competentieanalyse/"
   }
 }
