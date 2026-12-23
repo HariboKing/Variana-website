@@ -3,6 +3,8 @@ import html
 import json
 import re
 
+from development_route import article_route, load_route, role_labels, route_index, route_sidebar, service_route
+
 esc = html.escape
 
 
@@ -56,6 +58,7 @@ def load_knowledge(base, pages):
             if term in owners:
                 raise ValueError('Search intent has more than one owner: ' + keyword)
             owners[term] = group['target']
+    load_route(data)
     return data
 
 
@@ -76,7 +79,7 @@ def sidebar(data, active_category=None, active_article=None):
             links += f'<a href="{esc(article["file"], quote=True)}"' + (' aria-current="page"' if active_article == article['id'] else '') + f'>{esc(article["label"])}</a>'
         count = str(len(items)) if items else '—'
         groups.append('<details class="knowledge-category"' + (' open' if active_category == category['id'] else '') + f'><summary><span>{esc(category["label"])}</span><small aria-label="Gepubliceerde artikelen">{count}</small></summary><div>{links}</div></details>')
-    return '<aside class="knowledge-sidebar"><details class="knowledge-navigation" open><summary>Onderwerpen</summary><nav aria-label="Kennisbankonderwerpen"><a class="knowledge-all" href="kennisbank.html">Alle onderwerpen</a>' + ''.join(groups) + '</nav></details></aside>'
+    return '<aside class="knowledge-sidebar"><details class="knowledge-navigation" open><summary>Onderwerpen</summary><nav aria-label="Kennisbankonderwerpen"><a class="knowledge-all" href="kennisbank.html">Alle onderwerpen</a>' + route_sidebar(data) + ''.join(groups) + '</nav></details></aside>'
 
 
 def breadcrumb(items):
@@ -94,7 +97,9 @@ def article_cards(data, items, searchable=False):
     for item in items:
         category = categories[item['category']]
         search_attr = ' data-knowledge-article' if searchable else ''
-        cards.append(f'<article class="knowledge-article-card"{search_attr}><p class="knowledge-category-label">{esc(category["label"])}</p><h3><a href="{esc(item["file"], quote=True)}">{esc(item["label"])}</a></h3><p>{esc(item["summary"])}</p><a class="text-link" href="{esc(item["file"], quote=True)}">Lees het artikel</a></article>')
+        roles = ' · '.join(f'<span>{esc(role)}</span>' for role in role_labels(data, item['id']))
+        function = f'<p class="knowledge-article-function">{roles}</p>' if roles else ''
+        cards.append(f'<article class="knowledge-article-card"{search_attr}><p class="knowledge-category-label">{esc(category["label"])}</p><h3><a href="{esc(item["file"], quote=True)}">{esc(item["label"])}</a></h3>{function}<p>{esc(item["summary"])}</p><a class="text-link" href="{esc(item["file"], quote=True)}">Lees het artikel</a></article>')
     return '<div class="knowledge-articles">' + ''.join(cards) + '</div>'
 
 
@@ -106,11 +111,11 @@ def services(data, service_ids=None):
 
 def knowledge_pages(data):
     cards = ''.join(f'<a class="knowledge-topic-card" href="{category_file(c)}"><h3>{esc(c["label"])}</h3><p>{esc(c["description"])}</p><span>' + ('Bekijk de artikelen' if published(data,c['id']) else 'Wordt aangevuld') + '</span></a>' for c in data['categories'])
-    root = '<section class="page-intro container"><p class="eyebrow">Variana Kennisbank</p><h1>Kennis voor je volgende bedrijfskeuze.</h1><p class="lead">Verken bedrijfskundige onderwerpen: van ondernemingsplannen en marktonderzoek tot strategie, organisatie en besluitvorming.</p></section>'
-    root += '<div class="container knowledge-layout">' + sidebar(data) + '<div class="knowledge-main"><section aria-labelledby="knowledge-topics"><h2 id="knowledge-topics">Verken de onderwerpen.</h2><div class="knowledge-topics">' + cards + '</div></section>'
+    root = '<section class="page-intro container"><p class="eyebrow">Variana Kennisbank</p><h1>Ontwikkel je onderneming stap voor stap</h1><p class="lead">Onderzoek en beslis in negen fasen. Vind praktische stappen, verdieping, toetsen en hulpmiddelen voor je bedrijfsplan.</p></section>'
+    root += '<div class="container knowledge-layout">' + sidebar(data) + '<div class="knowledge-main">' + route_index(data) + '<section aria-labelledby="knowledge-topics"><h2 id="knowledge-topics">Verken de onderwerpen.</h2><div class="knowledge-topics">' + cards + '</div></section>'
     root += '<section class="knowledge-library" aria-labelledby="knowledge-library-title"><h2 id="knowledge-library-title">Lees de beschikbare artikelen.</h2><div class="knowledge-search" hidden><label for="knowledge-search">Zoek in de kennisbank</label><input id="knowledge-search" type="search" placeholder="Zoek op onderwerp of vraag" autocomplete="off" aria-controls="knowledge-results"></div><div id="knowledge-results">' + article_cards(data,published(data),True) + '</div><p data-knowledge-empty hidden role="status">Geen artikelen gevonden. Probeer een ander zoekwoord of kies een onderwerp.</p></section>'
     root += services(data) + '</div></div>'
-    result = {'kennisbank.html': {'title':'Kennisbank | Bedrijfsplannen, marktonderzoek en advies | Variana','description':'Verken de Variana Kennisbank: bedrijfskundige onderwerpen over bedrijfsplannen, marktonderzoek, strategie, organisatie en AI. Lees de beschikbare artikelen.','body':root,'knowledge':{'kind':'index'}}}
+    result = {'kennisbank.html': {'title':'Kennisbank | Ontwikkelroute voor bedrijfsplannen en marktonderzoek | Variana','description':'Doorloop negen fasen van bedrijfsidee tot bedrijfsplan. Vind kennisbankartikelen over marktonderzoek, strategie, realisatie, financiën en advies.','body':root,'knowledge':{'kind':'index'}}}
     for category in data['categories']:
         file = category_file(category)
         items = published(data, category['id'])
@@ -150,17 +155,15 @@ def decorate_article(body, article, data):
     body = re.sub(r'<nav class="breadcrumb".*?</nav>', trail, body, count=1, flags=re.S)
     related = [a for a in published(data) if a['id'] in article.get('related', [])]
     extra = '<section class="knowledge-related"><h2>Lees ook.</h2>' + article_cards(data,related) + '</section>' if related else ''
-    return '<div class="container knowledge-layout knowledge-article-layout">' + sidebar(data,category['id'],article['id']) + '<div class="knowledge-main">' + body + extra + services(data,article.get('services')) + '</div></div>'
+    body = body.replace('</section>', '<p class="development-article-link"><a href="#article-route-title">Bekijk invoer, resultaat en vervolgstappen</a></p></section>', 1)
+    return '<div class="container knowledge-layout knowledge-article-layout">' + sidebar(data,category['id'],article['id']) + '<div class="knowledge-main">' + body + article_route(data, article) + extra + services(data,article.get('services')) + '</div></div>'
 
 
 def service_knowledge(data, filename):
     service_id = next((key for key, s in data['services'].items() if s['file'] == filename), None)
     if not service_id:
         return ''
-    categories = [c for c in data['categories'] if c['service'] == service_id]
-    links = ''.join(f'<a class="text-link" href="{category_file(c)}">{esc(c["label"])}</a>' for c in categories)
-    items = [a for a in published(data) if service_id in a.get('services', [])]
-    return '<section class="section container knowledge-service-reading"><h2>Verdiep je in het onderwerp.</h2>' + article_cards(data,items) + '<div class="button-row">'+links+'</div></section>'
+    return '<div class="knowledge-service-reading">' + service_route(data, service_id) + '</div>'
 
 
 def knowledge_schema(page, data, routes):

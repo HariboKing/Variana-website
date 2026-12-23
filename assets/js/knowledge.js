@@ -44,6 +44,13 @@
     actions.append(button, status);
     prompt.after(actions);
   });
+  function revealLinkedPhase() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.development-phase')) target.open = true;
+  }
+  revealLinkedPhase();
+  window.addEventListener('hashchange', revealLinkedPhase);
+
   const search = document.querySelector('#knowledge-search');
   if (!search) return;
   const cards = Array.from(document.querySelectorAll('[data-knowledge-article]'));

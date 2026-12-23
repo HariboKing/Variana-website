@@ -2066,5 +2066,764 @@
         "organisatieontwerp"
       ]
     }
-  ]
+  ],
+  "developmentRoute": {
+    "entries": [
+      {
+        "service": "bedrijfsplan",
+        "label": "Bouw je bedrijfsplan",
+        "description": "Werk van idee naar een plan waarin markt, strategie, uitvoering en financiën op elkaar aansluiten."
+      },
+      {
+        "service": "analyse",
+        "label": "Onderzoek je markt",
+        "description": "Volg de onderzoeksvolgorde en ontdek wat elke analyse oplevert."
+      },
+      {
+        "service": "adviesrapport",
+        "label": "Onderbouw een zakelijke beslissing",
+        "description": "Vergelijk alternatieven en werk een onderbouwd advies uit."
+      }
+    ],
+    "phases": [
+      {
+        "id": "concept",
+        "label": "Concept- en behoeftebepaling",
+        "goal": "Onderbouw het probleem voordat je een oplossing uitwerkt.",
+        "output": "Een probleem- en behoeftestelling met betrokken partijen, bewijs en onzekerheden.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "bedrijfsidee-uitwerken",
+            "article": "bedrijfsidee-uitwerken",
+            "label": "Werk je bedrijfsidee uit",
+            "input": "Aanleiding en eerste waarnemingen",
+            "output": "Een afgebakend concept met toetsbare aannames",
+            "role": "processtap"
+          },
+          {
+            "id": "omgeving-probleem",
+            "article": "omgevingsanalyse",
+            "label": "Verken de omgeving van het probleem",
+            "input": "De probleemsituatie en eerste afbakening",
+            "output": "Externe ontwikkelingen die het probleem kunnen verklaren of versterken",
+            "role": "processtap"
+          },
+          {
+            "id": "probleemanalyse",
+            "article": "probleemanalyse",
+            "label": "Analyseer het probleem",
+            "input": "Waarnemingen en externe signalen",
+            "output": "Een onderbouwde probleemstelling met oorzaken en gevolgen",
+            "role": "processtap"
+          },
+          {
+            "id": "behoefteanalyse",
+            "article": "behoefteanalyse",
+            "label": "Bepaal de behoeften",
+            "input": "Probleemstelling en signalen van betrokkenen",
+            "output": "Functionele behoeften met bewijs en toetscriteria",
+            "role": "processtap"
+          },
+          {
+            "id": "stakeholders-probleem",
+            "article": "stakeholderanalyse",
+            "label": "Breng betrokken partijen in kaart",
+            "input": "Probleemstelling en eerste behoeften",
+            "output": "Een overzicht van wie het probleem ervaart, beïnvloedt of erover beslist",
+            "role": "processtap"
+          },
+          {
+            "id": "doelgroepen-probleem",
+            "article": "doelgroepanalyse",
+            "label": "Onderzoek wie het probleem ervaart",
+            "input": "Onderbouwde behoeften en betrokken partijen",
+            "output": "Groepen met vergelijkbare problemen en behoeften om verder te onderzoeken",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "klantonderzoek",
+            "role": "validatie",
+            "step": "behoefteanalyse"
+          },
+          {
+            "article": "destep-en-pestel-analyse",
+            "role": "verdieping",
+            "step": "omgeving-probleem"
+          },
+          {
+            "article": "interne-analyse",
+            "role": "verdieping",
+            "step": "probleemanalyse",
+            "condition": "Alleen voor een bestaande organisatie."
+          },
+          {
+            "article": "analyse-voorbereiden",
+            "role": "hulpmiddel",
+            "step": "bedrijfsidee-uitwerken"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "bedrijfsidee-uitwerken",
+            "label": "Herzie je afbakening als betrokkenen het probleem anders ervaren."
+          }
+        ]
+      },
+      {
+        "id": "oplossing",
+        "label": "Oplossings- en productontwikkeling",
+        "goal": "Vertaal behoeften naar functies, eisen en ontwerpkeuzes.",
+        "output": "Een product- of dienstconcept met herleidbare eisen en toetscriteria.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "functionele-oplossing",
+            "article": "functionele-oplossing",
+            "label": "Ontwerp de functionele oplossing",
+            "input": "Onderbouwde behoeften en de afbakening",
+            "output": "Hoofd- en subfuncties met hun samenhang",
+            "role": "processtap"
+          },
+          {
+            "id": "programma-van-eisen",
+            "article": "programma-van-eisen",
+            "label": "Stel het programma van eisen op",
+            "input": "Functies, behoeften en randvoorwaarden",
+            "output": "Geprioriteerde eisen met acceptatiecriteria",
+            "role": "processtap"
+          },
+          {
+            "id": "productontwikkeling",
+            "article": "productontwikkeling",
+            "label": "Ontwikkel het productconcept",
+            "input": "Programma van eisen en ontwerpopties",
+            "output": "Een gekozen ontwerp met werking, onderbouwing en open ontwerpvragen",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "value-proposition-canvas",
+            "role": "verdieping",
+            "step": "functionele-oplossing"
+          },
+          {
+            "article": "klantonderzoek",
+            "role": "validatie",
+            "step": "programma-van-eisen"
+          },
+          {
+            "article": "doelgroepanalyse",
+            "role": "verdieping",
+            "step": "functionele-oplossing"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "behoefteanalyse",
+            "label": "Controleer de behoefte opnieuw als een eis niet goed te herleiden is."
+          }
+        ]
+      },
+      {
+        "id": "haalbaarheid",
+        "label": "Realisatie en voorlopige haalbaarheid",
+        "goal": "Ontwerp de realisatie en bepaal welke aannames een praktijktest nodig hebben.",
+        "output": "Een realisatieontwerp en een voorlopig haalbaarheidsoordeel met testplan.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "productrealisatie",
+            "article": "productrealisatie",
+            "label": "Ontwerp de productrealisatie",
+            "input": "Productontwerp, eisen en gebruikte vakmethoden",
+            "output": "Processen, middelen en toetsen om het ontwerp te realiseren",
+            "role": "processtap"
+          },
+          {
+            "id": "haalbaarheidsonderzoek",
+            "article": "haalbaarheidsonderzoek",
+            "label": "Toets de voorlopige haalbaarheid",
+            "input": "Realisatieontwerp en eerste markt- en kostenindicaties",
+            "output": "Een voorlopig oordeel en hypotheses, experimenten en besliscriteria voor vervolgtoetsen",
+            "role": "validatie"
+          }
+        ],
+        "support": [
+          {
+            "article": "minimum-viable-product",
+            "role": "validatie",
+            "step": "haalbaarheidsonderzoek",
+            "condition": "Werk een experiment uit als je alleen op papier plant."
+          },
+          {
+            "article": "klantonderzoek",
+            "role": "validatie",
+            "step": "haalbaarheidsonderzoek"
+          },
+          {
+            "article": "product-market-fit",
+            "role": "validatie",
+            "step": "haalbaarheidsonderzoek",
+            "condition": "Beoordeel marktaansluiting zodra je gegevens uit gebruik en koopgedrag hebt."
+          }
+        ],
+        "feedback": [
+          {
+            "step": "productontwikkeling",
+            "label": "Pas het ontwerp aan als realisatie of praktijktests een knelpunt laten zien."
+          }
+        ]
+      },
+      {
+        "id": "markt",
+        "label": "Marktanalyses",
+        "goal": "Onderzoek de markt rond het gekozen concept en vat de bevindingen samen.",
+        "output": "Een onderbouwd marktbeeld met vraag, concurrentie, afhankelijkheden, potentieel en risico’s.",
+        "service": "analyse",
+        "steps": [
+          {
+            "id": "marktonderzoek-doen",
+            "article": "marktonderzoek-doen",
+            "label": "Baken het marktonderzoek af",
+            "input": "Beslisvraag, productconcept en voorlopige haalbaarheid",
+            "output": "Onderzoeksvragen, bronkeuze en methode",
+            "role": "processtap"
+          },
+          {
+            "id": "omgeving-markt",
+            "article": "omgevingsanalyse",
+            "label": "Hertoets de omgeving rond het product",
+            "input": "Productconcept, realisatieontwerp en eerdere omgevingssignalen",
+            "output": "Externe voorwaarden en risico’s voor marktintroductie en uitvoering",
+            "role": "processtap"
+          },
+          {
+            "id": "stakeholders-markt",
+            "article": "stakeholderanalyse",
+            "label": "Onderzoek belangen rond realisatie",
+            "input": "Productontwerp, keten en eerdere stakeholderkaart",
+            "output": "Belangen, invloed en afspraken die uitvoering mogelijk maken",
+            "role": "processtap"
+          },
+          {
+            "id": "concurrentieanalyse",
+            "article": "concurrentieanalyse",
+            "label": "Vergelijk concurrenten en alternatieven",
+            "input": "Klantbehoefte, marktgrenzen en bestaande oplossingen",
+            "output": "Een vergelijking van alternatieven op criteria die voor klanten tellen",
+            "role": "processtap"
+          },
+          {
+            "id": "doelgroepen-markt",
+            "article": "doelgroepanalyse",
+            "label": "Toets doelgroepen voor het aanbod",
+            "input": "Aanbod, probleemdoelgroepen en huidige alternatieven",
+            "output": "Een onderbouwd beeld van mogelijke kopers, gebruikers en hun koopgedrag",
+            "role": "processtap"
+          },
+          {
+            "id": "marktanalyse",
+            "article": "marktanalyse",
+            "label": "Breng de markt in kaart",
+            "input": "Bronnen en uitkomsten over omgeving, partijen, alternatieven en vraag",
+            "output": "Marktstructuur, trends en aannames over de vraag",
+            "role": "processtap"
+          },
+          {
+            "id": "marktpotentieel",
+            "article": "marktpotentieel",
+            "label": "Bereken het marktpotentieel",
+            "input": "Marktgrenzen, potentiële doelgroepen en bereik- en capaciteitsaannames",
+            "output": "Een bandbreedte voor totale, bedienbare en haalbaar te bereiken vraag",
+            "role": "processtap"
+          },
+          {
+            "id": "swot-analyse",
+            "article": "swot-analyse",
+            "label": "Vat interne en externe bevindingen samen in een SWOT",
+            "input": "Afgeronde deelanalyses en bewijs over interne mogelijkheden",
+            "output": "Onderbouwde kansen, bedreigingen en strategische aandachtspunten",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "destep-en-pestel-analyse",
+            "role": "verdieping",
+            "step": "omgeving-markt"
+          },
+          {
+            "article": "vijfkrachtenmodel-porter",
+            "role": "verdieping",
+            "step": "marktanalyse"
+          },
+          {
+            "article": "interne-analyse",
+            "role": "verdieping",
+            "step": "swot-analyse",
+            "condition": "Alleen voor een bestaande organisatie."
+          },
+          {
+            "article": "klantonderzoek",
+            "role": "validatie",
+            "step": "doelgroepen-markt"
+          },
+          {
+            "article": "marktonderzoek-met-ai",
+            "role": "hulpmiddel",
+            "step": "marktonderzoek-doen"
+          },
+          {
+            "article": "kosten-marktonderzoek",
+            "role": "hulpmiddel",
+            "step": "marktonderzoek-doen"
+          },
+          {
+            "article": "product-market-fit",
+            "role": "validatie",
+            "step": "doelgroepen-markt",
+            "condition": "Gebruik praktijkgegevens als die beschikbaar zijn."
+          }
+        ],
+        "feedback": [
+          {
+            "step": "doelgroepen-probleem",
+            "label": "Heronderzoek het probleem als andere kopers of gebruikers in beeld komen."
+          }
+        ]
+      },
+      {
+        "id": "strategie",
+        "label": "Strategie en businessmodel",
+        "goal": "Kies richting en leg vast hoe je waarde levert en verdient.",
+        "output": "Een strategie en een businessmodel met samenhangende, toetsbare aannames.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "strategisch-plan",
+            "article": "strategisch-plan",
+            "label": "Kies je strategie",
+            "input": "Marktbevindingen, interne mogelijkheden en alternatieven",
+            "output": "Strategische keuzes met doelen en redenen",
+            "role": "processtap"
+          },
+          {
+            "id": "business-model-canvas",
+            "article": "business-model-canvas",
+            "label": "Breng het businessmodel samen",
+            "input": "Strategie, marktinzichten en de voorgestelde waardepropositie",
+            "output": "Een iteratief canvas met samenhang en open aannames",
+            "role": "processtap"
+          },
+          {
+            "id": "verdienmodel",
+            "article": "verdienmodel",
+            "label": "Werk het verdienmodel uit",
+            "input": "Businessmodel, kooprollen en kostenstructuur",
+            "output": "Een keuze voor inkomstenstromen met volume- en kostenaannames",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "businesscase",
+            "role": "verdieping",
+            "step": "strategisch-plan"
+          },
+          {
+            "article": "scenarios-vergelijken",
+            "role": "verdieping",
+            "step": "strategisch-plan"
+          },
+          {
+            "article": "groeistrategie",
+            "role": "verdieping",
+            "step": "strategisch-plan",
+            "condition": "Voor bestaande bedrijven die willen uitbreiden."
+          },
+          {
+            "article": "swot-analyse",
+            "role": "verdieping",
+            "step": "strategisch-plan"
+          },
+          {
+            "article": "value-proposition-canvas",
+            "role": "verdieping",
+            "step": "business-model-canvas"
+          },
+          {
+            "article": "haalbaarheidsonderzoek",
+            "role": "validatie",
+            "step": "verdienmodel"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "swot-analyse",
+            "label": "Controleer het bewijs opnieuw als een strategische keuze sterk op één aanname leunt."
+          }
+        ]
+      },
+      {
+        "id": "marketing",
+        "label": "Marketing en verkoop",
+        "goal": "Kies welke groepen je bedient en vertaal die keuze naar verkoopacties.",
+        "output": "Een commerciële aanpak met doelgroepkeuze, positionering, prijs, kanalen en KPI’s.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "marktsegmentatie",
+            "article": "marktsegmentatie",
+            "label": "Selecteer je commerciële doelgroepen",
+            "input": "Marktonderzoek, potentiële doelgroepen en strategische randvoorwaarden",
+            "output": "Gekozen segmenten met selectiecriteria en validatievragen",
+            "role": "processtap"
+          },
+          {
+            "id": "positionering-en-usp",
+            "article": "positionering-en-usp",
+            "label": "Bepaal je positionering en USP",
+            "input": "Doelgroepkeuze, klantcriteria en concurrenten",
+            "output": "Een positionering met toetsbare onderscheidingsclaims",
+            "role": "processtap"
+          },
+          {
+            "id": "prijsstrategie",
+            "article": "prijsstrategie",
+            "label": "Bepaal je prijsstrategie",
+            "input": "Klantwaarde, concurrentie, verdienmodel en kosten",
+            "output": "Prijsopties, marges en toetscriteria",
+            "role": "processtap"
+          },
+          {
+            "id": "customer-journey",
+            "article": "customer-journey",
+            "label": "Breng de klantreis in kaart",
+            "input": "Gekozen segmenten en waarnemingen over contactmomenten",
+            "output": "Kooprollen, frictie en verbeterkansen per contactmoment",
+            "role": "processtap"
+          },
+          {
+            "id": "marketingplan",
+            "article": "marketingplan",
+            "label": "Maak het marketing- en verkoopplan",
+            "input": "Doelgroepen, positionering, prijs en klantreis",
+            "output": "Kanaalkeuzes, acties, budget en KPI’s",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "value-proposition-canvas",
+            "role": "verdieping",
+            "step": "positionering-en-usp"
+          },
+          {
+            "article": "klantonderzoek",
+            "role": "validatie",
+            "step": "marktsegmentatie"
+          },
+          {
+            "article": "concurrentieanalyse",
+            "role": "verdieping",
+            "step": "positionering-en-usp"
+          },
+          {
+            "article": "marktpotentieel",
+            "role": "verdieping",
+            "step": "marketingplan"
+          },
+          {
+            "article": "verdienmodel",
+            "role": "verdieping",
+            "step": "prijsstrategie"
+          },
+          {
+            "article": "minimum-viable-product",
+            "role": "validatie",
+            "step": "marketingplan",
+            "condition": "Wanneer je koopgedrag wilt testen."
+          },
+          {
+            "article": "product-market-fit",
+            "role": "validatie",
+            "step": "marketingplan",
+            "condition": "Wanneer er voldoende praktijkgegevens zijn."
+          }
+        ],
+        "feedback": [
+          {
+            "step": "doelgroepen-markt",
+            "label": "Toets doelgroepen opnieuw als verkoopproeven iets anders laten zien dan verwacht."
+          }
+        ]
+      },
+      {
+        "id": "organisatie",
+        "label": "Organisatie en realisatie",
+        "goal": "Vertaal productwerking, strategie en verkoop naar werk, bezetting en planning.",
+        "output": "Een organisatieontwerp met processen, werkpakketten, rollen, capaciteit en planning.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "organisatieblauwdruk",
+            "article": "organisatieblauwdruk",
+            "label": "Werk de organisatieblauwdruk uit",
+            "input": "Productwerking, realisatieprocessen, strategie en verwachte verkoop",
+            "output": "Samenhang tussen processen, werkzaamheden, expertise, rollen en benodigde middelen",
+            "role": "processtap"
+          },
+          {
+            "id": "implementatieplan",
+            "article": "implementatieplan",
+            "label": "Maak het implementatieplan",
+            "input": "Organisatieblauwdruk, randvoorwaarden en besluit over de scope",
+            "output": "Werkpakketten met eigenaren, capaciteit, mijlpalen en beslismomenten",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "productrealisatie",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "stakeholderanalyse",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "interne-analyse",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk",
+            "condition": "Voor bestaande organisaties met eigen prestatiegegevens."
+          },
+          {
+            "article": "strategisch-plan",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "marketingplan",
+            "role": "verdieping",
+            "step": "implementatieplan"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "productrealisatie",
+            "label": "Herzie de realisatie als capaciteit, expertise of middelen tekortschieten."
+          }
+        ]
+      },
+      {
+        "id": "financien",
+        "label": "Financiële planning",
+        "goal": "Verbind omzet, capaciteit, investeringen en kosten en reken scenario’s door.",
+        "output": "Vier samenhangende begrotingen, een scenariobeoordeling en eventuele aanpassingen.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "financieel-plan",
+            "article": "financieel-plan",
+            "label": "Maak de vier financiële begrotingen",
+            "input": "Marktpotentieel, prijs en verkoopprognose, capaciteit en uitvoeringsplanning",
+            "output": "Investerings-, financierings-, exploitatie- en liquiditeitsbegroting",
+            "role": "processtap"
+          },
+          {
+            "id": "haalbaarheid-financieel",
+            "article": "haalbaarheidsonderzoek",
+            "label": "Toets de integrale financiële haalbaarheid",
+            "input": "Vier begrotingen en scenario’s voor omzet, kosten en betaaltermijnen",
+            "output": "Een oordeel over winst, kasruimte en financieringsbehoefte met grenswaarden voor bijsturing",
+            "role": "validatie"
+          }
+        ],
+        "support": [
+          {
+            "article": "verdienmodel",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "prijsstrategie",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "marktpotentieel",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "businesscase",
+            "role": "verdieping",
+            "step": "haalbaarheid-financieel"
+          },
+          {
+            "article": "implementatieplan",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "prijsstrategie",
+            "label": "Herzie prijs en verkoopvolume bij tegenvallende marges."
+          },
+          {
+            "step": "implementatieplan",
+            "label": "Herplan capaciteit, investeringen en betaalmomenten bij onvoldoende kasruimte."
+          },
+          {
+            "step": "productontwikkeling",
+            "label": "Heroverweeg het aanbod als de kosten of vraag structureel afwijken."
+          }
+        ]
+      },
+      {
+        "id": "integratie",
+        "label": "Bedrijfsplan en eindbeoordeling",
+        "goal": "Breng de resultaten samen en controleer of ze hetzelfde besluit ondersteunen.",
+        "output": "Een samenhangend bedrijfsplan met bronnen, aannames, open toetsvragen en een vervolgbesluit.",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "ondernemingsplan-maken",
+            "article": "ondernemingsplan-maken",
+            "label": "Breng de resultaten samen in je ondernemingsplan",
+            "input": "Onderzoeksuitkomsten, strategie, uitvoeringsplan en begrotingen",
+            "output": "Een plan met een consistente redenering van aanleiding tot besluit",
+            "role": "processtap"
+          },
+          {
+            "id": "ondernemingsplan-beoordelen",
+            "article": "ondernemingsplan-beoordelen",
+            "label": "Beoordeel en verbeter je plan",
+            "input": "Conceptplan, bewijs en expliciete besliscriteria",
+            "output": "Een controleerbare eindversie met verbeteracties of vervolgonderzoek",
+            "role": "validatie"
+          }
+        ],
+        "support": [
+          {
+            "article": "ondernemingsplan-voorbeeld",
+            "role": "hulpmiddel",
+            "step": "ondernemingsplan-maken"
+          },
+          {
+            "article": "ondernemingsplan-maken-met-ai",
+            "role": "hulpmiddel",
+            "step": "ondernemingsplan-maken"
+          },
+          {
+            "article": "ondernemingsplan-met-chatgpt",
+            "role": "hulpmiddel",
+            "step": "ondernemingsplan-maken"
+          },
+          {
+            "article": "organisatieblauwdruk",
+            "role": "verdieping",
+            "step": "ondernemingsplan-maken"
+          },
+          {
+            "article": "rapport-beoordelen",
+            "role": "validatie",
+            "step": "ondernemingsplan-beoordelen"
+          },
+          {
+            "article": "kosten-ondernemingsplan",
+            "role": "hulpmiddel",
+            "step": "ondernemingsplan-maken"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "ondernemingsplan-maken",
+            "label": "Ga na de beoordeling terug naar de fase waar een onbewezen aanname of een tegenstrijdigheid is ontstaan."
+          }
+        ]
+      }
+    ],
+    "advice": [
+      {
+        "id": "beslisvraag",
+        "label": "Formuleer de beslisvraag",
+        "description": "Baken het besluit af en leg vast wie beslist en wanneer.",
+        "articles": {
+          "analyse-voorbereiden": "hulpmiddel",
+          "adviesrapport": "processtap",
+          "diensten-vergelijken": "hulpmiddel"
+        }
+      },
+      {
+        "id": "informatie",
+        "label": "Verzamel de benodigde informatie",
+        "description": "Verzamel bronnen en maak zichtbaar welke aannames nog getoetst moeten worden.",
+        "articles": {
+          "haalbaarheidsonderzoek": "validatie",
+          "rapport-beoordelen": "validatie"
+        }
+      },
+      {
+        "id": "alternatieven",
+        "label": "Ontwikkel alternatieven",
+        "description": "Neem ook de huidige situatie en kleinschalige alternatieven mee.",
+        "articles": {
+          "strategisch-plan": "verdieping",
+          "groeistrategie": "verdieping",
+          "businesscase": "verdieping"
+        }
+      },
+      {
+        "id": "criteria",
+        "label": "Bepaal beoordelingscriteria",
+        "description": "Bepaal vooraf hoe je bijvoorbeeld effect, kosten, risico en uitvoerbaarheid weegt.",
+        "articles": {
+          "scenarios-vergelijken": "verdieping",
+          "businesscase": "verdieping"
+        }
+      },
+      {
+        "id": "vergelijking",
+        "label": "Vergelijk de alternatieven",
+        "description": "Gebruik dezelfde uitgangspunten en controleer wanneer de voorkeur verandert.",
+        "articles": {
+          "scenarios-vergelijken": "verdieping",
+          "businesscase": "verdieping",
+          "haalbaarheidsonderzoek": "validatie"
+        }
+      },
+      {
+        "id": "onderbouwing",
+        "label": "Onderbouw het advies",
+        "description": "Verbind je aanbeveling met het bewijs en maak onzekerheden zichtbaar.",
+        "articles": {
+          "adviesrapport": "processtap",
+          "rapport-beoordelen": "validatie"
+        }
+      },
+      {
+        "id": "vervolg",
+        "label": "Leg vervolgacties en voorwaarden vast",
+        "description": "Benoem wie wat doet en bij welke uitkomst je het besluit heroverweegt.",
+        "articles": {
+          "implementatieplan": "verdieping"
+        }
+      }
+    ],
+    "commercialAnalyses": [
+      "omgeving-markt",
+      "stakeholders-markt",
+      "concurrentieanalyse",
+      "marktanalyse",
+      "swot-analyse"
+    ]
+  }
 }
