@@ -364,5 +364,11 @@
     "description": "Bereken je marktpotentieel met TAM, SAM en SOM. Gebruik top-down en bottom-up berekeningen, een praktijkvoorbeeld en een invulbaar rekenformat.",
     "body_file": "paginas/kennis-marktpotentieel.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktpotentieel/"
+  },
+  "kennis-verdienmodel.html": {
+    "title": "Verdienmodel bepalen: inkomsten, kosten en haalbaarheid | Variana",
+    "description": "Bepaal welk verdienmodel bij je bedrijf past. Vergelijk transacties, abonnementen en contracten met rekenvoorbeelden en een invulbare verdienmodelmatrix.",
+    "body_file": "paginas/kennis-verdienmodel.html",
+    "url": "/kennisbank/strategie-en-businessmodellen/verdienmodel/"
   }
 }

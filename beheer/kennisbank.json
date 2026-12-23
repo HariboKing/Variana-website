@@ -553,7 +553,8 @@
         "behoefteanalyse",
         "klantonderzoek",
         "product-market-fit",
-        "marktpotentieel"
+        "marktpotentieel",
+        "verdienmodel"
       ],
       "services": [
         "analyse"
@@ -672,7 +673,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "vijfkrachtenmodel-porter",
-        "marktpotentieel"
+        "marktpotentieel",
+        "verdienmodel"
       ],
       "services": [
         "bedrijfsplan"
@@ -697,7 +699,8 @@
         "financieel-plan",
         "adviesrapport",
         "productontwikkeling",
-        "productrealisatie"
+        "productrealisatie",
+        "verdienmodel"
       ],
       "services": [
         "adviesrapport"
@@ -774,7 +777,8 @@
         "organisatieblauwdruk",
         "financieel-plan",
         "customer-journey",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "verdienmodel"
       ],
       "services": [
         "adviesrapport"
@@ -804,7 +808,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "vijfkrachtenmodel-porter",
-        "marktpotentieel"
+        "marktpotentieel",
+        "verdienmodel"
       ],
       "services": [
         "bedrijfsplan"
@@ -924,7 +929,8 @@
         "functionele-oplossing",
         "programma-van-eisen",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "verdienmodel"
       ],
       "services": [
         "adviesrapport"
@@ -1148,7 +1154,8 @@
         "behoefteanalyse",
         "value-proposition-canvas",
         "product-market-fit",
-        "marktpotentieel"
+        "marktpotentieel",
+        "verdienmodel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1172,7 +1179,8 @@
         "haalbaarheidsonderzoek",
         "financieel-plan",
         "doelgroepanalyse",
-        "marktpotentieel"
+        "marktpotentieel",
+        "verdienmodel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1195,7 +1203,8 @@
         "financieel-plan",
         "marktonderzoek-doen",
         "haalbaarheidsonderzoek",
-        "marktpotentieel"
+        "marktpotentieel",
+        "verdienmodel"
       ],
       "services": [
         "analyse"
@@ -1217,10 +1226,34 @@
         "minimum-viable-product",
         "financieel-plan",
         "haalbaarheidsonderzoek",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "verdienmodel"
       ],
       "services": [
         "analyse"
+      ]
+    },
+    {
+      "id": "verdienmodel",
+      "category": "strategie-en-businessmodellen",
+      "status": "published",
+      "file": "kennis-verdienmodel.html",
+      "label": "Verdienmodel bepalen: inkomsten, kosten en haalbaarheid",
+      "summary": "Vergelijk verdienmodellen in zes stappen, met financiële rekenregels, break-evenberekeningen, kasstromen, gebruiksscenario’s en invulformats voor de modelkeuze.",
+      "related": [
+        "business-model-canvas",
+        "financieel-plan",
+        "marktpotentieel",
+        "businesscase",
+        "value-proposition-canvas",
+        "minimum-viable-product",
+        "product-market-fit",
+        "doelgroepanalyse",
+        "haalbaarheidsonderzoek",
+        "vijfkrachtenmodel-porter"
+      ],
+      "services": [
+        "adviesrapport"
       ]
     }
   ],
@@ -1547,6 +1580,20 @@
         "TAM SAM SOM berekenen",
         "marktpotentieel voorbeeld",
         "market sizing"
+      ]
+    },
+    {
+      "id": "verdienmodel-bepalen",
+      "intent": "informational",
+      "target": "article:verdienmodel",
+      "keywords": [
+        "verdienmodel bepalen",
+        "verdienmodel voorbeelden",
+        "revenue model",
+        "businessmodel verdienmodel",
+        "verdienmodel berekenen",
+        "verdienmodel matrix",
+        "soorten verdienmodellen"
       ]
     }
   ]
