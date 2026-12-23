@@ -407,5 +407,11 @@
     "description": "Breng bedrijfsprocessen in kaart met SIPOC, swimlanes en procesbeschrijvingen. Met een uitgewerkt praktijkvoorbeeld en invulbare proceskaarten.",
     "body_file": "paginas/kennis-bedrijfsprocessen.html",
     "url": "/kennisbank/organisatie-en-realisatie/bedrijfsprocessen/"
+  },
+  "kennis-werkpakketten.html": {
+    "title": "Werkpakketten maken: van product naar concrete werkzaamheden | Variana",
+    "description": "Maak een work breakdown structure (WBS) met duidelijke werkpakketten, activiteiten, afhankelijkheden en acceptatiecriteria. Inclusief voorbeeld en invulformat.",
+    "body_file": "paginas/kennis-werkpakketten.html",
+    "url": "/kennisbank/organisatie-en-realisatie/werkpakketten/"
   }
 }

@@ -672,7 +672,8 @@
         "functionele-oplossing",
         "programma-van-eisen",
         "productrealisatie",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -740,7 +741,8 @@
         "marktpotentieel",
         "verdienmodel",
         "groeistrategie",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -768,7 +770,8 @@
         "productrealisatie",
         "verdienmodel",
         "groeistrategie",
-        "prijsstrategie"
+        "prijsstrategie",
+        "werkpakketten"
       ],
       "services": [
         "adviesrapport"
@@ -829,7 +832,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "adviesrapport"
@@ -892,7 +896,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -920,7 +925,8 @@
         "productrealisatie",
         "groeistrategie",
         "salesplan",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1160,7 +1166,8 @@
         "programma-van-eisen",
         "productontwikkeling",
         "productrealisatie",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1185,7 +1192,8 @@
         "productontwikkeling",
         "productrealisatie",
         "minimum-viable-product",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1214,7 +1222,8 @@
         "product-market-fit",
         "groeistrategie",
         "marketingmix",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1239,7 +1248,8 @@
         "financieel-plan",
         "minimum-viable-product",
         "marketingmix",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1270,7 +1280,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1552,7 +1563,8 @@
         "implementatieplan",
         "verdienmodel",
         "minimum-viable-product",
-        "bedrijfsprocessen"
+        "bedrijfsprocessen",
+        "werkpakketten"
       ],
       "services": [
         "adviesrapport",
@@ -1579,7 +1591,35 @@
         "marketingplan",
         "marketingmix",
         "financieel-plan",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "werkpakketten"
+      ],
+      "services": [
+        "bedrijfsplan",
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "werkpakketten",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-werkpakketten.html",
+      "label": "Werkpakketten maken: van product naar concrete werkzaamheden",
+      "summary": "Maak een WBS in zes stappen met 100%-dekking, een werkpakketregister, beslisgates, operationele werkblokken en drie invulformats.",
+      "related": [
+        "bedrijfsprocessen",
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "productrealisatie",
+        "productontwikkeling",
+        "programma-van-eisen",
+        "functionele-oplossing",
+        "haalbaarheidsonderzoek",
+        "salesplan",
+        "marketingplan",
+        "minimum-viable-product",
+        "financieel-plan",
+        "businesscase"
       ],
       "services": [
         "bedrijfsplan",
@@ -2244,6 +2284,25 @@
         "swimlane diagram",
         "procesbeschrijving voorbeeld"
       ]
+    },
+    {
+      "id": "werkpakketten-maken",
+      "intent": "informational",
+      "target": "article:werkpakketten",
+      "keywords": [
+        "werkpakketten maken",
+        "werkpakket maken",
+        "werkpakket",
+        "werkpakketten",
+        "werkpakket voorbeeld",
+        "work breakdown structure",
+        "WBS maken",
+        "WBS voorbeeld",
+        "WBS-dictionary",
+        "werkpakketregister",
+        "100%-principe WBS",
+        "werkpakketten invulformat"
+      ]
     }
   ],
   "developmentRoute": {
@@ -2805,6 +2864,11 @@
           },
           {
             "article": "bedrijfsprocessen",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "werkpakketten",
             "role": "verdieping",
             "step": "organisatieblauwdruk"
           }
