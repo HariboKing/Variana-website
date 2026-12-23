@@ -425,5 +425,11 @@
     "description": "Maak een capaciteitsplanning met urenramingen, FTE, bezettingsgraad en knelpunten. Vergelijk werklast en beschikbare capaciteit met voorbeelden en invulformats.",
     "body_file": "paginas/kennis-capaciteitsplanning.html",
     "url": "/kennisbank/organisatie-en-realisatie/capaciteitsplanning/"
+  },
+  "kennis-organisatiestructuur.html": {
+    "title": "Organisatiestructuur opzetten: voorbeeld, organogram en RACI | Variana",
+    "description": "Leer een organisatiestructuur opzetten vanuit processen, rollen en mandaten. Met een organogram, RACI-matrix, praktijkvoorbeeld en invulformat.",
+    "body_file": "paginas/kennis-organisatiestructuur.html",
+    "url": "/kennisbank/organisatie-en-realisatie/organisatiestructuur/"
   }
 }

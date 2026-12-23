@@ -250,7 +250,8 @@
         "strategisch-plan",
         "business-model-canvas",
         "financieel-plan",
-        "diensten-vergelijken"
+        "diensten-vergelijken",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan"
@@ -675,7 +676,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan"
@@ -903,7 +905,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan"
@@ -934,7 +937,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan"
@@ -1117,7 +1121,8 @@
         "groeistrategie",
         "bedrijfsprocessen",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "analyse"
@@ -1264,7 +1269,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan"
@@ -1437,7 +1443,8 @@
         "scenarios-vergelijken",
         "marktsegmentatie",
         "prijsstrategie",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "adviesrapport",
@@ -1586,7 +1593,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "adviesrapport",
@@ -1616,7 +1624,8 @@
         "minimum-viable-product",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan",
@@ -1645,7 +1654,8 @@
         "financieel-plan",
         "businesscase",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan",
@@ -1673,7 +1683,8 @@
         "salesplan",
         "financieel-plan",
         "minimum-viable-product",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan",
@@ -1701,11 +1712,37 @@
         "haalbaarheidsonderzoek",
         "minimum-viable-product",
         "prijsstrategie",
-        "marktpotentieel"
+        "marktpotentieel",
+        "organisatiestructuur"
       ],
       "services": [
         "bedrijfsplan",
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "organisatiestructuur",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-organisatiestructuur.html",
+      "label": "Organisatiestructuur opzetten: processen, rollen en verantwoordelijkheden",
+      "summary": "Ontwerp je organisatie in zes stappen met rollen, mandaten, twee organogrammen, RACI-matrices en invulformats voor overdrachten en verantwoordelijkheden.",
+      "related": [
+        "werkpakketten",
+        "competentieanalyse",
+        "capaciteitsplanning",
+        "bedrijfsprocessen",
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "productrealisatie",
+        "interne-analyse",
+        "groeistrategie",
+        "salesplan",
+        "financieel-plan",
+        "ondernemingsplan-maken"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -2424,6 +2461,26 @@
         "resource levelling",
         "resource smoothing"
       ]
+    },
+    {
+      "id": "organisatiestructuur-opzetten",
+      "intent": "informational",
+      "target": "article:organisatiestructuur",
+      "keywords": [
+        "organisatiestructuur opzetten",
+        "organisatiestructuur",
+        "organisatiestructuur maken",
+        "organisatiestructuur voorbeeld",
+        "organisatie inrichting",
+        "organisatie-inrichting",
+        "organogram",
+        "organogram maken",
+        "RACI-matrix",
+        "RACI matrix maken",
+        "RACI voorbeeld",
+        "verantwoordelijkhedenmatrix",
+        "mandaatregister"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3000,6 +3057,11 @@
           },
           {
             "article": "capaciteitsplanning",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "organisatiestructuur",
             "role": "verdieping",
             "step": "organisatieblauwdruk"
           }
