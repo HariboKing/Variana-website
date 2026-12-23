@@ -91,6 +91,12 @@
           "articles": [
             "organisatieblauwdruk"
           ]
+        },
+        {
+          "label": "Financiering en investeerders",
+          "articles": [
+            "ondernemingsplan-investeerders"
+          ]
         }
       ]
     },
@@ -254,7 +260,8 @@
         "financieel-plan",
         "diensten-vergelijken",
         "organisatiestructuur",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -312,7 +319,8 @@
         "implementatieplan",
         "diensten-vergelijken",
         "functionele-oplossing",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -370,7 +378,8 @@
         "marktanalyse",
         "haalbaarheidsonderzoek",
         "businesscase",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -774,7 +783,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -813,7 +823,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "adviesrapport"
@@ -843,7 +854,8 @@
         "vijfkrachtenmodel-porter",
         "groeistrategie",
         "positionering-en-usp",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "adviesrapport"
@@ -959,7 +971,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -1998,7 +2011,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2125,7 +2139,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2154,7 +2169,8 @@
         "verdienmodel",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2185,7 +2201,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2216,7 +2233,8 @@
         "ondernemingsplan-maken",
         "financiele-scenarioanalyse",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2246,7 +2264,8 @@
         "personeelsplan",
         "scenarios-vergelijken",
         "risicoanalyse",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2275,7 +2294,8 @@
         "productrealisatie",
         "salesplan",
         "organisatieblauwdruk",
-        "beslismatrix"
+        "beslismatrix",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "bedrijfsplan"
@@ -2303,10 +2323,39 @@
         "capaciteitsplanning",
         "implementatieplan",
         "werkpakketten",
-        "ondernemingsplan-beoordelen"
+        "ondernemingsplan-beoordelen",
+        "ondernemingsplan-investeerders"
       ],
       "services": [
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "ondernemingsplan-investeerders",
+      "category": "bedrijfsplannen-en-ai",
+      "status": "published",
+      "file": "kennis-ondernemingsplan-investeerders.html",
+      "label": "Een ondernemingsplan voor investeerders en financiers",
+      "summary": "Maak een ondernemingsplan voor investeerders en financiers. Onderbouw je financieringsvraag met cijfers, bewijs, scenario’s en vijf invulformats.",
+      "related": [
+        "ondernemingsplan-maken",
+        "financieel-plan",
+        "financieringsbegroting",
+        "ondernemingsplan-voorbeeld",
+        "businesscase",
+        "financiele-scenarioanalyse",
+        "liquiditeitsbegroting",
+        "investeringsbegroting",
+        "omzetprognose",
+        "werkkapitaal",
+        "risicoanalyse",
+        "haalbaarheidsonderzoek",
+        "ondernemingsplan-beoordelen",
+        "strategisch-plan",
+        "beslismatrix"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -2325,14 +2374,6 @@
       "status": "planned",
       "label": "Ondernemingsplan voor startups",
       "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-startups/",
-      "service": "bedrijfsplan"
-    },
-    {
-      "id": "ondernemingsplan-investeerders",
-      "category": "bedrijfsplannen-en-ai",
-      "status": "planned",
-      "label": "Ondernemingsplan voor investeerders",
-      "proposedUrl": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-investeerders/",
       "service": "bedrijfsplan"
     },
     {
@@ -2774,7 +2815,6 @@
         "ondernemersplan maken gratis",
         "ondernemersplan maken zzp",
         "ondernemersplan voor wie",
-        "ondernemingsplan financiering",
         "ondernemingsplan opstellen online",
         "ondernemingsplan schrijven mkb",
         "ondernemingsplan schrijven zzp",
@@ -3280,6 +3320,21 @@
         "keuzematrix maken",
         "beslismatrix",
         "mcda"
+      ]
+    },
+    {
+      "id": "ondernemingsplan-investeerders",
+      "intent": "informational",
+      "target": "article:ondernemingsplan-investeerders",
+      "keywords": [
+        "ondernemingsplan voor investeerders",
+        "investeerdersplan",
+        "businessplan financiering",
+        "ondernemingsplan financiering",
+        "businessplan voor investeerders",
+        "financieringsdossier",
+        "ondernemingsplan voor financiers",
+        "businessplan voor financiering"
       ]
     }
   ],
@@ -4062,6 +4117,11 @@
           {
             "article": "kosten-ondernemingsplan",
             "role": "hulpmiddel",
+            "step": "ondernemingsplan-maken"
+          },
+          {
+            "article": "ondernemingsplan-investeerders",
+            "role": "verdieping",
             "step": "ondernemingsplan-maken"
           }
         ],

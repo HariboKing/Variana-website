@@ -515,5 +515,11 @@
     "description": "Maak een gewogen beslismatrix met harde eisen, scores en gewichten. Bekijk een uitgewerkt voorbeeld, gevoeligheidsanalyse en invulformats.",
     "body_file": "paginas/kennis-beslismatrix.html",
     "url": "/kennisbank/advies-besluitvorming-en-ai/beslismatrix/"
+  },
+  "kennis-ondernemingsplan-investeerders.html": {
+    "title": "Ondernemingsplan voor investeerders: financieringsdossier | Variana",
+    "description": "Maak een ondernemingsplan voor investeerders en financiers. Onderbouw je financieringsvraag met cijfers, bewijs, scenario’s en vijf invulformats.",
+    "body_file": "paginas/kennis-ondernemingsplan-investeerders.html",
+    "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-investeerders/"
   }
 }
