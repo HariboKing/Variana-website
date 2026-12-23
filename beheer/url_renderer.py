@@ -11,6 +11,7 @@ def page_url_map(pages):
     result.setdefault('voorbeelden.html', '/#voorbeeldrapport')
     result.setdefault('toepassingen.html', '/casus/')
     result.setdefault('blog.html', '/kennisbank/')
+    result.setdefault('blauwdruk.html', '/bedrijfsplan/')
     return result
 
 

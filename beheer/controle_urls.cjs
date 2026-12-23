@@ -94,6 +94,9 @@ function redirectTarget(documentPath, input) {
   return target;
 }
 const redirectCases = [
+  ['blauwdruk.html', 'https://variana.nl/blauwdruk.html?lang=en#voorbeeld', 'https://variana.nl/bedrijfsplan/?lang=en#voorbeeld'],
+  ['blauwdruk/index.html', 'https://variana.nl/blauwdruk/?bron=mail#kosten', 'https://variana.nl/bedrijfsplan/?bron=mail#kosten'],
+  ['blauwdruk/index.html', 'file:///C:/Variana%20voorbeeld/blauwdruk/index.html?lang=en#kosten', 'file:///C:/Variana%20voorbeeld/bedrijfsplan.html?lang=en#kosten'],
   ['blog.html', 'https://variana.nl/blog.html?lang=en#onderwerpen', 'https://variana.nl/kennisbank/?lang=en&kb_migration=20261222#onderwerpen'],
   ['blog/index.html', 'file:///C:/Variana%20voorbeeld/blog/index.html?lang=en', 'file:///C:/Variana%20voorbeeld/kennisbank.html?lang=en'],
   ['voorbeelden.html', 'https://variana.nl/voorbeelden.html', 'https://variana.nl/#voorbeeldrapport'],

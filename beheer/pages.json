@@ -25,8 +25,8 @@
     "body_file": "paginas/adviesrapport.html"
   },
   "bedrijfsplan.html": {
-    "title": "Bedrijfsplan laten maken | Organisatieblauwdruk | Variana",
-    "description": "Laat je product of dienst uitwerken tot een blauwdruk met het speelveld en de benodigde organisatie.",
+    "title": "Bedrijfsplan laten maken met AI | Variana",
+    "description": "Laat je bedrijfsplan of ondernemingsplan door Variana uitwerken met AI en kwaliteitscontrole. Ontdek wat je ontvangt, de tarieven en de aanvraag.",
     "body_file": "paginas/bedrijfsplan.html"
   },
   "kennis-van-vraag-naar-onderzoek.html": {
@@ -53,11 +53,6 @@
     "title": "Kom in contact | Variana",
     "description": "Neem contact op over je vraag, een samenwerking of een demo. Stuur een bericht aan Variana.",
     "body_file": "paginas/contact.html"
-  },
-  "blauwdruk.html": {
-    "title": "Blauwdruk | Product, markt en organisatie in samenhang | Variana",
-    "description": "Van de beschrijving van je product of dienst naar een uitgebreide blauwdruk en een samenhangend bedrijfsplan.",
-    "body_file": "paginas/blauwdruk.html"
   },
   "specialistische-modules.html": {
     "title": "Specifieke vragen en modules | Gerichte uitwerkingen | Variana",
@@ -120,38 +115,38 @@
     "body_file": "paginas/cookieverklaring.html"
   },
   "kennis-ondernemingsplan-maken.html": {
-    "title": "Ondernemingsplan maken: stappenplan en voorbeeld | Variana",
-    "description": "Maak een ondernemingsplan in zeven stappen. Met een fictief praktijkvoorbeeld, financiële scenario’s en een checklist voor je markt, uitvoering en financiën.",
+    "title": "Ondernemingsplan maken: je bedrijfsplan in 7 stappen | Variana",
+    "description": "Leer hoe je een ondernemingsplan of bedrijfsplan opstelt in 7 stappen. Met alle onderdelen, een rekenvoorbeeld, een korte invulstructuur en checklist.",
     "body_file": "paginas/kennis-ondernemingsplan-maken.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken/"
   },
   "kennis-ondernemingsplan-maken-met-ai.html": {
     "title": "Ondernemingsplan maken met AI: stappen en controles | Variana",
-    "description": "Maak een ondernemingsplan met AI. Lees hoe je eigen gegevens, broncontrole, financiële berekeningen en uitvoeringsafspraken verbindt in een fictief voorbeeld.",
+    "description": "Een bedrijfsplan maken met AI? Ontdek de stappen, mogelijkheden en grenzen, met controle van bronnen, aannames, cijfers en uitvoering.",
     "body_file": "paginas/kennis-ondernemingsplan-maken-met-ai.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-maken-met-ai/"
   },
   "kennis-ondernemingsplan-voorbeeld.html": {
-    "title": "Ondernemingsplan voorbeeld: uitgewerkte casus en template | Variana",
-    "description": "Bekijk een uitgewerkt ondernemingsplan met fictieve casus, marktanalyse, financiële begrotingen en een invulstructuur voor je eigen bedrijf.",
+    "title": "Ondernemingsplan voorbeeld: gratis PDF & Word-template | Variana",
+    "description": "Download gratis een fictief ondernemingsplan als PDF en een bewerkbaar Word-template, met markt, marketing, uitvoering en vier begrotingen.",
     "body_file": "paginas/kennis-ondernemingsplan-voorbeeld.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-voorbeeld/"
   },
   "kennis-kosten-ondernemingsplan.html": {
     "title": "Wat kost een ondernemingsplan laten maken? | Variana",
-    "description": "Vergelijk de kosten van een ondernemingsplan laten maken, prijsfactoren, zelf schrijven met AI en uitbesteden. Met rekenvoorbeeld en reguliere tarieven.",
+    "description": "Vergelijk de kosten van zelf een bedrijfsplan maken, AI gebruiken en uitbesteden. Bekijk prijsfactoren, een rekenvoorbeeld en de actuele Variana-tarieven.",
     "body_file": "paginas/kennis-kosten-ondernemingsplan.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/kosten-ondernemingsplan/"
   },
   "kennis-ondernemingsplan-met-chatgpt.html": {
-    "title": "Ondernemingsplan met ChatGPT: 9 prompts en controleprotocol | Variana",
-    "description": "Maak een ondernemingsplan met ChatGPT met negen prompts, een vast uitgangspuntenregister, financiële rekenvoorbeelden en een controleprotocol.",
+    "title": "Ondernemingsplan met ChatGPT: 9 prompts | Variana",
+    "description": "Maak je ondernemingsplan met 9 ChatGPT-prompts, een vast uitgangspuntenregister, financiële rekenvoorbeelden en een controleprotocol.",
     "body_file": "paginas/kennis-ondernemingsplan-met-chatgpt.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-met-chatgpt/"
   },
   "kennis-ondernemingsplan-beoordelen.html": {
     "title": "Ondernemingsplan beoordelen: checklist en scorekaart | Variana",
-    "description": "Beoordeel een ondernemingsplan op samenhang en haalbaarheid. Met acht criteria, financiële controles, een uitgewerkte scorekaart en checklist.",
+    "description": "Controleer een bedrijfsplan op markt, capaciteit, risico en financiële haalbaarheid. Gebruik de checklist en scorekaart met een uitgewerkt voorbeeld.",
     "body_file": "paginas/kennis-ondernemingsplan-beoordelen.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-beoordelen/"
   },
@@ -216,8 +211,8 @@
     "url": "/kennisbank/marktonderzoek-en-analyses/kosten-marktonderzoek/"
   },
   "kennis-organisatieblauwdruk.html": {
-    "title": "Wat is een organisatieblauwdruk? Schema en voorbeeld | Variana",
-    "description": "Ontdek wat een organisatieblauwdruk is, wanneer je die nodig hebt en hoe je strategie vertaalt naar processen, werkpakketten, mensen, planning en financiën.",
+    "title": "Organisatieblauwdruk: schema, uitleg en voorbeeld | Variana",
+    "description": "Ontdek hoe een organisatieblauwdruk strategie vertaalt naar processen, werkpakketten, capaciteit, planning en financiën, met schema en voorbeeld.",
     "body_file": "paginas/kennis-organisatieblauwdruk.html",
     "url": "/kennisbank/bedrijfsplannen-en-ai/organisatieblauwdruk/"
   },

@@ -116,10 +116,20 @@ def knowledge_pages(data):
         items = published(data, category['id'])
         intro = '<section class="page-intro container">' + breadcrumb([(category['label'], None)]) + f'<p class="eyebrow">Variana Kennisbank</p><h1>{esc(category["label"])}</h1><p class="lead">{esc(category["description"])}</p></section>'
         listing = '<h2>Artikelen binnen dit onderwerp.</h2>' + article_cards(data,items) if items else article_cards(data,items)
+        if items and category.get('articleGroups'):
+            by_id = {article['id']: article for article in items}
+            groups = []
+            for group in category['articleGroups']:
+                members = [by_id.pop(article_id) for article_id in group['articles'] if article_id in by_id]
+                if members:
+                    groups.append(f'<section class="knowledge-related"><h2>{esc(group["label"])}</h2>{article_cards(data,members)}</section>')
+            if by_id:
+                groups.append('<section><h2>Meer artikelen</h2>'+article_cards(data,by_id.values())+'</section>')
+            listing = ''.join(groups)
         related = [c for c in data['categories'] if c['id'] in category.get('relatedCategories', [])]
         related_links = ''.join(f'<a class="text-link" href="{category_file(c)}">{esc(c["label"])}</a>' for c in related)
         body = intro + '<div class="container knowledge-layout">' + sidebar(data, category['id']) + '<div class="knowledge-main">' + listing + '<section class="knowledge-related"><h2>Gerelateerde onderwerpen.</h2><div class="button-row">' + related_links + '</div></section>' + services(data,[category['service']]) + '</div></div>'
-        result[file] = {'title':category['label']+' | Variana Kennisbank','description':category['description']+' Verken het onderwerp in de Variana Kennisbank en vind de passende dienstverlening.','url':'/kennisbank/'+category['id']+'/','body':body,'indexable':bool(items),'knowledge':{'kind':'category','category':category['id']}}
+        result[file] = {'title':category.get('title',category['label']+' | Variana Kennisbank'),'description':category.get('metaDescription',category['description']+' Verken het onderwerp in de Variana Kennisbank en vind de passende dienstverlening.'),'url':'/kennisbank/'+category['id']+'/','body':body,'indexable':bool(items),'knowledge':{'kind':'category','category':category['id']}}
     return result
 
 
