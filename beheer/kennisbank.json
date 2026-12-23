@@ -200,7 +200,8 @@
         "businesscase",
         "strategisch-plan",
         "adviesrapport",
-        "groeistrategie"
+        "groeistrategie",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "adviesrapport",
@@ -765,7 +766,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -802,7 +804,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "adviesrapport"
@@ -944,7 +947,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -1512,7 +1516,8 @@
         "break-even-berekenen",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "adviesrapport",
@@ -1815,7 +1820,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan",
@@ -1877,7 +1883,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -1968,7 +1975,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2000,7 +2008,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2031,7 +2040,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2061,7 +2071,8 @@
         "investeringsbegroting",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2090,7 +2101,8 @@
         "implementatieplan",
         "werkkapitaal",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2118,7 +2130,8 @@
         "capaciteitsplanning",
         "verdienmodel",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2146,7 +2159,8 @@
         "capaciteitsplanning",
         "projectplanning",
         "implementatieplan",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "financiele-scenarioanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2174,7 +2188,36 @@
         "capaciteitsplanning",
         "projectplanning",
         "implementatieplan",
-        "ondernemingsplan-maken"
+        "ondernemingsplan-maken",
+        "financiele-scenarioanalyse"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "financiele-scenarioanalyse",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-financiele-scenarioanalyse.html",
+      "label": "Financiële scenarioanalyse: basis, groei en tegenvallers doorrekenen",
+      "summary": "Maak een financiële scenarioanalyse met omzet, marge, kasbuffer en financieringstekort. Reken basis, groei en tegenvallers door met vier invulformats.",
+      "related": [
+        "financieel-plan",
+        "investeringsbegroting",
+        "liquiditeitsbegroting",
+        "financieringsbegroting",
+        "exploitatiebegroting",
+        "werkkapitaal",
+        "omzetprognose",
+        "unit-economics",
+        "break-even-berekenen",
+        "haalbaarheidsonderzoek",
+        "businesscase",
+        "groeistrategie",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "scenarios-vergelijken"
       ],
       "services": [
         "bedrijfsplan"
@@ -3107,6 +3150,21 @@
         "financieringsbehoefte berekenen",
         "financieringsgat berekenen"
       ]
+    },
+    {
+      "id": "financiele-scenarioanalyse",
+      "intent": "informational",
+      "target": "article:financiele-scenarioanalyse",
+      "keywords": [
+        "financiële scenarioanalyse",
+        "financiele scenarioanalyse",
+        "gevoeligheidsanalyse",
+        "scenarioanalyse begroting",
+        "financieel scenario",
+        "financiële scenario’s",
+        "financiële stresstest",
+        "scenarioanalyse financieel plan"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3803,6 +3861,11 @@
             "article": "financieringsbegroting",
             "role": "verdieping",
             "step": "financieel-plan"
+          },
+          {
+            "article": "financiele-scenarioanalyse",
+            "role": "verdieping",
+            "step": "haalbaarheid-financieel"
           }
         ],
         "feedback": [
