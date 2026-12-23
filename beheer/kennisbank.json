@@ -757,7 +757,8 @@
         "functieprofiel",
         "projectplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -788,7 +789,8 @@
         "prijsstrategie",
         "werkpakketten",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "adviesrapport"
@@ -851,7 +853,8 @@
         "salesplan",
         "bedrijfsprocessen",
         "werkpakketten",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "adviesrapport"
@@ -923,7 +926,8 @@
         "functieprofiel",
         "projectplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1447,7 +1451,8 @@
         "marketingmix",
         "salesplan",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "adviesrapport"
@@ -1479,7 +1484,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "adviesrapport",
@@ -1570,7 +1576,8 @@
         "salesplan",
         "capaciteitsplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "adviesrapport",
@@ -1635,7 +1642,8 @@
         "personeelsplan",
         "projectplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "adviesrapport",
@@ -1768,7 +1776,8 @@
         "functieprofiel",
         "projectplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "bedrijfsplan",
@@ -1827,7 +1836,8 @@
         "functieprofiel",
         "projectplanning",
         "omzetprognose",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1881,7 +1891,8 @@
         "financieel-plan",
         "haalbaarheidsonderzoek",
         "salesplan",
-        "omzetprognose"
+        "omzetprognose",
+        "exploitatiebegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1908,7 +1919,8 @@
         "implementatieplan",
         "businesscase",
         "product-market-fit",
-        "unit-economics"
+        "unit-economics",
+        "exploitatiebegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1934,7 +1946,34 @@
         "businesscase",
         "haalbaarheidsonderzoek",
         "groeistrategie",
-        "product-market-fit"
+        "product-market-fit",
+        "exploitatiebegroting"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "exploitatiebegroting",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-exploitatiebegroting.html",
+      "label": "Exploitatiebegroting maken: omzet, kosten en resultaat",
+      "summary": "Maak een exploitatiebegroting in zeven stappen met maandresultaten, vaste en variabele kosten, kasverschillen, drie scenario’s en drie invulformats.",
+      "related": [
+        "financieel-plan",
+        "omzetprognose",
+        "unit-economics",
+        "personeelsplan",
+        "capaciteitsplanning",
+        "prijsstrategie",
+        "verdienmodel",
+        "haalbaarheidsonderzoek",
+        "businesscase",
+        "projectplanning",
+        "salesplan",
+        "marketingplan",
+        "groeistrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -2763,6 +2802,23 @@
         "unit economics invulformat",
         "dekkingsbijdrage berekenen"
       ]
+    },
+    {
+      "id": "exploitatiebegroting-maken",
+      "intent": "informational",
+      "target": "article:exploitatiebegroting",
+      "keywords": [
+        "exploitatiebegroting maken",
+        "exploitatiebegroting",
+        "exploitatiebegroting voorbeeld",
+        "exploitatiebegroting onderneming",
+        "resultatenbegroting",
+        "resultatenbegroting maken",
+        "exploitatiebegroting invulformat",
+        "exploitatiebegroting berekenen",
+        "exploitatiebegroting per maand",
+        "winstbegroting"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3427,6 +3483,11 @@
           },
           {
             "article": "unit-economics",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "exploitatiebegroting",
             "role": "verdieping",
             "step": "financieel-plan"
           }

@@ -461,5 +461,11 @@
     "description": "Bereken unit economics, contributiemarge, CAC, klantwaarde en terugverdientijd. Inclusief uitgewerkt voorbeeld, scenario’s en invulformats.",
     "body_file": "paginas/kennis-unit-economics.html",
     "url": "/kennisbank/financiele-planning/unit-economics/"
+  },
+  "kennis-exploitatiebegroting.html": {
+    "title": "Exploitatiebegroting maken: voorbeeld, kosten en winst | Variana",
+    "description": "Maak een exploitatiebegroting met omzet, variabele en vaste kosten en resultaat. Inclusief maandvoorbeeld, scenario’s en invulformat.",
+    "body_file": "paginas/kennis-exploitatiebegroting.html",
+    "url": "/kennisbank/financiele-planning/exploitatiebegroting/"
   }
 }
