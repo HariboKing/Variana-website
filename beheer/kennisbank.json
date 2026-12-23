@@ -762,7 +762,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -797,7 +798,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "adviesrapport"
@@ -937,7 +939,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -974,7 +977,8 @@
         "functieprofiel",
         "projectplanning",
         "omzetprognose",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1501,7 +1505,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "adviesrapport",
@@ -1662,7 +1667,8 @@
         "unit-economics",
         "exploitatiebegroting",
         "break-even-berekenen",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "adviesrapport",
@@ -1801,7 +1807,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan",
@@ -1919,7 +1926,8 @@
         "salesplan",
         "omzetprognose",
         "exploitatiebegroting",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1950,7 +1958,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1980,7 +1989,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2009,7 +2019,8 @@
         "groeistrategie",
         "break-even-berekenen",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2037,7 +2048,8 @@
         "salesplan",
         "groeistrategie",
         "investeringsbegroting",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2064,7 +2076,8 @@
         "haalbaarheidsonderzoek",
         "werkpakketten",
         "implementatieplan",
-        "werkkapitaal"
+        "werkkapitaal",
+        "liquiditeitsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2090,7 +2103,35 @@
         "salesplan",
         "bedrijfsprocessen",
         "capaciteitsplanning",
-        "verdienmodel"
+        "verdienmodel",
+        "liquiditeitsbegroting"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "liquiditeitsbegroting",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-liquiditeitsbegroting.html",
+      "label": "Liquiditeitsbegroting maken: ontvangsten, uitgaven en buffer",
+      "summary": "Maak een liquiditeitsbegroting met een twaalfmaands voorbeeld, betaaltermijnscenario’s, kasbufferberekening en vier invulformats.",
+      "related": [
+        "financieel-plan",
+        "exploitatiebegroting",
+        "werkkapitaal",
+        "investeringsbegroting",
+        "omzetprognose",
+        "unit-economics",
+        "break-even-berekenen",
+        "haalbaarheidsonderzoek",
+        "businesscase",
+        "groeistrategie",
+        "salesplan",
+        "capaciteitsplanning",
+        "projectplanning",
+        "implementatieplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -2993,6 +3034,21 @@
         "crediteurendagen berekenen",
         "werkkapitaal invulformat"
       ]
+    },
+    {
+      "id": "liquiditeitsbegroting-maken",
+      "intent": "informational",
+      "target": "article:liquiditeitsbegroting",
+      "keywords": [
+        "liquiditeitsbegroting maken",
+        "liquiditeitsbegroting voorbeeld",
+        "cashflow prognose",
+        "liquiditeitsplanning",
+        "liquiditeitsbegroting",
+        "liquiditeitsbegroting opstellen",
+        "kasprognose",
+        "cashflowprognose"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3677,6 +3733,11 @@
           },
           {
             "article": "werkkapitaal",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "liquiditeitsbegroting",
             "role": "verdieping",
             "step": "financieel-plan"
           }

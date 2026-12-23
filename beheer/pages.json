@@ -485,5 +485,11 @@
     "description": "Bereken netto werkkapitaal met voorraad, debiteuren en crediteuren. Leer DSO, DIO en DPO toepassen met voorbeelden en invulformats.",
     "body_file": "paginas/kennis-werkkapitaal.html",
     "url": "/kennisbank/financiele-planning/werkkapitaal/"
+  },
+  "kennis-liquiditeitsbegroting.html": {
+    "title": "Liquiditeitsbegroting maken: voorbeeld, formule en format | Variana",
+    "description": "Maak een liquiditeitsbegroting met een twaalfmaands voorbeeld, betaaltermijnscenario’s, kasbufferberekening en vier invulformats.",
+    "body_file": "paginas/kennis-liquiditeitsbegroting.html",
+    "url": "/kennisbank/financiele-planning/liquiditeitsbegroting/"
   }
 }
