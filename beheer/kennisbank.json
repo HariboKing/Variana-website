@@ -433,7 +433,8 @@
         "productontwikkeling",
         "productrealisatie",
         "vijfkrachtenmodel-porter",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "analyse"
@@ -708,7 +709,8 @@
         "productontwikkeling",
         "productrealisatie",
         "verdienmodel",
-        "groeistrategie"
+        "groeistrategie",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport"
@@ -765,7 +767,8 @@
         "customer-journey",
         "value-proposition-canvas",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport"
@@ -824,7 +827,8 @@
         "verdienmodel",
         "groeistrategie",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -950,7 +954,8 @@
         "product-market-fit",
         "verdienmodel",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport"
@@ -1057,7 +1062,8 @@
         "marktpotentieel",
         "groeistrategie",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "analyse"
@@ -1182,7 +1188,8 @@
         "product-market-fit",
         "marktpotentieel",
         "verdienmodel",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1210,7 +1217,8 @@
         "verdienmodel",
         "groeistrategie",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1259,7 +1267,8 @@
         "vijfkrachtenmodel-porter",
         "verdienmodel",
         "groeistrategie",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "prijsstrategie"
       ],
       "services": [
         "analyse"
@@ -1285,7 +1294,8 @@
         "vijfkrachtenmodel-porter",
         "groeistrategie",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport"
@@ -1312,7 +1322,8 @@
         "marktpotentieel",
         "product-market-fit",
         "scenarios-vergelijken",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport",
@@ -1339,7 +1350,8 @@
         "product-market-fit",
         "financieel-plan",
         "groeistrategie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport",
@@ -1365,11 +1377,39 @@
         "product-market-fit",
         "financieel-plan",
         "verdienmodel",
-        "strategisch-plan"
+        "strategisch-plan",
+        "prijsstrategie"
       ],
       "services": [
         "adviesrapport",
         "analyse"
+      ]
+    },
+    {
+      "id": "prijsstrategie",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-prijsstrategie.html",
+      "label": "Prijsstrategie bepalen: kosten, klantwaarde en concurrentie",
+      "summary": "Vergelijk prijsstrategieën op kosten, klantwaarde en concurrentie. Bereken marge, doelafzet en prijsbodem, toets prijsgevoeligheid en gebruik drie invulformats.",
+      "related": [
+        "positionering-en-usp",
+        "verdienmodel",
+        "marketingplan",
+        "financieel-plan",
+        "concurrentieanalyse",
+        "marktsegmentatie",
+        "value-proposition-canvas",
+        "klantonderzoek",
+        "businesscase",
+        "groeistrategie",
+        "marktpotentieel",
+        "minimum-viable-product",
+        "product-market-fit"
+      ],
+      "services": [
+        "adviesrapport",
+        "bedrijfsplan"
       ]
     }
   ],
@@ -1759,6 +1799,25 @@
         "positioneringszin",
         "positionering en USP",
         "perceptuele kaart"
+      ]
+    },
+    {
+      "id": "prijsstrategie-bepalen",
+      "intent": "informational",
+      "target": "article:prijsstrategie",
+      "keywords": [
+        "prijsstrategie bepalen",
+        "prijsstrategie",
+        "prijsstrategie voorbeeld",
+        "prijsbepaling",
+        "verkoopprijs berekenen",
+        "prijsstrategie invulformat",
+        "prijselasticiteit",
+        "prijsgevoeligheid",
+        "kostengebaseerde prijsstelling",
+        "waardegebaseerde prijsstelling",
+        "penetratieprijs",
+        "afroomstrategie"
       ]
     }
   ]

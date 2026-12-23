@@ -388,5 +388,11 @@
     "description": "Bepaal je positionering en USP in zes stappen met een positioneringsmatrix, perceptuele kaart, klantwaarde, bewijscriteria en drie invulformats.",
     "body_file": "paginas/kennis-positionering-en-usp.html",
     "url": "/kennisbank/marketing-en-verkoop/positionering-en-usp/"
+  },
+  "kennis-prijsstrategie.html": {
+    "title": "Prijsstrategie bepalen: kosten, klantwaarde en concurrentie | Variana",
+    "description": "Bepaal je prijsstrategie in zes stappen met kostprijs, klantwaarde, concurrentieprijzen, prijselasticiteit, break-evenberekeningen en drie invulformats.",
+    "body_file": "paginas/kennis-prijsstrategie.html",
+    "url": "/kennisbank/marketing-en-verkoop/prijsstrategie/"
   }
 }
