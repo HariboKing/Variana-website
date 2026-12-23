@@ -681,7 +681,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -759,7 +760,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -792,7 +794,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "adviesrapport"
@@ -930,7 +933,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -966,7 +970,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "omzetprognose"
+        "omzetprognose",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1718,7 +1723,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan",
@@ -1786,7 +1792,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan",
@@ -1847,7 +1854,8 @@
         "omzetprognose",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1902,7 +1910,8 @@
         "haalbaarheidsonderzoek",
         "salesplan",
         "omzetprognose",
-        "exploitatiebegroting"
+        "exploitatiebegroting",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1931,7 +1940,8 @@
         "product-market-fit",
         "unit-economics",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1959,7 +1969,8 @@
         "groeistrategie",
         "product-market-fit",
         "exploitatiebegroting",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -1986,7 +1997,8 @@
         "salesplan",
         "marketingplan",
         "groeistrategie",
-        "break-even-berekenen"
+        "break-even-berekenen",
+        "investeringsbegroting"
       ],
       "services": [
         "bedrijfsplan"
@@ -2012,7 +2024,34 @@
         "businesscase",
         "haalbaarheidsonderzoek",
         "salesplan",
-        "groeistrategie"
+        "groeistrategie",
+        "investeringsbegroting"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "investeringsbegroting",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-investeringsbegroting.html",
+      "label": "Investeringsbegroting maken: welke middelen en bedragen zijn nodig?",
+      "summary": "Begroot investeringen, aanloopkosten en kasruimte in zeven stappen, met huur-koopvergelijking, betaalplanning, scenario’s en vier invulformats.",
+      "related": [
+        "financieel-plan",
+        "projectplanning",
+        "organisatieblauwdruk",
+        "businesscase",
+        "exploitatiebegroting",
+        "omzetprognose",
+        "unit-economics",
+        "break-even-berekenen",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "haalbaarheidsonderzoek",
+        "werkpakketten",
+        "implementatieplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -2878,6 +2917,21 @@
         "veiligheidsmarge berekenen",
         "break-even invulformat"
       ]
+    },
+    {
+      "id": "investeringsbegroting-maken",
+      "intent": "informational",
+      "target": "article:investeringsbegroting",
+      "keywords": [
+        "investeringsbegroting maken",
+        "investeringsbegroting",
+        "investeringsbegroting voorbeeld",
+        "investeringen begroten",
+        "investeringsbegroting invulformat",
+        "investeringsbegroting berekenen",
+        "investeringsbegroting onderneming",
+        "investeringsbegroting opstellen"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3554,6 +3608,11 @@
             "article": "break-even-berekenen",
             "role": "verdieping",
             "step": "haalbaarheid-financieel"
+          },
+          {
+            "article": "investeringsbegroting",
+            "role": "verdieping",
+            "step": "financieel-plan"
           }
         ],
         "feedback": [

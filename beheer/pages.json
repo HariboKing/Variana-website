@@ -473,5 +473,11 @@
     "description": "Bereken je break-evenafzet en break-evenomzet met duidelijke formules, een uitgewerkt voorbeeld, capaciteitstoets en invulformat.",
     "body_file": "paginas/kennis-break-even-berekenen.html",
     "url": "/kennisbank/financiele-planning/break-even-berekenen/"
+  },
+  "kennis-investeringsbegroting.html": {
+    "title": "Investeringsbegroting maken: voorbeeld en invulformat | Variana",
+    "description": "Maak een investeringsbegroting met aanschaf, huur, aanloopkosten en kasruimte. Inclusief uitgewerkt voorbeeld, berekeningen en invulformats.",
+    "body_file": "paginas/kennis-investeringsbegroting.html",
+    "url": "/kennisbank/financiele-planning/investeringsbegroting/"
   }
 }
