@@ -102,7 +102,9 @@ html[data-theme=light] .service-table-wrap { border-color: var(--line); }
 html[data-theme=light] .software-status-table tr { border-color: var(--line); }
 html[data-theme=light] .site-footer :is(p, a:not(.brand), h2, .footer-cookie-link, .footer-fact, .footer-status, .footer-bottom) { color: var(--muted); }
 html[data-theme=light] .site-footer :is(a:hover, .footer-cookie-link:hover) { color: var(--teal); }
-html[data-theme=light] .client-logo img { filter: brightness(0) !important; opacity: .75; }
+.client-logo .work2work-logo { filter: url(#work2work-on-dark); }
+html[data-theme=light] .client-logo img { filter: brightness(0); opacity: .75; }
+html[data-theme=light] .client-logo .work2work-logo { filter: none; opacity: 1; }
 html[data-theme=light] .client-logo:hover img { opacity: 1; }
 html[data-theme=light] .home-client-proof .client-proof-title { color: var(--muted); }
 html[data-theme=light] .home-assignment-list :is(p, h3, strong) { color: var(--text); }
