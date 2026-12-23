@@ -515,7 +515,8 @@
         "stakeholderanalyse",
         "destep-en-pestel-analyse",
         "probleemanalyse",
-        "interne-analyse"
+        "interne-analyse",
+        "risicoanalyse"
       ],
       "services": [
         "analyse"
@@ -684,7 +685,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -767,7 +769,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -948,7 +951,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -987,7 +991,8 @@
         "omzetprognose",
         "investeringsbegroting",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -1325,7 +1330,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -1679,7 +1685,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "werkkapitaal",
-        "liquiditeitsbegroting"
+        "liquiditeitsbegroting",
+        "risicoanalyse"
       ],
       "services": [
         "adviesrapport",
@@ -1748,7 +1755,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "investeringsbegroting"
+        "investeringsbegroting",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan",
@@ -1780,7 +1788,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan",
@@ -1821,7 +1830,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan",
@@ -1884,7 +1894,8 @@
         "exploitatiebegroting",
         "break-even-berekenen",
         "investeringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -1942,7 +1953,8 @@
         "exploitatiebegroting",
         "investeringsbegroting",
         "liquiditeitsbegroting",
-        "financieringsbegroting"
+        "financieringsbegroting",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2160,7 +2172,8 @@
         "projectplanning",
         "implementatieplan",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2189,7 +2202,8 @@
         "projectplanning",
         "implementatieplan",
         "ondernemingsplan-maken",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "risicoanalyse"
       ],
       "services": [
         "bedrijfsplan"
@@ -2217,7 +2231,36 @@
         "groeistrategie",
         "capaciteitsplanning",
         "personeelsplan",
-        "scenarios-vergelijken"
+        "scenarios-vergelijken",
+        "risicoanalyse"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "risicoanalyse",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-risicoanalyse.html",
+      "label": "Risicoanalyse maken: oorzaken, effecten, beheersing en restonzekerheid",
+      "summary": "Maak een risicoanalyse met risicomatrix, risicoregister, beheersmaatregelen en stopcriteria. Leer de methode met een praktijkvoorbeeld en invulformats.",
+      "related": [
+        "haalbaarheidsonderzoek",
+        "omgevingsanalyse",
+        "financieel-plan",
+        "implementatieplan",
+        "financiele-scenarioanalyse",
+        "liquiditeitsbegroting",
+        "financieringsbegroting",
+        "werkpakketten",
+        "projectplanning",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "competentieanalyse",
+        "productrealisatie",
+        "salesplan",
+        "organisatieblauwdruk"
       ],
       "services": [
         "bedrijfsplan"
@@ -3165,6 +3208,21 @@
         "financiële stresstest",
         "scenarioanalyse financieel plan"
       ]
+    },
+    {
+      "id": "risicoanalyse-maken",
+      "intent": "informational",
+      "target": "article:risicoanalyse",
+      "keywords": [
+        "risicoanalyse maken",
+        "risicoanalyse voorbeeld",
+        "risicomatrix",
+        "risico inventarisatie project",
+        "risicoanalyse",
+        "risicoregister maken",
+        "risicomatrix maken",
+        "risicoanalyse project"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3761,6 +3819,11 @@
           },
           {
             "article": "projectplanning",
+            "role": "verdieping",
+            "step": "implementatieplan"
+          },
+          {
+            "article": "risicoanalyse",
             "role": "verdieping",
             "step": "implementatieplan"
           }

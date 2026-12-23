@@ -503,5 +503,11 @@
     "description": "Maak een financiële scenarioanalyse met omzet, marge, kasbuffer en financieringstekort. Reken basis, groei en tegenvallers door met vier invulformats.",
     "body_file": "paginas/kennis-financiele-scenarioanalyse.html",
     "url": "/kennisbank/financiele-planning/financiele-scenarioanalyse/"
+  },
+  "kennis-risicoanalyse.html": {
+    "title": "Risicoanalyse maken: risicomatrix, voorbeeld en format | Variana",
+    "description": "Maak een risicoanalyse met risicomatrix, risicoregister, beheersmaatregelen en stopcriteria. Leer de methode met een praktijkvoorbeeld en invulformats.",
+    "body_file": "paginas/kennis-risicoanalyse.html",
+    "url": "/kennisbank/organisatie-en-realisatie/risicoanalyse/"
   }
 }
