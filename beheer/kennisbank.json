@@ -2673,6 +2673,16 @@
             "role": "validatie",
             "step": "marketingplan",
             "condition": "Wanneer er voldoende praktijkgegevens zijn."
+          },
+          {
+            "article": "marketingmix",
+            "role": "verdieping",
+            "step": "marketingplan"
+          },
+          {
+            "article": "salesplan",
+            "role": "verdieping",
+            "step": "marketingplan"
           }
         ],
         "feedback": [
