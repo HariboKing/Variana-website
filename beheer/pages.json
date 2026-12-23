@@ -443,5 +443,11 @@
     "description": "Stel een functieprofiel op met taken, resultaten, bevoegdheden en competenties. Gebruik het uitgewerkte voorbeeld en de invulformats voor je eigen bedrijf.",
     "body_file": "paginas/kennis-functieprofiel.html",
     "url": "/kennisbank/organisatie-en-realisatie/functieprofiel/"
+  },
+  "kennis-projectplanning.html": {
+    "title": "Projectplanning maken: Gantt-schema en voorbeeld | Variana",
+    "description": "Maak een haalbare projectplanning met afhankelijkheden, kritieke route en Gantt-schema. Gebruik het uitgewerkte voorbeeld en de invulformats.",
+    "body_file": "paginas/kennis-projectplanning.html",
+    "url": "/kennisbank/organisatie-en-realisatie/projectplanning/"
   }
 }

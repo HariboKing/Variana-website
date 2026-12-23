@@ -679,7 +679,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -752,7 +753,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -912,7 +914,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -946,7 +949,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1283,7 +1287,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1609,7 +1614,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "projectplanning"
       ],
       "services": [
         "adviesrapport",
@@ -1642,7 +1648,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan",
@@ -1674,7 +1681,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan",
@@ -1705,7 +1713,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan",
@@ -1736,7 +1745,8 @@
         "marktpotentieel",
         "organisatiestructuur",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan",
@@ -1764,7 +1774,8 @@
         "financieel-plan",
         "ondernemingsplan-maken",
         "personeelsplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1791,7 +1802,8 @@
         "productrealisatie",
         "haalbaarheidsonderzoek",
         "salesplan",
-        "functieprofiel"
+        "functieprofiel",
+        "projectplanning"
       ],
       "services": [
         "bedrijfsplan"
@@ -1817,7 +1829,34 @@
         "interne-analyse",
         "financieel-plan",
         "programma-van-eisen",
-        "haalbaarheidsonderzoek"
+        "haalbaarheidsonderzoek",
+        "projectplanning"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "projectplanning",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-projectplanning.html",
+      "label": "Projectplanning maken met afhankelijkheden en een Gantt-schema",
+      "summary": "Maak een projectplanning in zeven stappen met afhankelijkheden, kritieke route, Gantt-schema, capaciteitstoets, scenario’s en drie invulformats.",
+      "related": [
+        "werkpakketten",
+        "competentieanalyse",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "organisatiestructuur",
+        "functieprofiel",
+        "bedrijfsprocessen",
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "productrealisatie",
+        "financieel-plan",
+        "haalbaarheidsonderzoek",
+        "salesplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -2591,6 +2630,23 @@
         "functieprofiel invulformat",
         "functie-eisen opstellen"
       ]
+    },
+    {
+      "id": "projectplanning-maken",
+      "intent": "informational",
+      "target": "article:projectplanning",
+      "keywords": [
+        "projectplanning maken",
+        "projectplanning",
+        "gantt planning",
+        "gantt chart maken",
+        "projectplanning voorbeeld",
+        "gantt-schema maken",
+        "kritieke route berekenen",
+        "projectplanning invulformat",
+        "projectplanning excel",
+        "afhankelijkheden projectplanning"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3184,6 +3240,11 @@
             "article": "functieprofiel",
             "role": "verdieping",
             "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "projectplanning",
+            "role": "verdieping",
+            "step": "implementatieplan"
           }
         ],
         "feedback": [
