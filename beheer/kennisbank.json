@@ -437,7 +437,8 @@
         "vijfkrachtenmodel-porter",
         "marktpotentieel",
         "groeistrategie",
-        "marktsegmentatie"
+        "marktsegmentatie",
+        "omzetprognose"
       ],
       "services": [
         "analyse"
@@ -754,7 +755,8 @@
         "capaciteitsplanning",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "omzetprognose"
       ],
       "services": [
         "bedrijfsplan"
@@ -783,7 +785,8 @@
         "verdienmodel",
         "groeistrategie",
         "prijsstrategie",
-        "werkpakketten"
+        "werkpakketten",
+        "omzetprognose"
       ],
       "services": [
         "adviesrapport"
@@ -915,7 +918,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "omzetprognose"
       ],
       "services": [
         "bedrijfsplan"
@@ -950,7 +954,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "omzetprognose"
       ],
       "services": [
         "bedrijfsplan"
@@ -1351,7 +1356,8 @@
         "groeistrategie",
         "marktsegmentatie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "omzetprognose"
       ],
       "services": [
         "bedrijfsplan"
@@ -1403,7 +1409,8 @@
         "marktsegmentatie",
         "prijsstrategie",
         "salesplan",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "omzetprognose"
       ],
       "services": [
         "analyse"
@@ -1432,7 +1439,8 @@
         "positionering-en-usp",
         "prijsstrategie",
         "marketingmix",
-        "salesplan"
+        "salesplan",
+        "omzetprognose"
       ],
       "services": [
         "adviesrapport"
@@ -1552,7 +1560,8 @@
         "product-market-fit",
         "marketingmix",
         "salesplan",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "omzetprognose"
       ],
       "services": [
         "adviesrapport",
@@ -1615,7 +1624,8 @@
         "capaciteitsplanning",
         "organisatiestructuur",
         "personeelsplan",
-        "projectplanning"
+        "projectplanning",
+        "omzetprognose"
       ],
       "services": [
         "adviesrapport",
@@ -1746,7 +1756,8 @@
         "organisatiestructuur",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "omzetprognose"
       ],
       "services": [
         "bedrijfsplan",
@@ -1803,7 +1814,8 @@
         "haalbaarheidsonderzoek",
         "salesplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "omzetprognose"
       ],
       "services": [
         "bedrijfsplan"
@@ -1856,7 +1868,34 @@
         "productrealisatie",
         "financieel-plan",
         "haalbaarheidsonderzoek",
-        "salesplan"
+        "salesplan",
+        "omzetprognose"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "omzetprognose",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-omzetprognose.html",
+      "label": "Omzetprognose maken: markt, verkoopcapaciteit en aannames",
+      "summary": "Bereken verwachte omzet per maand vanuit marktvraag, verkoopfunnel, prijs en capaciteit, met drie scenario’s, kasontvangsten en drie invulformats.",
+      "related": [
+        "marktanalyse",
+        "marktpotentieel",
+        "salesplan",
+        "capaciteitsplanning",
+        "personeelsplan",
+        "financieel-plan",
+        "prijsstrategie",
+        "verdienmodel",
+        "haalbaarheidsonderzoek",
+        "projectplanning",
+        "implementatieplan",
+        "businesscase",
+        "product-market-fit"
       ],
       "services": [
         "bedrijfsplan"
@@ -2647,6 +2686,23 @@
         "projectplanning excel",
         "afhankelijkheden projectplanning"
       ]
+    },
+    {
+      "id": "omzetprognose-maken",
+      "intent": "informational",
+      "target": "article:omzetprognose",
+      "keywords": [
+        "omzetprognose maken",
+        "omzetprognose",
+        "omzet voorspellen",
+        "omzetbegroting",
+        "verkoopprognose",
+        "omzetprognose berekenen",
+        "omzetprognose voorbeeld",
+        "omzetbegroting maken",
+        "omzetprognose invulformat",
+        "omzetprognose per maand"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3301,6 +3357,11 @@
           },
           {
             "article": "implementatieplan",
+            "role": "verdieping",
+            "step": "financieel-plan"
+          },
+          {
+            "article": "omzetprognose",
             "role": "verdieping",
             "step": "financieel-plan"
           }

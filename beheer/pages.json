@@ -449,5 +449,11 @@
     "description": "Maak een haalbare projectplanning met afhankelijkheden, kritieke route en Gantt-schema. Gebruik het uitgewerkte voorbeeld en de invulformats.",
     "body_file": "paginas/kennis-projectplanning.html",
     "url": "/kennisbank/organisatie-en-realisatie/projectplanning/"
+  },
+  "kennis-omzetprognose.html": {
+    "title": "Omzetprognose maken: berekenen, voorbeeld en invulformat | Variana",
+    "description": "Maak een onderbouwde omzetprognose met marktgegevens, verkoopfunnel en capaciteit. Inclusief maandberekening, scenario’s en invulformat.",
+    "body_file": "paginas/kennis-omzetprognose.html",
+    "url": "/kennisbank/financiele-planning/omzetprognose/"
   }
 }
