@@ -98,7 +98,7 @@ class KnowledgeArchitecture(unittest.TestCase):
         for target in ('/bedrijfsplan/#ontwikkelroute', '/analyse/#fase-markt', '/adviesrapport/#adviesroute'):
             self.assertIn(f'href="{target}"', index)
         for phase in route['phases']:
-            service = 'analyse' if phase['id'] == 'markt' else 'bedrijfsplan'
+            service = phase['service']
             overview = clean_page(DATA['services'][service]['file'])
             self.assertIn(f'id="fase-{phase["id"]}"', overview)
             for step in phase['steps']:
@@ -107,6 +107,26 @@ class KnowledgeArchitecture(unittest.TestCase):
                 self.assertIn(f'id="stap-{step["id"]}"', clean_page(file))
         for article in articles.values():
             self.assertIn('id="article-route-title"', clean_page(article['file']))
+
+    def test_market_phase_links_the_business_plan_route_without_copying_the_research(self):
+        plan = (SITE/'bedrijfsplan/index.html').read_text(encoding='utf-8')
+        market = (SITE/'analyse/index.html').read_text(encoding='utf-8')
+
+        def panel(page, phase):
+            return page.split(f'id="fase-{phase}"', 1)[1].split('</details>', 1)[0]
+
+        previous = panel(plan, 'haalbaarheid')
+        summary = panel(plan, 'markt')
+        full = panel(market, 'markt')
+        self.assertLess(plan.index('id="fase-haalbaarheid"'), plan.index('id="fase-markt"'))
+        self.assertLess(plan.index('id="fase-markt"'), plan.index('id="fase-strategie"'))
+        for content in (previous, summary):
+            self.assertIn('href="/analyse/#fase-markt"', content)
+        self.assertIn('>04</span> <span>Marktanalyses</span>', summary)
+        self.assertIn('<strong>Resultaat</strong>', summary)
+        self.assertNotIn('class="development-steps"', summary)
+        self.assertIn('class="development-steps"', full)
+        self.assertIn('href="/bedrijfsplan/#fase-strategie"', full)
 
 
 if __name__=='__main__':

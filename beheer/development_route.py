@@ -30,6 +30,8 @@ def load_route(data):
             if item['article'] not in articles or item['role'] not in ROLE_LABELS:
                 raise ValueError('Invalid route article or role: ' + item['article'])
             covered.add(item['article'])
+        if phase['service'] != 'bedrijfsplan' and not phase.get('overviewLink'):
+            raise ValueError('A phase on another page needs a descriptive link: ' + phase['id'])
         if any(item['step'] not in own_steps for item in phase['support']):
             raise ValueError('Support must link to a step in its own phase: ' + phase['id'])
         if any(item['step'] not in step_ids for item in phase['feedback']):
@@ -65,8 +67,7 @@ def article_lookup(data):
 
 
 def phase_href(data, phase):
-    service = 'analyse' if phase['id'] == 'markt' else 'bedrijfsplan'
-    return data['services'][service]['file'] + '#fase-' + phase['id']
+    return data['services'][phase['service']]['file'] + '#fase-' + phase['id']
 
 
 def advice_href(data):
@@ -140,7 +141,21 @@ def route_sidebar(data):
             + ''.join(phases) + link(advice_href(data), 'Advies bij een beslissing') + '</div></details>')
 
 
-def phase_panel(data, phase, number, expanded=False):
+def phase_panel(data, phase, number, expanded=False, overview_only=False):
+    heading = (f'<summary><h3><span aria-hidden="true">{number:02d}</span> '
+               f'<span>{escape(phase["label"])}</span></h3></summary>')
+    is_open = ' open' if expanded else ''
+    intro = (f'<details class="development-phase" id="fase-{phase["id"]}"{is_open}>' + heading
+             + f'<p>{escape(phase["goal"])}</p><p><strong>Resultaat</strong> <span>{escape(phase["output"])}</span></p>')
+    if overview_only:
+        return intro + '<p>' + link(phase_href(data, phase), phase['overviewLink']) + '</p></details>'
+
+    phases = data['developmentRoute']['phases']
+    following = phases[number] if number < len(phases) else None
+    onward = ''
+    if following and (phase['service'] != following['service']):
+        onward = '<p><strong>Volgende fase</strong> ' + link(phase_href(data, following), following['label']) + '</p>'
+
     articles = article_lookup(data)
     sequence = [step for group in data['developmentRoute']['phases'] for step in group['steps']]
     by_step = {step['id']: step for step in sequence}
@@ -163,14 +178,10 @@ def phase_panel(data, phase, number, expanded=False):
                        + condition)
     feedback = [f'{escape(item["label"])} <span>{step_link(data, articles, by_step[item["step"]])}</span>'
                 for item in phase['feedback'] if by_step[item['step']]['article'] in articles]
-    is_open = ' open' if expanded else ''
-    return (f'<details class="development-phase" id="fase-{phase["id"]}"{is_open}>'
-            f'<summary><h3><span aria-hidden="true">{number:02d}</span> <span>{escape(phase["label"])}</span></h3></summary>'
-            f'<p>{escape(phase["goal"])}</p><p><strong>Resultaat</strong> <span>{escape(phase["output"])}</span></p>'
-            '<h4>Stappen in deze fase</h4><ol class="development-steps">' + ''.join(steps) + '</ol>'
+    return (intro + '<h4>Stappen in deze fase</h4><ol class="development-steps">' + ''.join(steps) + '</ol>'
             + ('<h4>Verdieping, hulpmiddelen en toetsen</h4>' + listed(support) if support else '')
             + ('<h4>Wanneer ga je terug?</h4>' + listed(feedback) if feedback else '')
-            + '<p>' + link(advice_href(data), 'Advies bij een beslissing') + '</p></details>')
+            + onward + '<p>' + link(advice_href(data), 'Advies bij een beslissing') + '</p></details>')
 
 
 def service_route(data, service):
@@ -179,8 +190,9 @@ def service_route(data, service):
     articles = article_lookup(data)
     if service == 'bedrijfsplan':
         shortcuts = ''.join('<li>' + link(phase_href(data, phase), phase['label']) + '</li>' for phase in phases)
-        panels = ''.join(phase_panel(data, phase, number, expanded=number == 1) for number, phase in enumerate(phases, 1)
-                         if phase['id'] != 'markt')
+        panels = ''.join(phase_panel(data, phase, number, expanded=number == 1,
+                                     overview_only=phase['service'] != service)
+                         for number, phase in enumerate(phases, 1))
         return ('<section class="section container development-route" id="ontwikkelroute"><h2>Ontwikkelroute voor je bedrijfsplan</h2>'
                 '<p>Begin met een idee of kies de fase waarin je nu zit. Leg per stap je bevindingen, aannames en open vragen vast. '
                 'Gebruik nieuwe informatie om eerdere keuzes aan te scherpen.</p>'
