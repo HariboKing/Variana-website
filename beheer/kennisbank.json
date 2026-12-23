@@ -677,7 +677,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -748,7 +749,8 @@
         "bedrijfsprocessen",
         "werkpakketten",
         "competentieanalyse",
-        "capaciteitsplanning"
+        "capaciteitsplanning",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -906,7 +908,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -938,7 +941,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -1122,7 +1126,8 @@
         "bedrijfsprocessen",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "analyse"
@@ -1270,7 +1275,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -1444,7 +1450,8 @@
         "marktsegmentatie",
         "prijsstrategie",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "adviesrapport",
@@ -1594,7 +1601,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "adviesrapport",
@@ -1625,7 +1633,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan",
@@ -1655,7 +1664,8 @@
         "businesscase",
         "competentieanalyse",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan",
@@ -1684,7 +1694,8 @@
         "financieel-plan",
         "minimum-viable-product",
         "capaciteitsplanning",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan",
@@ -1713,7 +1724,8 @@
         "minimum-viable-product",
         "prijsstrategie",
         "marktpotentieel",
-        "organisatiestructuur"
+        "organisatiestructuur",
+        "personeelsplan"
       ],
       "services": [
         "bedrijfsplan",
@@ -1739,7 +1751,34 @@
         "groeistrategie",
         "salesplan",
         "financieel-plan",
-        "ondernemingsplan-maken"
+        "ondernemingsplan-maken",
+        "personeelsplan"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "personeelsplan",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-personeelsplan.html",
+      "label": "Personeelsplan opstellen: van werkzaamheden naar teambezetting",
+      "summary": "Bepaal personeelsbehoefte, FTE en bezetting per fase, vergelijk zelf uitvoeren, uitbesteden en parttime inzet met praktijkvoorbeeld en invulformats.",
+      "related": [
+        "organisatiestructuur",
+        "capaciteitsplanning",
+        "competentieanalyse",
+        "werkpakketten",
+        "bedrijfsprocessen",
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "financieel-plan",
+        "groeistrategie",
+        "interne-analyse",
+        "productrealisatie",
+        "haalbaarheidsonderzoek",
+        "salesplan"
       ],
       "services": [
         "bedrijfsplan"
@@ -2481,6 +2520,23 @@
         "verantwoordelijkhedenmatrix",
         "mandaatregister"
       ]
+    },
+    {
+      "id": "personeelsplan-opstellen",
+      "intent": "informational",
+      "target": "article:personeelsplan",
+      "keywords": [
+        "personeelsplan opstellen",
+        "personeelsplan",
+        "personeelsplan maken",
+        "personeelsplan voorbeeld",
+        "personeelsplanning",
+        "personeelsbehoefte bepalen",
+        "bezettingsplan",
+        "personeelsplan invulformat",
+        "personeelsbezetting berekenen",
+        "bezettingsscenario"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3062,6 +3118,11 @@
           },
           {
             "article": "organisatiestructuur",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "personeelsplan",
             "role": "verdieping",
             "step": "organisatieblauwdruk"
           }

@@ -431,5 +431,11 @@
     "description": "Leer een organisatiestructuur opzetten vanuit processen, rollen en mandaten. Met een organogram, RACI-matrix, praktijkvoorbeeld en invulformat.",
     "body_file": "paginas/kennis-organisatiestructuur.html",
     "url": "/kennisbank/organisatie-en-realisatie/organisatiestructuur/"
+  },
+  "kennis-personeelsplan.html": {
+    "title": "Personeelsplan opstellen: voorbeeld, FTE en invulformat | Variana",
+    "description": "Stel een personeelsplan op vanuit werkpakketten, competenties en capaciteit. Vergelijk bezettingsscenario’s met een rekenvoorbeeld en invulformat.",
+    "body_file": "paginas/kennis-personeelsplan.html",
+    "url": "/kennisbank/organisatie-en-realisatie/personeelsplan/"
   }
 }
