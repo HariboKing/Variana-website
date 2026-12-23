@@ -615,7 +615,8 @@
         "marktpotentieel",
         "verdienmodel",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "marketingmix"
       ],
       "services": [
         "analyse"
@@ -822,7 +823,8 @@
         "value-proposition-canvas",
         "marktsegmentatie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "adviesrapport"
@@ -882,7 +884,8 @@
         "groeistrategie",
         "marktsegmentatie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "bedrijfsplan"
@@ -978,7 +981,8 @@
         "klantonderzoek",
         "productontwikkeling",
         "marktsegmentatie",
-        "positionering-en-usp"
+        "positionering-en-usp",
+        "marketingmix"
       ],
       "services": [
         "adviesrapport"
@@ -1009,7 +1013,8 @@
         "verdienmodel",
         "marktsegmentatie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "adviesrapport"
@@ -1117,7 +1122,8 @@
         "groeistrategie",
         "marktsegmentatie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "analyse"
@@ -1192,7 +1198,8 @@
         "productrealisatie",
         "minimum-viable-product",
         "product-market-fit",
-        "groeistrategie"
+        "groeistrategie",
+        "marketingmix"
       ],
       "services": [
         "bedrijfsplan"
@@ -1215,7 +1222,8 @@
         "organisatieblauwdruk",
         "businesscase",
         "financieel-plan",
-        "minimum-viable-product"
+        "minimum-viable-product",
+        "marketingmix"
       ],
       "services": [
         "bedrijfsplan"
@@ -1243,7 +1251,8 @@
         "marktpotentieel",
         "verdienmodel",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "bedrijfsplan"
@@ -1349,7 +1358,8 @@
         "groeistrategie",
         "marktsegmentatie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "adviesrapport"
@@ -1405,7 +1415,8 @@
         "financieel-plan",
         "groeistrategie",
         "positionering-en-usp",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "adviesrapport",
@@ -1432,7 +1443,8 @@
         "financieel-plan",
         "verdienmodel",
         "strategisch-plan",
-        "prijsstrategie"
+        "prijsstrategie",
+        "marketingmix"
       ],
       "services": [
         "adviesrapport",
@@ -1459,7 +1471,35 @@
         "groeistrategie",
         "marktpotentieel",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "marketingmix"
+      ],
+      "services": [
+        "adviesrapport",
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "marketingmix",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-marketingmix.html",
+      "label": "De marketingmix: 4P, 5P en 7P toepassen",
+      "summary": "Werk de 4P, 5P en 7P samenhangend uit in zes stappen, met praktijkvoorbeeld, validatiecriteria, kanaalberekeningen en drie invulformats.",
+      "related": [
+        "marketingplan",
+        "marktsegmentatie",
+        "doelgroepanalyse",
+        "positionering-en-usp",
+        "prijsstrategie",
+        "verdienmodel",
+        "customer-journey",
+        "value-proposition-canvas",
+        "klantonderzoek",
+        "productontwikkeling",
+        "productrealisatie",
+        "minimum-viable-product",
+        "financieel-plan"
       ],
       "services": [
         "adviesrapport",
@@ -2064,6 +2104,26 @@
         "organisatieblauwdruk voorbeeld",
         "verschil bedrijfsplan en organisatieblauwdruk",
         "organisatieontwerp"
+      ]
+    },
+    {
+      "id": "marketingmix-toepassen",
+      "intent": "informational",
+      "target": "article:marketingmix",
+      "keywords": [
+        "marketingmix",
+        "marketingmix maken",
+        "marketingmix voorbeeld",
+        "marketing mix",
+        "4p marketingmix",
+        "5p marketingmix",
+        "7p marketingmix",
+        "marketingmix 4p",
+        "marketingmix 5p",
+        "marketingmix 7p",
+        "4 p's marketing",
+        "7 p's marketing",
+        "marketingmix invullen"
       ]
     }
   ],

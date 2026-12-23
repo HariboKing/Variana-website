@@ -389,5 +389,11 @@
     "description": "Bepaal je prijsstrategie in zes stappen met kostprijs, klantwaarde, concurrentieprijzen, prijselasticiteit, break-evenberekeningen en drie invulformats.",
     "body_file": "paginas/kennis-prijsstrategie.html",
     "url": "/kennisbank/marketing-en-verkoop/prijsstrategie/"
+  },
+  "kennis-marketingmix.html": {
+    "title": "De marketingmix: 4P, 5P en 7P toepassen | Variana",
+    "description": "Maak een marketingmix met de 4P, 5P en 7P. Ontwerp product, prijs, distributie, promotie, mensen, proces en bewijs met voorbeelden en drie invulformats.",
+    "body_file": "paginas/kennis-marketingmix.html",
+    "url": "/kennisbank/marketing-en-verkoop/marketingmix/"
   }
 }
