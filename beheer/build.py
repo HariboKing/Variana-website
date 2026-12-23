@@ -97,7 +97,8 @@ for filename, page in pages.items():
     body = source_body
     if filename in knowledge_articles:
         body = decorate_article(body, knowledge_articles[filename], knowledge)
-    body += service_knowledge(knowledge, filename)
+    if '<!-- KNOWLEDGE_ROUTE -->' in body:
+        body = body.replace('<!-- KNOWLEDGE_ROUTE -->', service_knowledge(knowledge, filename))
     if '<!-- RESEARCH_PREVIEW -->' in body:
         body = body.replace('<!-- RESEARCH_PREVIEW -->', render_teaser())
     if '<!-- RESEARCH_EXPLORER -->' in body:

@@ -88,6 +88,26 @@ class KnowledgeArchitecture(unittest.TestCase):
             self.assertEqual(trail[-1]['item'],'https://variana.nl'+ROUTES[file])
             self.assertIn('/kennisbank/',trail[-2]['item'])
 
+    def test_development_route_connects_landing_pages_and_article_contexts(self):
+        def clean_page(file):
+            return (SITE/ROUTES[file].strip('/')/'index.html').read_text(encoding='utf-8')
+
+        index = clean_page('kennisbank.html')
+        articles = {a['id']: a for a in DATA['articles'] if a['status'] == 'published'}
+        route = DATA['developmentRoute']
+        for target in ('/bedrijfsplan/#ontwikkelroute', '/analyse/#fase-markt', '/adviesrapport/#adviesroute'):
+            self.assertIn(f'href="{target}"', index)
+        for phase in route['phases']:
+            service = 'analyse' if phase['id'] == 'markt' else 'bedrijfsplan'
+            overview = clean_page(DATA['services'][service]['file'])
+            self.assertIn(f'id="fase-{phase["id"]}"', overview)
+            for step in phase['steps']:
+                file = articles[step['article']]['file']
+                self.assertIn(f'href="{ROUTES[file]}', overview)
+                self.assertIn(f'id="stap-{step["id"]}"', clean_page(file))
+        for article in articles.values():
+            self.assertIn('id="article-route-title"', clean_page(article['file']))
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

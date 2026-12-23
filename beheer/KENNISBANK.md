@@ -1,6 +1,6 @@
 # Variana Kennisbank — inrichting en publicatie
 
-De basis is de aangeleverde **SEO-strategie Variana – kennisbank en zoekwoordenarchitectuur**. Er zijn geen nieuwe artikelen geschreven. De drie bestaande artikelen behouden hun tekst en publieke URL; navigatie, broodkruimels en gerelateerde links plaatsen ze in de nieuwe structuur.
+De basis is de aangeleverde **SEO-strategie Variana – kennisbank en zoekwoordenarchitectuur**. Er zijn geen nieuwe artikelen geschreven. De artikelen behouden hun canonieke URL en thematische categorie. De ontwikkelroute voegt hier een tweede, methodologische ingang aan toe.
 
 ## Structuur
 
@@ -34,3 +34,21 @@ Er is geen CMS, externe zoekdienst of nieuwe dependency nodig. Zoeken filtert al
 
 - [Google: canonieke adressen en consistente interne links](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - [Google: broodkruimelstructuur](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)
+
+## Ontwikkelroute
+
+`developmentRoute` in `beheer/kennisbank.json` bevat de negen fasen, de adviesroute en de koppeling met het commerciële analysepakket. Gebruik artikel-ID’s uit `articles`. Geef elke toepassing een stabiele stap-ID. Dezelfde artikel-ID mag in meerdere fasen voorkomen. De generator gebruikt verschillende ankers voor die toepassingen en behoudt één artikelpagina.
+
+De volgorde van de fasen en hun stappen bepaalt de links naar de vorige en volgende stap. Verdiepingen, hulpmiddelen en aanvullende toetsen verwijzen naar de stap waarvoor ze dienen. Feedback verwijst naar de stap die je opnieuw moet bekijken. De adviesroute is vanuit iedere fase bereikbaar. `development_route.py` genereert de route op de kennisbank, de drie dienstenpagina’s en de artikelen.
+
+Wijs bij publicatie ieder nieuw artikel een rol toe in de route. Voeg de Engelse tekst toe aan de bestaande vertaalcatalogus en draai de kennisbankcontrole. Geplande artikelen krijgen pas een publieke link bij publicatie.
+
+### Onderwerpen voor een latere uitbreiding
+
+Fase 7 behandelt de volgende onderdelen al in de organisatieblauwdruk en het implementatieplan. Ze hebben nog geen zelfstandige handleiding.
+
+- Werkpakketten ontwerpen en afbakenen.
+- Benodigde expertise en competenties bepalen.
+- Rollen en functieprofielen uitwerken.
+- Werkbelasting en beschikbare capaciteit berekenen.
+- Personeelsinrichting en bezetting plannen.
