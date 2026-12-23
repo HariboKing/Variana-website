@@ -141,14 +141,15 @@ def route_sidebar(data):
             + ''.join(phases) + link(advice_href(data), 'Advies bij een beslissing') + '</div></details>')
 
 
-def phase_panel(data, phase, number, expanded=False, overview_only=False):
+def phase_panel(data, phase, number, expanded=False, show_service_link=False):
     heading = (f'<summary><h3><span aria-hidden="true">{number:02d}</span> '
                f'<span>{escape(phase["label"])}</span></h3></summary>')
     is_open = ' open' if expanded else ''
     intro = (f'<details class="development-phase" id="fase-{phase["id"]}"{is_open}>' + heading
              + f'<p>{escape(phase["goal"])}</p><p><strong>Resultaat</strong> <span>{escape(phase["output"])}</span></p>')
-    if overview_only:
-        return intro + '<p>' + link(phase_href(data, phase), phase['overviewLink']) + '</p></details>'
+    if show_service_link:
+        intro += ('<div class="button-row">' + link(phase_href(data, phase), phase['overviewLink'], 'button secondary')
+                  + '</div>')
 
     phases = data['developmentRoute']['phases']
     following = phases[number] if number < len(phases) else None
@@ -189,9 +190,9 @@ def service_route(data, service):
     phases = route['phases']
     articles = article_lookup(data)
     if service == 'bedrijfsplan':
-        shortcuts = ''.join('<li>' + link(phase_href(data, phase), phase['label']) + '</li>' for phase in phases)
+        shortcuts = ''.join('<li>' + link('#fase-' + phase['id'], phase['label']) + '</li>' for phase in phases)
         panels = ''.join(phase_panel(data, phase, number, expanded=number == 1,
-                                     overview_only=phase['service'] != service)
+                                     show_service_link=phase['service'] != service)
                          for number, phase in enumerate(phases, 1))
         return ('<section class="section container development-route" id="ontwikkelroute"><h2>Ontwikkelroute voor je bedrijfsplan</h2>'
                 '<p>Begin met een idee of kies de fase waarin je nu zit. Leg per stap je bevindingen, aannames en open vragen vast. '

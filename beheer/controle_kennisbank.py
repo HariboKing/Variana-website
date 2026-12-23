@@ -108,7 +108,7 @@ class KnowledgeArchitecture(unittest.TestCase):
         for article in articles.values():
             self.assertIn('id="article-route-title"', clean_page(article['file']))
 
-    def test_market_phase_links_the_business_plan_route_without_copying_the_research(self):
+    def test_market_phase_uses_the_same_registered_articles_on_both_landing_pages(self):
         plan = (SITE/'bedrijfsplan/index.html').read_text(encoding='utf-8')
         market = (SITE/'analyse/index.html').read_text(encoding='utf-8')
 
@@ -116,17 +116,28 @@ class KnowledgeArchitecture(unittest.TestCase):
             return page.split(f'id="fase-{phase}"', 1)[1].split('</details>', 1)[0]
 
         previous = panel(plan, 'haalbaarheid')
-        summary = panel(plan, 'markt')
+        plan_market = panel(plan, 'markt')
         full = panel(market, 'markt')
         self.assertLess(plan.index('id="fase-haalbaarheid"'), plan.index('id="fase-markt"'))
         self.assertLess(plan.index('id="fase-markt"'), plan.index('id="fase-strategie"'))
-        for content in (previous, summary):
+        for content in (previous, plan_market):
             self.assertIn('href="/analyse/#fase-markt"', content)
-        self.assertIn('>04</span> <span>Marktanalyses</span>', summary)
-        self.assertIn('<strong>Resultaat</strong>', summary)
-        self.assertNotIn('class="development-steps"', summary)
-        self.assertIn('class="development-steps"', full)
-        self.assertIn('href="/bedrijfsplan/#fase-strategie"', full)
+        self.assertIn('href="#fase-markt">Marktanalyses', plan)
+        self.assertIn('class="button secondary" href="/analyse/#fase-markt">Bekijk het analysepakket', plan_market)
+        market_phase = next(phase for phase in DATA['developmentRoute']['phases'] if phase['id'] == 'markt')
+        article_files = {a['id']: a['file'] for a in DATA['articles']}
+        for content in (plan_market, full):
+            self.assertIn('>04</span> <span>Marktanalyses</span>', content)
+            self.assertIn('<strong>Resultaat</strong>', content)
+            self.assertIn('href="/bedrijfsplan/#fase-strategie"', content)
+            steps = content.split('<ol class="development-steps">', 1)[1].split('</ol>', 1)[0]
+            position = 0
+            for item in market_phase['steps']:
+                canonical = ROUTES[article_files[item['article']]]
+                position = steps.index(f'href="{canonical}', position) + len(canonical)
+            support = content.split('<h4>Verdieping, hulpmiddelen en toetsen</h4>', 1)[1].split('</ul>', 1)[0]
+            for item in market_phase['support']:
+                self.assertIn(f'href="{ROUTES[article_files[item["article"]]]}"', support)
 
 
 if __name__=='__main__':

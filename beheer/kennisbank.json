@@ -2284,7 +2284,7 @@
         "goal": "Onderzoek de markt rond het gekozen concept en vat de bevindingen samen.",
         "output": "Een onderbouwd marktbeeld met vraag, concurrentie, afhankelijkheden, potentieel en risico’s.",
         "service": "analyse",
-        "overviewLink": "Bekijk de onderzoeksvolgorde",
+        "overviewLink": "Bekijk het analysepakket",
         "steps": [
           {
             "id": "marktonderzoek-doen",
