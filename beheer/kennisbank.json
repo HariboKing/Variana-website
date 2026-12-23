@@ -381,7 +381,8 @@
         "product-market-fit",
         "vijfkrachtenmodel-porter",
         "marktpotentieel",
-        "groeistrategie"
+        "groeistrategie",
+        "marktsegmentatie"
       ],
       "services": [
         "analyse"
@@ -556,7 +557,8 @@
         "klantonderzoek",
         "product-market-fit",
         "marktpotentieel",
-        "verdienmodel"
+        "verdienmodel",
+        "marktsegmentatie"
       ],
       "services": [
         "analyse"
@@ -758,7 +760,8 @@
         "financieel-plan",
         "implementatieplan",
         "customer-journey",
-        "value-proposition-canvas"
+        "value-proposition-canvas",
+        "marktsegmentatie"
       ],
       "services": [
         "adviesrapport"
@@ -815,7 +818,8 @@
         "vijfkrachtenmodel-porter",
         "marktpotentieel",
         "verdienmodel",
-        "groeistrategie"
+        "groeistrategie",
+        "marktsegmentatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -909,7 +913,8 @@
         "organisatieblauwdruk",
         "value-proposition-canvas",
         "klantonderzoek",
-        "productontwikkeling"
+        "productontwikkeling",
+        "marktsegmentatie"
       ],
       "services": [
         "adviesrapport"
@@ -937,7 +942,8 @@
         "programma-van-eisen",
         "minimum-viable-product",
         "product-market-fit",
-        "verdienmodel"
+        "verdienmodel",
+        "marktsegmentatie"
       ],
       "services": [
         "adviesrapport"
@@ -989,7 +995,8 @@
         "programma-van-eisen",
         "productontwikkeling",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "marktsegmentatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1041,7 +1048,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "marktpotentieel",
-        "groeistrategie"
+        "groeistrategie",
+        "marktsegmentatie"
       ],
       "services": [
         "analyse"
@@ -1191,7 +1199,8 @@
         "doelgroepanalyse",
         "marktpotentieel",
         "verdienmodel",
-        "groeistrategie"
+        "groeistrategie",
+        "marktsegmentatie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1239,7 +1248,8 @@
         "haalbaarheidsonderzoek",
         "vijfkrachtenmodel-porter",
         "verdienmodel",
-        "groeistrategie"
+        "groeistrategie",
+        "marktsegmentatie"
       ],
       "services": [
         "analyse"
@@ -1263,7 +1273,8 @@
         "doelgroepanalyse",
         "haalbaarheidsonderzoek",
         "vijfkrachtenmodel-porter",
-        "groeistrategie"
+        "groeistrategie",
+        "marktsegmentatie"
       ],
       "services": [
         "adviesrapport"
@@ -1289,11 +1300,38 @@
         "verdienmodel",
         "marktpotentieel",
         "product-market-fit",
-        "scenarios-vergelijken"
+        "scenarios-vergelijken",
+        "marktsegmentatie"
       ],
       "services": [
         "adviesrapport",
         "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "marktsegmentatie",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-marktsegmentatie.html",
+      "label": "Marktsegmentatie: doelgroepen afbakenen en commercieel kiezen",
+      "summary": "Maak marktsegmentatie in zes stappen met STP, exclusieve segmentregels, kooprollen, selectie op aantrekkelijkheid en fit, volumeberekening en drie invulformats.",
+      "related": [
+        "doelgroepanalyse",
+        "marktanalyse",
+        "klantonderzoek",
+        "behoefteanalyse",
+        "marktpotentieel",
+        "marketingplan",
+        "value-proposition-canvas",
+        "customer-journey",
+        "verdienmodel",
+        "product-market-fit",
+        "financieel-plan",
+        "groeistrategie"
+      ],
+      "services": [
+        "adviesrapport",
+        "analyse"
       ]
     }
   ],
@@ -1649,6 +1687,23 @@
         "Ansoff matrix invullen",
         "groeistrategieën Ansoff",
         "groeiplan bestaand bedrijf"
+      ]
+    },
+    {
+      "id": "marktsegmentatie-maken",
+      "intent": "informational",
+      "target": "article:marktsegmentatie",
+      "keywords": [
+        "marktsegmentatie",
+        "marktsegmentatie maken",
+        "marktsegmentatie voorbeeld",
+        "marktsegmentatie B2B",
+        "marktsegmentatie B2C",
+        "STP-model",
+        "segmentatie targeting positionering",
+        "marktsegmentatie invulformat",
+        "targetingstrategie",
+        "marktsegmenten bepalen"
       ]
     }
   ]

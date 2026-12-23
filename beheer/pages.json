@@ -376,5 +376,11 @@
     "description": "Maak een groeistrategie voor een bestaand bedrijf met de Ansoff-matrix, zeven stappen, capaciteitstoets, financiële scenario’s en drie invulformats.",
     "body_file": "paginas/kennis-groeistrategie.html",
     "url": "/kennisbank/strategie-en-businessmodellen/groeistrategie/"
+  },
+  "kennis-marktsegmentatie.html": {
+    "title": "Marktsegmentatie: doelgroepen afbakenen en commercieel kiezen | Variana",
+    "description": "Maak een marktsegmentatie met het STP-model, B2B- en B2C-segmentatie, een commercieel rekenvoorbeeld en drie invulformats voor selectie en validatie.",
+    "body_file": "paginas/kennis-marktsegmentatie.html",
+    "url": "/kennisbank/marketing-en-verkoop/marktsegmentatie/"
   }
 }
