@@ -980,7 +980,8 @@
         "risicoanalyse",
         "beslismatrix",
         "ondernemingsplan-investeerders",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -1765,7 +1766,8 @@
         "functieprofiel",
         "projectplanning",
         "werkkapitaal",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan",
@@ -1882,7 +1884,8 @@
         "beslismatrix",
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan",
@@ -2045,7 +2048,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "ondernemingsplan-investeerders",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2080,7 +2084,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2113,7 +2118,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2144,7 +2150,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2176,7 +2183,8 @@
         "financieringsbegroting",
         "financiele-scenarioanalyse",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2206,7 +2214,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2241,7 +2250,8 @@
         "ondernemingsplan-investeerders",
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2273,7 +2283,8 @@
         "financiele-scenarioanalyse",
         "risicoanalyse",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2305,7 +2316,8 @@
         "risicoanalyse",
         "beslismatrix",
         "ondernemingsplan-investeerders",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2337,7 +2349,8 @@
         "beslismatrix",
         "ondernemingsplan-investeerders",
         "bedrijf-startklaar-maken",
-        "bedrijf-aansturen"
+        "bedrijf-aansturen",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2394,7 +2407,8 @@
         "haalbaarheidsonderzoek",
         "ondernemingsplan-beoordelen",
         "strategisch-plan",
-        "beslismatrix"
+        "beslismatrix",
+        "financieel-management"
       ],
       "services": [
         "bedrijfsplan"
@@ -2481,10 +2495,39 @@
         "product-market-fit",
         "salesplan",
         "functieprofiel",
-        "unit-economics"
+        "unit-economics",
+        "financieel-management"
       ],
       "services": [
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "financieel-management",
+      "category": "financiele-planning",
+      "status": "published",
+      "file": "kennis-financieel-management.html",
+      "label": "Financieel management: begroting, realisatie en kassturing",
+      "summary": "Leer financieel sturen met begroting versus realisatie, afwijkingsanalyse, rolling forecast en kassturing. Inclusief uitgewerkt voorbeeld en invulformats.",
+      "related": [
+        "bedrijf-aansturen",
+        "financieel-plan",
+        "liquiditeitsbegroting",
+        "financiele-scenarioanalyse",
+        "exploitatiebegroting",
+        "omzetprognose",
+        "unit-economics",
+        "werkkapitaal",
+        "financieringsbegroting",
+        "investeringsbegroting",
+        "break-even-berekenen",
+        "capaciteitsplanning",
+        "risicoanalyse",
+        "bedrijfsprocessen",
+        "ondernemingsplan-investeerders"
+      ],
+      "services": [
+        "bedrijfsplan"
       ]
     }
   ],
@@ -3510,6 +3553,21 @@
         "kpi bedrijf",
         "bedrijfsvoering aansturen"
       ]
+    },
+    {
+      "id": "financieel-management",
+      "intent": "informational",
+      "target": "article:financieel-management",
+      "keywords": [
+        "financieel management",
+        "budgetbewaking",
+        "financieel sturen",
+        "begroting versus realisatie",
+        "rolling forecast",
+        "flexibele begroting",
+        "afwijkingsanalyse begroting",
+        "kassturing"
+      ]
     }
   ],
   "developmentRoute": {
@@ -4236,6 +4294,11 @@
             "article": "financiele-scenarioanalyse",
             "role": "verdieping",
             "step": "haalbaarheid-financieel"
+          },
+          {
+            "article": "financieel-management",
+            "role": "verdieping",
+            "step": "financieel-plan"
           }
         ],
         "feedback": [

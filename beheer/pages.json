@@ -539,5 +539,11 @@
     "description": "Leer een bedrijf aansturen met KPI’s, een managementritme, duidelijke verantwoordelijkheden en vier praktische invulformats. Met uitgewerkt voorbeeld.",
     "body_file": "paginas/kennis-bedrijf-aansturen.html",
     "url": "/kennisbank/organisatie-en-realisatie/bedrijf-aansturen/"
+  },
+  "kennis-financieel-management.html": {
+    "title": "Financieel management: budgetbewaking en kassturing | Variana",
+    "description": "Leer financieel sturen met begroting versus realisatie, afwijkingsanalyse, rolling forecast en kassturing. Inclusief uitgewerkt voorbeeld en invulformats.",
+    "body_file": "paginas/kennis-financieel-management.html",
+    "url": "/kennisbank/financiele-planning/financieel-management/"
   }
 }
