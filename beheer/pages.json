@@ -533,5 +533,11 @@
     "description": "Maak een go-to-marketstrategie met een gefaseerde marktintroductie, verkoopkanalen, KPI’s, capaciteitstoets en vier invulformats.",
     "body_file": "paginas/kennis-go-to-market-strategie.html",
     "url": "/kennisbank/marketing-en-verkoop/go-to-market-strategie/"
+  },
+  "kennis-bedrijf-aansturen.html": {
+    "title": "Een bedrijf aansturen: KPI’s, managementritme en dashboard | Variana",
+    "description": "Leer een bedrijf aansturen met KPI’s, een managementritme, duidelijke verantwoordelijkheden en vier praktische invulformats. Met uitgewerkt voorbeeld.",
+    "body_file": "paginas/kennis-bedrijf-aansturen.html",
+    "url": "/kennisbank/organisatie-en-realisatie/bedrijf-aansturen/"
   }
 }

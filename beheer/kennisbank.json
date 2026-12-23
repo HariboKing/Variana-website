@@ -701,7 +701,8 @@
         "projectplanning",
         "investeringsbegroting",
         "risicoanalyse",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -859,7 +860,8 @@
         "groeistrategie",
         "positionering-en-usp",
         "beslismatrix",
-        "ondernemingsplan-investeerders"
+        "ondernemingsplan-investeerders",
+        "bedrijf-aansturen"
       ],
       "services": [
         "adviesrapport"
@@ -1021,7 +1023,8 @@
         "risicoanalyse",
         "beslismatrix",
         "bedrijf-startklaar-maken",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1429,7 +1432,8 @@
         "omzetprognose",
         "unit-economics",
         "bedrijf-startklaar-maken",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1724,7 +1728,8 @@
         "liquiditeitsbegroting",
         "risicoanalyse",
         "bedrijf-startklaar-maken",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "adviesrapport",
@@ -1759,7 +1764,8 @@
         "personeelsplan",
         "functieprofiel",
         "projectplanning",
-        "werkkapitaal"
+        "werkkapitaal",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan",
@@ -1875,7 +1881,8 @@
         "risicoanalyse",
         "beslismatrix",
         "bedrijf-startklaar-maken",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan",
@@ -1904,7 +1911,8 @@
         "ondernemingsplan-maken",
         "personeelsplan",
         "functieprofiel",
-        "projectplanning"
+        "projectplanning",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -1967,7 +1975,8 @@
         "financieel-plan",
         "programma-van-eisen",
         "haalbaarheidsonderzoek",
-        "projectplanning"
+        "projectplanning",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -2070,7 +2079,8 @@
         "liquiditeitsbegroting",
         "financieringsbegroting",
         "financiele-scenarioanalyse",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -2102,7 +2112,8 @@
         "werkkapitaal",
         "liquiditeitsbegroting",
         "financieringsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -2229,7 +2240,8 @@
         "beslismatrix",
         "ondernemingsplan-investeerders",
         "bedrijf-startklaar-maken",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -2324,7 +2336,8 @@
         "organisatieblauwdruk",
         "beslismatrix",
         "ondernemingsplan-investeerders",
-        "bedrijf-startklaar-maken"
+        "bedrijf-startklaar-maken",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -2410,7 +2423,8 @@
         "salesplan",
         "product-market-fit",
         "ondernemingsplan-maken",
-        "go-to-market-strategie"
+        "go-to-market-strategie",
+        "bedrijf-aansturen"
       ],
       "services": [
         "bedrijfsplan"
@@ -2438,7 +2452,36 @@
         "positionering-en-usp",
         "marketingmix",
         "unit-economics",
-        "groeistrategie"
+        "groeistrategie",
+        "bedrijf-aansturen"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "bedrijf-aansturen",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-bedrijf-aansturen.html",
+      "label": "Een bedrijf aansturen: verantwoordelijkheden, KPI’s en besluiten",
+      "summary": "Leer een bedrijf aansturen met KPI’s, een managementritme, duidelijke verantwoordelijkheden en vier praktische invulformats. Met uitgewerkt voorbeeld.",
+      "related": [
+        "bedrijf-startklaar-maken",
+        "go-to-market-strategie",
+        "capaciteitsplanning",
+        "organisatiestructuur",
+        "exploitatiebegroting",
+        "liquiditeitsbegroting",
+        "risicoanalyse",
+        "bedrijfsprocessen",
+        "implementatieplan",
+        "organisatieblauwdruk",
+        "strategisch-plan",
+        "product-market-fit",
+        "salesplan",
+        "functieprofiel",
+        "unit-economics"
       ],
       "services": [
         "adviesrapport"
@@ -3452,6 +3495,21 @@
         "marktintroductieplan",
         "gtm strategie"
       ]
+    },
+    {
+      "id": "bedrijf-aansturen",
+      "intent": "informational",
+      "target": "article:bedrijf-aansturen",
+      "keywords": [
+        "bedrijf aansturen",
+        "operationeel management",
+        "bedrijfsprestaties sturen",
+        "kpi dashboard maken",
+        "managementritme",
+        "stuurdashboard",
+        "kpi bedrijf",
+        "bedrijfsvoering aansturen"
+      ]
     }
   ],
   "developmentRoute": {
@@ -4069,6 +4127,11 @@
           {
             "article": "bedrijf-startklaar-maken",
             "role": "validatie",
+            "step": "implementatieplan"
+          },
+          {
+            "article": "bedrijf-aansturen",
+            "role": "verdieping",
             "step": "implementatieplan"
           }
         ],
