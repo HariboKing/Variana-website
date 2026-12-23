@@ -437,5 +437,11 @@
     "description": "Stel een personeelsplan op vanuit werkpakketten, competenties en capaciteit. Vergelijk bezettingsscenario’s met een rekenvoorbeeld en invulformat.",
     "body_file": "paginas/kennis-personeelsplan.html",
     "url": "/kennisbank/organisatie-en-realisatie/personeelsplan/"
+  },
+  "kennis-functieprofiel.html": {
+    "title": "Functieprofiel opstellen: voorbeeld en invulformat | Variana",
+    "description": "Stel een functieprofiel op met taken, resultaten, bevoegdheden en competenties. Gebruik het uitgewerkte voorbeeld en de invulformats voor je eigen bedrijf.",
+    "body_file": "paginas/kennis-functieprofiel.html",
+    "url": "/kennisbank/organisatie-en-realisatie/functieprofiel/"
   }
 }

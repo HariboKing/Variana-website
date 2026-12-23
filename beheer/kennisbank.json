@@ -678,7 +678,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -750,7 +751,8 @@
         "werkpakketten",
         "competentieanalyse",
         "capaciteitsplanning",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -909,7 +911,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -942,7 +945,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1127,7 +1131,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "analyse"
@@ -1215,7 +1220,8 @@
         "minimum-viable-product",
         "bedrijfsprocessen",
         "werkpakketten",
-        "competentieanalyse"
+        "competentieanalyse",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1276,7 +1282,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1634,7 +1641,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan",
@@ -1665,7 +1673,8 @@
         "competentieanalyse",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan",
@@ -1695,7 +1704,8 @@
         "minimum-viable-product",
         "capaciteitsplanning",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan",
@@ -1725,7 +1735,8 @@
         "prijsstrategie",
         "marktpotentieel",
         "organisatiestructuur",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan",
@@ -1752,7 +1763,8 @@
         "salesplan",
         "financieel-plan",
         "ondernemingsplan-maken",
-        "personeelsplan"
+        "personeelsplan",
+        "functieprofiel"
       ],
       "services": [
         "bedrijfsplan"
@@ -1778,7 +1790,34 @@
         "interne-analyse",
         "productrealisatie",
         "haalbaarheidsonderzoek",
-        "salesplan"
+        "salesplan",
+        "functieprofiel"
+      ],
+      "services": [
+        "bedrijfsplan"
+      ]
+    },
+    {
+      "id": "functieprofiel",
+      "category": "organisatie-en-realisatie",
+      "status": "published",
+      "file": "kennis-functieprofiel.html",
+      "label": "Functieprofiel opstellen: taken, resultaten en bevoegdheden",
+      "summary": "Stel in zeven stappen een functieprofiel op met resultaatgebieden, taken, mandaten, functie-eisen, prestatie-indicatoren en twee invulformats.",
+      "related": [
+        "organisatiestructuur",
+        "competentieanalyse",
+        "personeelsplan",
+        "capaciteitsplanning",
+        "werkpakketten",
+        "bedrijfsprocessen",
+        "organisatieblauwdruk",
+        "implementatieplan",
+        "productrealisatie",
+        "interne-analyse",
+        "financieel-plan",
+        "programma-van-eisen",
+        "haalbaarheidsonderzoek"
       ],
       "services": [
         "bedrijfsplan"
@@ -2537,6 +2576,21 @@
         "personeelsbezetting berekenen",
         "bezettingsscenario"
       ]
+    },
+    {
+      "id": "functieprofiel-opstellen",
+      "intent": "informational",
+      "target": "article:functieprofiel",
+      "keywords": [
+        "functieprofiel opstellen",
+        "functieprofiel",
+        "functieprofiel maken",
+        "functieprofiel voorbeeld",
+        "functiebeschrijving maken",
+        "rolbeschrijving",
+        "functieprofiel invulformat",
+        "functie-eisen opstellen"
+      ]
     }
   ],
   "developmentRoute": {
@@ -3123,6 +3177,11 @@
           },
           {
             "article": "personeelsplan",
+            "role": "verdieping",
+            "step": "organisatieblauwdruk"
+          },
+          {
+            "article": "functieprofiel",
             "role": "verdieping",
             "step": "organisatieblauwdruk"
           }
