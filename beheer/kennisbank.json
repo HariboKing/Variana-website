@@ -899,7 +899,8 @@
         "exploitatiebegroting",
         "go-to-market-strategie",
         "service-blueprint",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport"
@@ -1105,7 +1106,8 @@
         "go-to-market-strategie",
         "bedrijfsprocessen-verbeteren",
         "service-blueprint",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport"
@@ -1255,7 +1257,8 @@
         "marketingmix",
         "salesplan",
         "service-blueprint",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "analyse"
@@ -1447,7 +1450,8 @@
         "go-to-market-strategie",
         "bedrijf-aansturen",
         "service-blueprint",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "bedrijfsplan"
@@ -1606,7 +1610,8 @@
         "prijsstrategie",
         "marketingmix",
         "salesplan",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport",
@@ -1637,7 +1642,8 @@
         "marketingmix",
         "salesplan",
         "go-to-market-strategie",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport",
@@ -1748,7 +1754,8 @@
         "bedrijf-startklaar-maken",
         "go-to-market-strategie",
         "bedrijf-aansturen",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport",
@@ -1787,7 +1794,8 @@
         "bedrijf-aansturen",
         "financieel-management",
         "bedrijfsprocessen-verbeteren",
-        "service-blueprint"
+        "service-blueprint",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "bedrijfsplan",
@@ -1909,7 +1917,8 @@
         "financieel-management",
         "bedrijfsprocessen-verbeteren",
         "service-blueprint",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "bedrijfsplan",
@@ -2384,7 +2393,8 @@
         "bedrijf-aansturen",
         "financieel-management",
         "bedrijfsprocessen-verbeteren",
-        "service-blueprint"
+        "service-blueprint",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "bedrijfsplan"
@@ -2507,7 +2517,8 @@
         "groeistrategie",
         "bedrijf-aansturen",
         "service-blueprint",
-        "marketingcampagne"
+        "marketingcampagne",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport"
@@ -2538,7 +2549,8 @@
         "unit-economics",
         "financieel-management",
         "bedrijfsprocessen-verbeteren",
-        "service-blueprint"
+        "service-blueprint",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport"
@@ -2597,7 +2609,8 @@
         "beslismatrix",
         "financiele-scenarioanalyse",
         "unit-economics",
-        "service-blueprint"
+        "service-blueprint",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport"
@@ -2625,7 +2638,8 @@
         "klantonderzoek",
         "product-market-fit",
         "go-to-market-strategie",
-        "marketingplan"
+        "marketingplan",
+        "klanttevredenheid-meten"
       ],
       "services": [
         "adviesrapport"
@@ -2653,7 +2667,36 @@
         "capaciteitsplanning",
         "bedrijf-startklaar-maken",
         "liquiditeitsbegroting",
-        "financiele-scenarioanalyse"
+        "financiele-scenarioanalyse",
+        "klanttevredenheid-meten"
+      ],
+      "services": [
+        "adviesrapport"
+      ]
+    },
+    {
+      "id": "klanttevredenheid-meten",
+      "category": "marketing-en-verkoop",
+      "status": "published",
+      "file": "kennis-klanttevredenheid-meten.html",
+      "label": "Klanttevredenheid meten met NPS, CSAT en CES",
+      "summary": "Leer klanttevredenheid meten met NPS, CSAT en CES. Bereken de scores, interpreteer klantfeedback en gebruik praktische invulformats.",
+      "related": [
+        "customer-journey",
+        "klantonderzoek",
+        "bedrijf-aansturen",
+        "bedrijfsprocessen-verbeteren",
+        "service-blueprint",
+        "product-market-fit",
+        "marketingplan",
+        "marketingcampagne",
+        "go-to-market-strategie",
+        "salesplan",
+        "marktsegmentatie",
+        "positionering-en-usp",
+        "bedrijfsprocessen",
+        "capaciteitsplanning",
+        "risicoanalyse"
       ],
       "services": [
         "adviesrapport"
@@ -3742,6 +3785,21 @@
         "campagnebudget berekenen",
         "campagneplan maken"
       ]
+    },
+    {
+      "id": "klanttevredenheid-meten",
+      "intent": "informational",
+      "target": "article:klanttevredenheid-meten",
+      "keywords": [
+        "klanttevredenheid meten",
+        "nps berekenen",
+        "csat berekenen",
+        "customer effort score",
+        "klanttevredenheidsonderzoek",
+        "ces berekenen",
+        "klanttevredenheid meten voorbeeld",
+        "nps csat ces"
+      ]
     }
   ],
   "developmentRoute": {
@@ -4261,6 +4319,12 @@
             "article": "marketingcampagne",
             "role": "verdieping",
             "step": "marketingplan"
+          },
+          {
+            "article": "klanttevredenheid-meten",
+            "role": "validatie",
+            "step": "customer-journey",
+            "condition": "Wanneer je de klantbeleving met meetbare feedback wilt toetsen."
           }
         ],
         "feedback": [

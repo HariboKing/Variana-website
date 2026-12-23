@@ -563,5 +563,11 @@
     "description": "Leer een marketingcampagne opstellen met briefing, kanaalkeuze, budget, KPI’s, een uitgewerkt campagnevoorbeeld en praktische invulformats.",
     "body_file": "paginas/kennis-marketingcampagne.html",
     "url": "/kennisbank/marketing-en-verkoop/marketingcampagne/"
+  },
+  "kennis-klanttevredenheid-meten.html": {
+    "title": "Klanttevredenheid meten: NPS, CSAT en CES berekenen | Variana",
+    "description": "Leer klanttevredenheid meten met NPS, CSAT en CES. Bereken de scores, interpreteer klantfeedback en gebruik praktische invulformats.",
+    "body_file": "paginas/kennis-klanttevredenheid-meten.html",
+    "url": "/kennisbank/marketing-en-verkoop/klanttevredenheid-meten/"
   }
 }
