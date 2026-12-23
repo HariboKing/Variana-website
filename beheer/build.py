@@ -233,13 +233,18 @@ print(f'Built {len(pages)} clean routes and legacy HTML copies in {SITE}')
 write_discovery_files(SITE, pages, url_map)
 
 # Keep incoming links working after moving knowledge articles and the case entry.
-for legacy_file, target in [('toepassingen.html','/casus/'),('blog.html','/kennisbank/')]:
+for legacy_file, target in [('toepassingen.html','/casus/'),('blog.html','/kennisbank/'),('blauwdruk.html','/bedrijfsplan/')]:
     title = 'Verder naar Variana'
     redirect = '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://variana.nl'+target+'"><script>location.replace('+json.dumps(target)+'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url='+target+'"></noscript></head><body><main><p><a href="'+target+'">Ga verder</a></p></main></body></html>'
     (SITE/legacy_file).write_text(redirect,encoding='utf-8')
     folder=SITE/legacy_file[:-5]
     folder.mkdir(exist_ok=True)
     (folder/'index.html').write_text(redirect,encoding='utf-8')
+    if legacy_file == 'blauwdruk.html':
+        for path, offline in [(SITE/legacy_file, 'bedrijfsplan.html'), (folder/'index.html', '../bedrijfsplan.html')]:
+            online = 'location.replace('+json.dumps(target)+'+location.search+location.hash)'
+            script = 'location.replace((location.protocol==="file:"?'+json.dumps(offline)+':'+json.dumps(target)+')+location.search+location.hash)'
+            path.write_text(redirect.replace(online,script).replace('href="'+target+'"','href="'+offline+'"'),encoding='utf-8')
     if legacy_file == 'blog.html':
         # A cache-cold destination prevents the historical reverse redirect
         # (/kennisbank/ -> /blog/) from trapping returning visitors in a loop.

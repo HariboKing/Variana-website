@@ -50,7 +50,7 @@
             ? parsed.hash : '#voorbeeldrapport';
       }
       if (root.protocol === 'file:') {
-        const offlineFile = target.hash ? canonicalFiles.get(target.path) || file : file;
+        const offlineFile = canonicalFiles.get(target.path) || file;
         return new URL(offlineFile + parsed.search + hash, root).href;
       }
       return target.path + parsed.search + hash;

@@ -6,11 +6,22 @@
       "file": "bedrijfsplan.html",
       "label": "Blauwdrukken en bedrijfsplannen",
       "keywords": [
-        "AI bedrijfsplan",
-        "AI ondernemingsplan",
-        "AI businessplan",
+        "ondernemingsplan laten maken",
         "bedrijfsplan laten maken",
-        "ondernemingsplan laten maken"
+        "businessplan laten maken",
+        "ondernemersplan laten maken",
+        "ai businessplan",
+        "businessplan ai",
+        "een bedrijfsplan laten maken",
+        "ondernemersplan laten schrijven",
+        "ondernemingsplan ai",
+        "professioneel ondernemingsplan laten maken",
+        "bedrijfsplan opstellen hulp",
+        "hulp bij ondernemingsplan schrijven",
+        "ondernemingsplan advies",
+        "ondernemingsplan hulp",
+        "ai bedrijfsplan",
+        "ai ondernemingsplan"
       ]
     },
     "analyse": {
@@ -35,11 +46,52 @@
     {
       "id": "bedrijfsplannen-en-ai",
       "label": "Bedrijfsplannen en AI",
-      "description": "Van ondernemingsplan tot organisatieblauwdruk.",
+      "description": "Kies wat je nodig hebt voor je bedrijfsplan. Ga naar het stappenplan, download een voorbeeld, verken AI, vergelijk kosten of controleer je plan.",
       "service": "bedrijfsplan",
       "relatedCategories": [
         "marktonderzoek-en-analyses",
         "financiele-planning"
+      ],
+      "title": "Bedrijfsplannen en AI: artikelen en hulpmiddelen | Variana",
+      "metaDescription": "Vind uitleg, stappenplannen, voorbeelden, templates, AI-prompts, kosten en checklists voor bedrijfsplannen in de Variana Kennisbank.",
+      "articleGroups": [
+        {
+          "label": "Zelf maken",
+          "articles": [
+            "ondernemingsplan-maken"
+          ]
+        },
+        {
+          "label": "Voorbeeld en template",
+          "articles": [
+            "ondernemingsplan-voorbeeld"
+          ]
+        },
+        {
+          "label": "Werken met AI",
+          "articles": [
+            "ondernemingsplan-maken-met-ai",
+            "ondernemingsplan-met-chatgpt"
+          ]
+        },
+        {
+          "label": "Kosten vergelijken",
+          "articles": [
+            "kosten-ondernemingsplan"
+          ]
+        },
+        {
+          "label": "Een plan beoordelen",
+          "articles": [
+            "ondernemingsplan-beoordelen"
+          ]
+        },
+        {
+          "label": "Organisatie uitwerken",
+          "articles": [
+            "organisatieblauwdruk"
+          ]
+        }
       ]
     },
     {
@@ -185,12 +237,13 @@
       "label": "Ondernemingsplan maken: van bedrijfsidee tot uitvoerbaar plan",
       "summary": "Werk je bedrijfsidee uit in zeven stappen, met een fictieve casus, financiële scenario’s en een checklist.",
       "related": [
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-maken-met-ai",
+        "ondernemingsplan-beoordelen",
         "analyse-voorbereiden",
         "scenarios-vergelijken",
-        "ondernemingsplan-voorbeeld",
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
-        "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken",
@@ -211,11 +264,12 @@
       "label": "Een ondernemingsplan maken met AI: mogelijkheden, stappen en controles",
       "summary": "Gebruik AI voor je ondernemingsplan en controleer bronnen, aannames, cijfers en uitvoering aan de hand van een fictieve casus.",
       "related": [
+        "ondernemingsplan-met-chatgpt",
+        "ondernemingsplan-beoordelen",
+        "ondernemingsplan-voorbeeld",
         "ondernemingsplan-maken",
         "rapport-beoordelen",
-        "ondernemingsplan-voorbeeld",
         "kosten-ondernemingsplan",
-        "ondernemingsplan-met-chatgpt",
         "marktonderzoek-met-ai",
         "organisatieblauwdruk",
         "bedrijfsidee-uitwerken"
@@ -229,14 +283,14 @@
       "category": "bedrijfsplannen-en-ai",
       "status": "published",
       "file": "kennis-ondernemingsplan-voorbeeld.html",
-      "label": "Ondernemingsplan voorbeeld: een uitgewerkte casus met invulstructuur",
+      "label": "Ondernemingsplan voorbeeld: uitgewerkte casus en invulbaar template",
       "summary": "Bekijk een compleet fictief ondernemingsplan met markt- en concurrentieonderzoek, marketing, uitvoering, financiële begrotingen en een invulstructuur.",
       "related": [
         "ondernemingsplan-maken",
+        "ondernemingsplan-beoordelen",
         "ondernemingsplan-maken-met-ai",
         "kosten-ondernemingsplan",
         "ondernemingsplan-met-chatgpt",
-        "ondernemingsplan-beoordelen",
         "marktonderzoek-doen",
         "marktanalyse",
         "concurrentieanalyse",
@@ -265,7 +319,7 @@
       "category": "bedrijfsplannen-en-ai",
       "status": "published",
       "file": "kennis-kosten-ondernemingsplan.html",
-      "label": "Wat kost een ondernemingsplan laten maken? Scope, prijzen en verschillen",
+      "label": "Wat kost een ondernemingsplan laten maken?",
       "summary": "Vergelijk de kosten van zelf schrijven, AI en uitbesteden, met prijsvoorbeelden, een fictieve berekening en de reguliere Variana-tarieven.",
       "related": [
         "ondernemingsplan-maken",
@@ -286,10 +340,10 @@
       "summary": "Maak je ondernemingsplan met negen opeenvolgende ChatGPT-prompts, een fictieve praktijkcasus, financiële controles en een scorekaart.",
       "related": [
         "ondernemingsplan-maken-met-ai",
-        "ondernemingsplan-maken",
-        "ondernemingsplan-voorbeeld",
-        "rapport-beoordelen",
         "ondernemingsplan-beoordelen",
+        "ondernemingsplan-voorbeeld",
+        "ondernemingsplan-maken",
+        "rapport-beoordelen",
         "marktonderzoek-met-ai"
       ],
       "services": [
@@ -304,12 +358,12 @@
       "label": "Een ondernemingsplan beoordelen: checklist voor samenhang en haalbaarheid",
       "summary": "Controleer de onderbouwing, markt, capaciteit, financiën en risico’s van een ondernemingsplan met een uitgewerkte scorekaart en invulbare checklist.",
       "related": [
-        "ondernemingsplan-maken",
         "ondernemingsplan-voorbeeld",
+        "organisatieblauwdruk",
         "ondernemingsplan-met-chatgpt",
+        "ondernemingsplan-maken",
         "rapport-beoordelen",
         "marktanalyse",
-        "organisatieblauwdruk",
         "haalbaarheidsonderzoek",
         "businesscase"
       ],
@@ -1481,18 +1535,6 @@
   ],
   "intentGroups": [
     {
-      "id": "bedrijfsplan-kopen",
-      "intent": "commercial",
-      "target": "service:bedrijfsplan",
-      "keywords": [
-        "AI bedrijfsplan",
-        "AI ondernemingsplan",
-        "AI businessplan",
-        "bedrijfsplan laten maken",
-        "ondernemingsplan laten maken"
-      ]
-    },
-    {
       "id": "marktonderzoek-kopen",
       "intent": "commercial",
       "target": "service:analyse",
@@ -1509,43 +1551,6 @@
         "AI strategisch advies",
         "strategische analyse",
         "bedrijfsadvies"
-      ]
-    },
-    {
-      "id": "plan-opstellen",
-      "intent": "informational",
-      "target": "article:ondernemingsplan-maken",
-      "keywords": [
-        "bedrijfsplan maken",
-        "ondernemingsplan opstellen",
-        "ondernemingsplan maken"
-      ]
-    },
-    {
-      "id": "plan-voorbeeld",
-      "intent": "informational",
-      "target": "article:ondernemingsplan-voorbeeld",
-      "keywords": [
-        "bedrijfsplan voorbeeld",
-        "ondernemingsplan template"
-      ]
-    },
-    {
-      "id": "plan-prompts",
-      "intent": "informational",
-      "target": "article:ondernemingsplan-met-chatgpt",
-      "keywords": [
-        "ondernemingsplan ChatGPT",
-        "bedrijfsplan prompts"
-      ]
-    },
-    {
-      "id": "plan-kosten",
-      "intent": "informational",
-      "target": "article:kosten-ondernemingsplan",
-      "keywords": [
-        "kosten bedrijfsplan",
-        "prijs ondernemingsplan"
       ]
     },
     {
@@ -1818,6 +1823,247 @@
         "waardegebaseerde prijsstelling",
         "penetratieprijs",
         "afroomstrategie"
+      ]
+    },
+    {
+      "id": "bedrijfsplan-kopen",
+      "intent": "commercial",
+      "target": "service:bedrijfsplan",
+      "keywords": [
+        "ondernemingsplan laten maken",
+        "bedrijfsplan laten maken",
+        "businessplan laten maken",
+        "ondernemersplan laten maken",
+        "ai businessplan",
+        "businessplan ai",
+        "een bedrijfsplan laten maken",
+        "ondernemersplan laten schrijven",
+        "ondernemingsplan ai",
+        "professioneel ondernemingsplan laten maken",
+        "bedrijfsplan opstellen hulp",
+        "hulp bij ondernemingsplan schrijven",
+        "ondernemingsplan advies",
+        "ondernemingsplan hulp",
+        "ai bedrijfsplan",
+        "ai ondernemingsplan"
+      ]
+    },
+    {
+      "id": "plan-opstellen",
+      "intent": "informational",
+      "target": "article:ondernemingsplan-maken",
+      "keywords": [
+        "businessplan",
+        "bedrijfsplan",
+        "bedrijfsplan maken",
+        "bedrijfsplan opstellen",
+        "businessplan maken",
+        "hoe maak je een ondernemingsplan",
+        "hoe schrijf je een ondernemingsplan",
+        "ondernemersplan",
+        "ondernemersplan maken",
+        "ondernemingsplan opstellen",
+        "ondernemingsplan schrijven",
+        "wat is een bedrijfsplan",
+        "wat staat er in een businessplan",
+        "businessplan op 1 a4",
+        "bedrijfsplan schrijven",
+        "businessplan opstellen",
+        "businessplan schrijven",
+        "hoe maak ik een bedrijfsplan",
+        "hoe maak ik een businessplan",
+        "hoe maak ik een ondernemingsplan",
+        "hoe maak je een bedrijfsplan",
+        "hoe schrijf je een bedrijfsplan",
+        "hoe ziet een bedrijfsplan eruit",
+        "hoe ziet een businessplan eruit",
+        "hoe ziet een ondernemingsplan eruit",
+        "ondernemersplan schrijven",
+        "wat is een businessplan",
+        "wat is een ondernemersplan",
+        "wat moet er in een bedrijfsplan staan",
+        "wat moet er in een businessplan staan",
+        "wat staat er in een bedrijfsplan",
+        "hoe schrijf ik een bedrijfsplan",
+        "hoe schrijf ik een ondernemingsplan",
+        "businessplan maken gratis",
+        "businessplan maken stappenplan",
+        "een bedrijfsplan schrijven",
+        "een bedrijfsplan schrijven in 5 stappen",
+        "een businessplan opstellen",
+        "een businessplan schrijven",
+        "een goed bedrijfsplan schrijven",
+        "een ondernemersplan maken",
+        "een ondernemingsplan opstellen",
+        "goed ondernemersplan maken",
+        "gratis online ondernemersplan maken",
+        "hoe businessplan maken",
+        "hoe businessplan opstellen",
+        "hoe een bedrijfsplan maken",
+        "hoe een businessplan opstellen",
+        "hoe een ondernemingsplan opstellen",
+        "hoe maak ik een goed businessplan",
+        "hoe maak ik een ondernemersplan",
+        "hoe maak je bedrijfsplan",
+        "hoe maak je een businessplan",
+        "hoe maak je een goed bedrijfsplan",
+        "hoe maak je een goed ondernemingsplan",
+        "hoe maak je een ondernemersplan",
+        "hoe moet een businessplan eruit zien",
+        "hoe ondernemingsplan maken",
+        "hoe ondernemingsplan schrijven",
+        "hoe schrijf ik een businessplan",
+        "hoe schrijf ik een goed bedrijfsplan",
+        "hoe schrijf ik een goed ondernemingsplan",
+        "hoe schrijf ik een ondernemersplan",
+        "hoe schrijf je een businessplan",
+        "hoe schrijf je een goed businessplan",
+        "hoe schrijf je een goed ondernemingsplan",
+        "hoe schrijf je een ondernemersplan",
+        "hoe schrijf je ondernemingsplan",
+        "hoe stel ik een bedrijfsplan op",
+        "hoe stel ik een businessplan op",
+        "hoe stel je een ondernemingsplan op",
+        "hoe zet ik een bedrijfsplan op",
+        "hoe ziet een bedrijfsplan er uit",
+        "hoe ziet een goed businessplan eruit",
+        "hoe ziet een ondernemersplan eruit",
+        "ondernemersplan maken gratis",
+        "ondernemersplan maken zzp",
+        "ondernemersplan voor wie",
+        "ondernemingsplan financiering",
+        "ondernemingsplan opstellen online",
+        "ondernemingsplan schrijven mkb",
+        "ondernemingsplan schrijven zzp",
+        "simpel ondernemingsplan schrijven",
+        "wat moet er in een bedrijfsplan",
+        "wat staat er in een ondernemersplan",
+        "ondernemingsplan",
+        "ondernemingsplan maken"
+      ]
+    },
+    {
+      "id": "plan-ai-werkwijze",
+      "intent": "informational",
+      "target": "article:ondernemingsplan-maken-met-ai",
+      "keywords": [
+        "ai bedrijfsplan maken",
+        "ai businessplan generator",
+        "ondernemingsplan maken met ai",
+        "businessplan maken met ai",
+        "bedrijfsplan generator",
+        "ondernemingsplan generator"
+      ]
+    },
+    {
+      "id": "plan-voorbeeld",
+      "intent": "informational",
+      "target": "article:ondernemingsplan-voorbeeld",
+      "keywords": [
+        "ondernemingsplan template",
+        "bedrijfsplan voorbeeld",
+        "ondernemingsplan voorbeeld",
+        "ondernemingsplan voorbeeld pdf",
+        "bedrijfsplan template",
+        "businessplan template",
+        "ondernemersplan template",
+        "ondernemingsplan template gratis",
+        "ondernemingsplan template word",
+        "ondernemingsplan voorbeeld word",
+        "bedrijfsplan maken voorbeeld",
+        "bedrijfsplan opstellen voorbeeld",
+        "bedrijfsplan schrijven voorbeeld",
+        "businessplan maken voorbeeld",
+        "businessplan schrijven voorbeeld",
+        "businessplan voorbeeld",
+        "financieel plan ondernemingsplan voorbeeld",
+        "ondernemersplan voorbeeld",
+        "ondernemingsplan schrijven voorbeeld",
+        "ondernemingsplan voorbeeld gratis",
+        "voorbeeld bedrijfsplan",
+        "bedrijfsplan opstellen template",
+        "bedrijfsplan schrijven template",
+        "bedrijfsplan template word",
+        "bedrijfsplan voorbeeld gratis",
+        "bedrijfsplan voorbeeld ondernemingsplan",
+        "bedrijfsplan voorbeeld pdf",
+        "bedrijfsplan voorbeeld word",
+        "businessplan opstellen template",
+        "businessplan opstellen voorbeeld",
+        "businessplan template word",
+        "businessplan voorbeeld gratis",
+        "businessplan voorbeeld pdf",
+        "businessplan voorbeeld word",
+        "eenvoudig businessplan voorbeeld",
+        "financieel businessplan voorbeeld",
+        "financieel ondernemingsplan voorbeeld",
+        "goed bedrijfsplan voorbeeld",
+        "gratis ondernemingsplan template",
+        "hoe maak ik een businessplan voorbeeld",
+        "hoe maak ik een ondernemingsplan voorbeeld",
+        "inleiding bedrijfsplan voorbeeld",
+        "inleiding businessplan voorbeeld",
+        "marktonderzoek ondernemingsplan voorbeeld",
+        "ondernemersplan maken voorbeeld",
+        "ondernemingsplan opstellen voorbeeld",
+        "ondernemingsplan schrijven sjabloon",
+        "ondernemingsplan schrijven template",
+        "ondernemingsplan template downloaden",
+        "ondernemingsplan template word gratis",
+        "opstellen businessplan voorbeeld",
+        "persoonlijke ambities ondernemingsplan voorbeeld",
+        "samenvatting businessplan voorbeeld",
+        "strategisch bedrijfsplan voorbeeld",
+        "voorbeeld bedrijfsplan schrijven",
+        "voorbeeld businessplan"
+      ]
+    },
+    {
+      "id": "plan-kosten",
+      "intent": "commercial-research",
+      "target": "article:kosten-ondernemingsplan",
+      "keywords": [
+        "businessplan kosten",
+        "ondernemingsplan laten maken prijs",
+        "bedrijfsplan laten maken kosten",
+        "ondernemingsplan kosten",
+        "wat kost een ondernemersplan",
+        "ondernemingsplan laten maken door studenten",
+        "ondernemingsplan laten maken goedkoop",
+        "bedrijfsplan kosten"
+      ]
+    },
+    {
+      "id": "plan-prompts",
+      "intent": "informational",
+      "target": "article:ondernemingsplan-met-chatgpt",
+      "keywords": [
+        "ondernemingsplan met chatgpt",
+        "ondernemingsplan schrijven met chatgpt",
+        "bedrijfsplan chatgpt",
+        "bedrijfsplan prompts"
+      ]
+    },
+    {
+      "id": "plan-beoordelen",
+      "intent": "informational",
+      "target": "article:ondernemingsplan-beoordelen",
+      "keywords": [
+        "ondernemingsplan beoordelen",
+        "bedrijfsplan controleren",
+        "ondernemingsplan checklist",
+        "ondernemingsplan toetsen"
+      ]
+    },
+    {
+      "id": "plan-organisatieblauwdruk",
+      "intent": "informational",
+      "target": "article:organisatieblauwdruk",
+      "keywords": [
+        "organisatieblauwdruk",
+        "organisatieblauwdruk voorbeeld",
+        "verschil bedrijfsplan en organisatieblauwdruk",
+        "organisatieontwerp"
       ]
     }
   ]

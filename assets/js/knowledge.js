@@ -10,6 +10,40 @@
   }
   const navigation = document.querySelector('.knowledge-navigation');
   if (navigation && window.matchMedia('(max-width: 800px)').matches) navigation.open = false;
+  document.querySelectorAll('[data-copy-prompt]').forEach(prompt => {
+    const button = document.createElement('button');
+    const status = document.createElement('span');
+    const translate = text => window.VARIANA_I18N?.t(text) ?? text;
+    button.type = 'button';
+    button.className = 'button secondary';
+    status.setAttribute('role', 'status');
+    const updateLabel = () => {
+      button.textContent = translate('Prompt kopiëren');
+      status.textContent = '';
+    };
+    updateLabel();
+    document.addEventListener('variana:languagechange', updateLabel);
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(prompt.innerText.trim());
+        status.textContent = translate('Gekopieerd');
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        const selection = window.getSelection();
+        if (selection) {
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        status.textContent = translate('Selecteer de prompt om te kopiëren');
+      }
+    });
+    const actions = document.createElement('div');
+    actions.className = 'button-row';
+    actions.dataset.i18nSkip = '';
+    actions.append(button, status);
+    prompt.after(actions);
+  });
   const search = document.querySelector('#knowledge-search');
   if (!search) return;
   const cards = Array.from(document.querySelectorAll('[data-knowledge-article]'));
