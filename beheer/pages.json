@@ -370,5 +370,11 @@
     "description": "Bepaal welk verdienmodel bij je bedrijf past. Vergelijk transacties, abonnementen en contracten met rekenvoorbeelden en een invulbare verdienmodelmatrix.",
     "body_file": "paginas/kennis-verdienmodel.html",
     "url": "/kennisbank/strategie-en-businessmodellen/verdienmodel/"
+  },
+  "kennis-groeistrategie.html": {
+    "title": "Een groeistrategie maken voor een bestaand bedrijf: Ansoff, capaciteit en continuïteit | Variana",
+    "description": "Maak een groeistrategie voor een bestaand bedrijf met de Ansoff-matrix, zeven stappen, capaciteitstoets, financiële scenario’s en drie invulformats.",
+    "body_file": "paginas/kennis-groeistrategie.html",
+    "url": "/kennisbank/strategie-en-businessmodellen/groeistrategie/"
   }
 }

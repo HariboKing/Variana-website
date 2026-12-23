@@ -147,7 +147,8 @@
         "haalbaarheidsonderzoek",
         "businesscase",
         "strategisch-plan",
-        "adviesrapport"
+        "adviesrapport",
+        "groeistrategie"
       ],
       "services": [
         "adviesrapport",
@@ -379,7 +380,8 @@
         "minimum-viable-product",
         "product-market-fit",
         "vijfkrachtenmodel-porter",
-        "marktpotentieel"
+        "marktpotentieel",
+        "groeistrategie"
       ],
       "services": [
         "analyse"
@@ -674,7 +676,8 @@
         "product-market-fit",
         "vijfkrachtenmodel-porter",
         "marktpotentieel",
-        "verdienmodel"
+        "verdienmodel",
+        "groeistrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -700,7 +703,8 @@
         "adviesrapport",
         "productontwikkeling",
         "productrealisatie",
-        "verdienmodel"
+        "verdienmodel",
+        "groeistrategie"
       ],
       "services": [
         "adviesrapport"
@@ -727,7 +731,8 @@
         "implementatieplan",
         "adviesrapport",
         "interne-analyse",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "groeistrategie"
       ],
       "services": [
         "adviesrapport"
@@ -809,7 +814,8 @@
         "product-market-fit",
         "vijfkrachtenmodel-porter",
         "marktpotentieel",
-        "verdienmodel"
+        "verdienmodel",
+        "groeistrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -834,7 +840,8 @@
         "customer-journey",
         "interne-analyse",
         "programma-van-eisen",
-        "productrealisatie"
+        "productrealisatie",
+        "groeistrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1004,7 +1011,8 @@
         "financieel-plan",
         "implementatieplan",
         "analyse-voorbereiden",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "groeistrategie"
       ],
       "services": [
         "analyse"
@@ -1032,7 +1040,8 @@
         "productontwikkeling",
         "minimum-viable-product",
         "product-market-fit",
-        "marktpotentieel"
+        "marktpotentieel",
+        "groeistrategie"
       ],
       "services": [
         "analyse"
@@ -1106,7 +1115,8 @@
         "concurrentieanalyse",
         "productrealisatie",
         "minimum-viable-product",
-        "product-market-fit"
+        "product-market-fit",
+        "groeistrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1180,7 +1190,8 @@
         "financieel-plan",
         "doelgroepanalyse",
         "marktpotentieel",
-        "verdienmodel"
+        "verdienmodel",
+        "groeistrategie"
       ],
       "services": [
         "bedrijfsplan"
@@ -1227,7 +1238,8 @@
         "financieel-plan",
         "haalbaarheidsonderzoek",
         "vijfkrachtenmodel-porter",
-        "verdienmodel"
+        "verdienmodel",
+        "groeistrategie"
       ],
       "services": [
         "analyse"
@@ -1250,10 +1262,38 @@
         "product-market-fit",
         "doelgroepanalyse",
         "haalbaarheidsonderzoek",
-        "vijfkrachtenmodel-porter"
+        "vijfkrachtenmodel-porter",
+        "groeistrategie"
       ],
       "services": [
         "adviesrapport"
+      ]
+    },
+    {
+      "id": "groeistrategie",
+      "category": "strategie-en-businessmodellen",
+      "status": "published",
+      "file": "kennis-groeistrategie.html",
+      "label": "Een groeistrategie maken voor een bestaand bedrijf: Ansoff, capaciteit en continuïteit",
+      "summary": "Maak een groeistrategie met vier Ansoff-routes, een nulmeting, capaciteitstoets, incrementele businesscase, kasprognose, beslismomenten en drie invulformats.",
+      "related": [
+        "strategisch-plan",
+        "interne-analyse",
+        "marktanalyse",
+        "klantonderzoek",
+        "productontwikkeling",
+        "businesscase",
+        "financieel-plan",
+        "implementatieplan",
+        "haalbaarheidsonderzoek",
+        "verdienmodel",
+        "marktpotentieel",
+        "product-market-fit",
+        "scenarios-vergelijken"
+      ],
+      "services": [
+        "adviesrapport",
+        "bedrijfsplan"
       ]
     }
   ],
@@ -1594,6 +1634,21 @@
         "verdienmodel berekenen",
         "verdienmodel matrix",
         "soorten verdienmodellen"
+      ]
+    },
+    {
+      "id": "groeistrategie-maken",
+      "intent": "informational",
+      "target": "article:groeistrategie",
+      "keywords": [
+        "groeistrategie maken",
+        "groeistrategie voorbeeld",
+        "groeiplan maken",
+        "groeistrategie bedrijf",
+        "Ansoff-matrix",
+        "Ansoff matrix invullen",
+        "groeistrategieën Ansoff",
+        "groeiplan bestaand bedrijf"
       ]
     }
   ]
