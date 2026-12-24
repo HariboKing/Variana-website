@@ -29,7 +29,8 @@
       "label": "Marktanalyses",
       "keywords": [
         "marktanalyse laten maken",
-        "AI marktonderzoek"
+        "AI marktonderzoek",
+        "marktonderzoek laten doen"
       ]
     },
     "adviesrapport": {
@@ -2759,6 +2760,22 @@
       "label": "Brancheanalyse",
       "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/brancheanalyse/",
       "service": "analyse"
+    },
+    {
+      "id": "marktaandeel-berekenen",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Marktaandeel berekenen: formule, voorbeeld en relatief marktaandeel",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/marktaandeel-berekenen/",
+      "service": "analyse"
+    },
+    {
+      "id": "stakeholdermanagement",
+      "category": "marktonderzoek-en-analyses",
+      "status": "planned",
+      "label": "Stakeholdermanagement: belangen, afspraken en betrokkenheid organiseren",
+      "proposedUrl": "/kennisbank/marktonderzoek-en-analyses/stakeholdermanagement/",
+      "service": "analyse"
     }
   ],
   "intentGroups": [
@@ -3799,6 +3816,755 @@
         "ces berekenen",
         "klanttevredenheid meten voorbeeld",
         "nps csat ces"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-dienst-analyse",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "marktonderzoek laten doen",
+        "marktonderzoek uitbesteden"
+      ]
+    },
+    {
+      "id": "markt-v5-ca-dienst-analyse",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "concurrentieanalyse laten maken"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-keuze-analyse",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "marktonderzoek bureau",
+        "marktonderzoeksbureau",
+        "marktonderzoeksbureau nederland"
+      ]
+    },
+    {
+      "id": "markt-v5-ca-keuze-analyse",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "welk bureau kies ik voor een concurrentieanalyse?"
+      ]
+    },
+    {
+      "id": "markt-v5-ca-tool-analyse",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "online concurrentieanalyse",
+        "online concurrentenanalyse"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-tool-analyse",
+      "intent": "commercial",
+      "target": "service:analyse",
+      "keywords": [
+        "marktonderzoek online",
+        "online marktonderzoek"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-kern-marktonderzoek-doen",
+      "intent": "informational",
+      "target": "article:marktonderzoek-doen",
+      "keywords": [
+        "marktonderzoek",
+        "b2b marktonderzoek",
+        "hoe doe je marktonderzoek",
+        "hoe doe je een goed marktonderzoek",
+        "hoe doe je een marktonderzoek",
+        "hoe maak je een marktonderzoek",
+        "hoe marktonderzoek",
+        "hoe marktonderzoek doen",
+        "hoe moet je een marktonderzoek doen",
+        "hoe voer ik een marktonderzoek uit",
+        "hoe voer je een marktonderzoek uit",
+        "marktonderzoek doen",
+        "online marktonderzoek doen",
+        "waarom een marktonderzoek",
+        "waarom is marktonderzoek belangrijk",
+        "waarom marktonderzoek",
+        "waarom marktonderzoek doen",
+        "wat heb je nodig voor een marktonderzoek",
+        "wat is een marktonderzoek",
+        "wat is een marktonderzoek?",
+        "wat is marktonderzoek",
+        "wat staat er in een marktonderzoek",
+        "zelf marktonderzoek doen"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-format-marktonderzoek-doen",
+      "intent": "informational",
+      "target": "article:marktonderzoek-doen",
+      "keywords": [
+        "b2b marktonderzoek voorbeeld",
+        "conclusie marktonderzoek voorbeeld",
+        "deelvragen marktonderzoek voorbeeld",
+        "inleiding marktonderzoek voorbeeld",
+        "marktonderzoek doen voorbeeld",
+        "marktonderzoek format",
+        "marktonderzoek voorbeeld",
+        "marktonderzoek voorbeeld verslag",
+        "plan van aanpak marktonderzoek voorbeeld",
+        "probleemstelling marktonderzoek voorbeeld",
+        "marktonderzoek voorbeeld pdf"
+      ]
+    },
+    {
+      "id": "markt-v5-ma-kern-marktanalyse",
+      "intent": "informational",
+      "target": "article:marktanalyse",
+      "keywords": [
+        "marktanalyse",
+        "b2b marktanalyse",
+        "marktanalyse maken",
+        "hoe maak je een marktanalyse",
+        "marktanalyse bedrijven",
+        "marktanalyse betekenis",
+        "marktanalyse concurrenten",
+        "marktanalyse maken stappenplan",
+        "marktanalyse model",
+        "marktanalyse stappenplan",
+        "waarom een marktanalyse",
+        "waarom marktanalyse",
+        "wat is een marktanalyse"
+      ]
+    },
+    {
+      "id": "markt-v5-ma-format-marktanalyse",
+      "intent": "informational",
+      "target": "article:marktanalyse",
+      "keywords": [
+        "marktanalyse maken voorbeeld",
+        "marktanalyse voorbeeld"
+      ]
+    },
+    {
+      "id": "markt-v5-ma-ai-marktonderzoek-met-ai",
+      "intent": "informational",
+      "target": "article:marktonderzoek-met-ai",
+      "keywords": [
+        "marktanalyse ai"
+      ]
+    },
+    {
+      "id": "markt-v5-pe-ai-marktonderzoek-met-ai",
+      "intent": "informational",
+      "target": "article:marktonderzoek-met-ai",
+      "keywords": [
+        "ai pestel analysis",
+        "pestel ai"
+      ]
+    },
+    {
+      "id": "markt-v5-sw-ai-marktonderzoek-met-ai",
+      "intent": "informational",
+      "target": "article:marktonderzoek-met-ai",
+      "keywords": [
+        "ai swot",
+        "ai swot analysis",
+        "swot analyse ai",
+        "swot analysis ai"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-kost-kosten-marktonderzoek",
+      "intent": "informational",
+      "target": "article:kosten-marktonderzoek",
+      "keywords": [
+        "marktonderzoek kosten",
+        "kosten marktonderzoek voorbeeld",
+        "wat kost een marktonderzoek",
+        "wat kost marktonderzoek"
+      ]
+    },
+    {
+      "id": "markt-v5-ma-kost-kosten-marktonderzoek",
+      "intent": "informational",
+      "target": "article:kosten-marktonderzoek",
+      "keywords": [
+        "marktanalyse kosten",
+        "professionele marktanalyse kosten"
+      ]
+    },
+    {
+      "id": "markt-v5-ko-kost-kosten-marktonderzoek",
+      "intent": "informational",
+      "target": "article:kosten-marktonderzoek",
+      "keywords": [
+        "kosten klantonderzoek"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-keuze-kosten-marktonderzoek",
+      "intent": "informational",
+      "target": "article:kosten-marktonderzoek",
+      "keywords": [
+        "marktonderzoek laten doen door studenten"
+      ]
+    },
+    {
+      "id": "markt-v5-ca-kern-concurrentieanalyse",
+      "intent": "informational",
+      "target": "article:concurrentieanalyse",
+      "keywords": [
+        "concurrentieanalyse",
+        "concurrentieanalyse marketing",
+        "deelvragen concurrentieanalyse",
+        "doel concurrentieanalyse",
+        "hoe maak je een concurrentieanalyse",
+        "marktonderzoek concurrentieanalyse",
+        "onderdelen concurrentieanalyse",
+        "concurrenten analyse",
+        "concurrenten analyse model",
+        "concurrentenanalyse",
+        "concurrentenanalyse benchmark",
+        "concurrentenanalyse model",
+        "concurrentenanalyse porter",
+        "concurrentenanalyse theorie",
+        "concurrentieanalyse maken",
+        "concurrentieanalyse matrix",
+        "concurrentieanalyse model",
+        "concurrentieanalyse of concurrentenanalyse",
+        "concurrentieanalyse porter",
+        "concurrentieanalyse uitvoeren",
+        "een concurrentieanalyse maken",
+        "hoe concurrentieanalyse maken",
+        "hoe doe je een concurrentieanalyse",
+        "hoe kan ik mijn concurrentieanalyse uitvoeren",
+        "hoe maak ik een concurrentieanalyse",
+        "hoe maak je een goede concurrentieanalyse",
+        "hoe voer je een concurrentieanalyse uit",
+        "hoe ziet een concurrentieanalyse eruit",
+        "verschil concurrentieanalyse en concurrentenanalyse",
+        "waarom concurrentenanalyse",
+        "waarom concurrentieanalyse",
+        "waarom concurrentieanalyse porter?",
+        "waarom een concurrentieanalyse",
+        "waarom is een concurrentieanalyse belangrijk?",
+        "wat is een concurrentieanalyse",
+        "wat moet er concurrentieanalyse",
+        "wat moet er in een concurrentieanalyse?",
+        "wat zijn de 4 p's van concurrentieanalyse?"
+      ]
+    },
+    {
+      "id": "markt-v5-ca-format-concurrentieanalyse",
+      "intent": "informational",
+      "target": "article:concurrentieanalyse",
+      "keywords": [
+        "concurrentieanalyse voorbeeld",
+        "concurrentenanalyse voorbeeld",
+        "concurrentie analyse template",
+        "concurrentieanalyse template",
+        "online concurrentieanalyse voorbeeld",
+        "voorbeeld concurrentenanalyse"
+      ]
+    },
+    {
+      "id": "markt-v5-sw-kern-swot-analyse",
+      "intent": "informational",
+      "target": "article:swot-analyse",
+      "keywords": [
+        "swot analyse",
+        "swot",
+        "sterkte zwakte analyse",
+        "swot analyse betekenis",
+        "swot analyse maken",
+        "swot matrix",
+        "swot-analyse",
+        "wat is een swot analyse",
+        "wat is swot analyse",
+        "hoe maak ik een sterkte zwakte analyse",
+        "hoe maak ik een swot analyse",
+        "hoe maak ik een swot analyse voor mijn bedrijf?",
+        "hoe maak je een sterkte zwakte analyse",
+        "hoe maak je een swot analyse",
+        "hoe schrijf je sterkte zwakte analyse?",
+        "hoe werkt een swot analyse",
+        "hoe ziet een swot analyse eruit",
+        "sterkte zwakte analyse maken",
+        "sterkte zwakte analyse onderzoek",
+        "swot analyse bedrijf",
+        "swot analyse matrix",
+        "swot analyse uitleg",
+        "swot analyse wat is dat",
+        "swot model",
+        "waar dient een swot analyse voor",
+        "waar staat swot analyse voor",
+        "waar staat swot voor",
+        "waarom een swot analyse",
+        "waarom swot analyse",
+        "wanneer een swot analyse",
+        "wat betekent swot",
+        "wat betekent swot analyse",
+        "wat houdt een swot-analyse in?",
+        "wat is de swot analyse",
+        "wat is een sterkte zwakte analyse",
+        "wat is een swot",
+        "wat is een swot-analyse",
+        "wat is swot"
+      ]
+    },
+    {
+      "id": "markt-v5-sw-format-swot-analyse",
+      "intent": "informational",
+      "target": "article:swot-analyse",
+      "keywords": [
+        "swot analyse voorbeeld",
+        "swot analyse template",
+        "swot template",
+        "voorbeeld swot analyse",
+        "bedreigingen swot analyse voorbeeld",
+        "sterkte zwakte analyse format",
+        "sterkte zwakte analyse voorbeeld",
+        "sterkte zwakte analyse voorbeelden",
+        "swot analyse format",
+        "swot analyse invullen",
+        "swot analyse voorbeeld bedrijf",
+        "swot analyse voorbeeld zwaktes",
+        "voorbeeld sterkte zwakte analyse",
+        "voorbeeld sterkte zwakte analyse bedrijf",
+        "voorbeelden swot analyse voorbeeld",
+        "wat is een swot analyse voorbeeld",
+        "wat is een swot analyse voorbeeld?",
+        "wat is een swot-analyse voorbeeld?",
+        "sterkte zwakte analyse gratis",
+        "swot analyse format word",
+        "swot analyse invullen gratis",
+        "swot analyse tool excel",
+        "swot analyse word",
+        "swot online invullen",
+        "swot online template"
+      ]
+    },
+    {
+      "id": "markt-v5-sw-tool-swot-analyse",
+      "intent": "informational",
+      "target": "article:swot-analyse",
+      "keywords": [
+        "swot online maken"
+      ]
+    },
+    {
+      "id": "markt-v5-st-kern-stakeholderanalyse",
+      "intent": "informational",
+      "target": "article:stakeholderanalyse",
+      "keywords": [
+        "stakeholderanalyse",
+        "stakeholder analyse",
+        "stakeholder betekenis",
+        "stakeholderanalyse model",
+        "wat is een stakeholder",
+        "wat is een stakeholderanalyse",
+        "belanghebbende analyse",
+        "belanghebbende onderzoek",
+        "belanghebbendeanalyse",
+        "hoe doe je een stakeholderanalyse",
+        "hoe maak je een stakeholder analyse",
+        "hoe maak je een stakeholderanalyse",
+        "hoe voer je een stakeholderanalyse uit",
+        "hoe ziet een stakeholder analyse eruit?",
+        "hoe ziet een stakeholderanalyse er uit?",
+        "hoe ziet een stakeholderanalyse eruit",
+        "stakeholder analyse maken",
+        "stakeholder analyse methode",
+        "stakeholder analyse model",
+        "stakeholder analyse modellen",
+        "stakeholder analyse uitleg",
+        "stakeholder onderzoek",
+        "stakeholder tabel",
+        "stakeholderanalyse maken",
+        "stakeholderanalyse methode",
+        "stakeholderanalyse modellen",
+        "stakeholderanalyse onderzoek",
+        "waarom een stakeholderanalyse",
+        "waarom is een stakeholderanalyse belangrijk",
+        "waarom stakeholderanalyse",
+        "wat betekent stakeholder",
+        "wat houdt een stakeholderanalyse in?",
+        "wat is een stakeholder analyse",
+        "wat is een stakeholder?",
+        "wat is het doel van een stakeholderanalyse",
+        "wat is stakeholder",
+        "wat moet er in een stakeholderanalyse?"
+      ]
+    },
+    {
+      "id": "markt-v5-sm-kern-stakeholderanalyse",
+      "intent": "informational",
+      "target": "article:stakeholderanalyse",
+      "keywords": [
+        "stakeholder mapping",
+        "stakeholder matrix",
+        "macht belang matrix",
+        "matrix stakeholder analyse",
+        "stakeholder analyse matrix",
+        "stakeholder matrix maken",
+        "stakeholder matrix nederlands",
+        "stakeholderanalyse matrix",
+        "wat is een stakeholder matrix",
+        "mendelow stakeholder matrix",
+        "stakeholder salience model",
+        "mendelow stakeholder matrix 1991",
+        "mendelows stakeholder matrix",
+        "stakeholder matrix mendelow"
+      ]
+    },
+    {
+      "id": "markt-v5-st-format-stakeholderanalyse",
+      "intent": "informational",
+      "target": "article:stakeholderanalyse",
+      "keywords": [
+        "stakeholder analyse template",
+        "stakeholder analyse voorbeeld",
+        "stakeholderanalyse template",
+        "stakeholderanalyse voorbeeld",
+        "stakeholder voorbeeld",
+        "template stakeholder analyse",
+        "voorbeeld stakeholderanalyse",
+        "wat is een stakeholder voorbeeld?",
+        "stakeholder analyse excel",
+        "stakeholderanalyse excel",
+        "stakeholderanalyse maken in word",
+        "stakeholderanalyse template excel nederlands",
+        "stakeholderanalyse template gratis"
+      ]
+    },
+    {
+      "id": "markt-v5-sm-format-stakeholderanalyse",
+      "intent": "informational",
+      "target": "article:stakeholderanalyse",
+      "keywords": [
+        "stakeholder matrix template",
+        "stakeholder matrix template nederlands",
+        "stakeholder matrix voorbeeld",
+        "stakeholderanalyse matrix template",
+        "mendelow stakeholder matrix template"
+      ]
+    },
+    {
+      "id": "markt-v5-dg-kern-doelgroepanalyse",
+      "intent": "informational",
+      "target": "article:doelgroepanalyse",
+      "keywords": [
+        "doelgroepanalyse",
+        "bepalen doelgroep",
+        "doelgroep analyse",
+        "doelgroep bepalen b2b",
+        "doelgroep omschrijven",
+        "doelgroep onderzoek",
+        "doelgroep vaststellen",
+        "doelgroep vinden",
+        "hoe bepaal ik mijn doelgroep",
+        "hoe bepaal je je doelgroep",
+        "wat is een doelgroep",
+        "wie is de doelgroep",
+        "wie is mijn doelgroep",
+        "b2b doelgroepanalyse",
+        "doelgroep analyse betekenis",
+        "doelgroep analyse maken",
+        "doelgroep analyse methode",
+        "doelgroep analyse model",
+        "doelgroep analyse modellen",
+        "doelgroepanalyse b2b",
+        "doelgroepanalyse bedrijven",
+        "doelgroepanalyse maken",
+        "doelgroepanalyse methode",
+        "doelgroepanalyse model",
+        "doelgroepanalyse modellen",
+        "doelgroepanalyse of doelgroep analyse",
+        "doelgroepanalyse uitvoeren",
+        "doelgroepen onderzoek",
+        "doelgroepenonderzoek",
+        "gebrek aan doelgroepanalyse",
+        "hoe doe ik onderzoek naar mijn doelgroep",
+        "hoe doe je een doelgroep analyse",
+        "hoe doe je een doelgroep onderzoek",
+        "hoe doelgroepanalyse",
+        "hoe maak ik een doelgroepanalyse",
+        "hoe maak je een doelgroep analyse",
+        "hoe maak je een doelgroepanalyse",
+        "hoe ziet een doelgroepanalyse eruit",
+        "vragen doelgroepanalyse",
+        "waar bestaat een doelgroep analyse uit",
+        "waar bestaat een doelgroepanalyse uit",
+        "waarom doelgroep analyse",
+        "waarom een doelgroepanalyse",
+        "wat betekent doelgroep",
+        "wat is de doelgroep",
+        "wat is doelgroep",
+        "wat is doelgroepanalyse",
+        "wat is een doelgroep analyse",
+        "wat is een doelgroep?",
+        "wat is een doelgroepanalyse",
+        "wat is een doelgroepanalyse?",
+        "wat is mijn doelgroep",
+        "wat moet er in een doelgroepanalyse"
+      ]
+    },
+    {
+      "id": "markt-v5-dg-format-doelgroepanalyse",
+      "intent": "informational",
+      "target": "article:doelgroepanalyse",
+      "keywords": [
+        "doelgroep analyse voorbeeld",
+        "doelgroepanalyse voorbeeld",
+        "voorbeeld doelgroep analyse",
+        "voorbeeld doelgroepanalyse"
+      ]
+    },
+    {
+      "id": "markt-v5-dg-rel-doelgroepanalyse",
+      "intent": "informational",
+      "target": "article:doelgroepanalyse",
+      "keywords": [
+        "persona doelgroep"
+      ]
+    },
+    {
+      "id": "markt-v5-ko-kern-klantonderzoek",
+      "intent": "informational",
+      "target": "article:klantonderzoek",
+      "keywords": [
+        "klantonderzoek",
+        "alles wat je wilt weten over klantonderzoek",
+        "continu klantonderzoek",
+        "continue klantonderzoek",
+        "doorlopend klantonderzoek",
+        "hoe klantonderzoek uitvoeren",
+        "klant onderzoek",
+        "klantbehoeften onderzoeken",
+        "klantonderzoek marketing",
+        "klantonderzoek vragen",
+        "waarom klantonderzoek",
+        "wat is een klantonderzoek"
+      ]
+    },
+    {
+      "id": "markt-v5-mr-format-klantonderzoek",
+      "intent": "informational",
+      "target": "article:klantonderzoek",
+      "keywords": [
+        "enquete marktonderzoek voorbeeld",
+        "enquete vragen marktonderzoek voorbeeld",
+        "marktonderzoek voorbeeld vragen",
+        "marktonderzoek voorbeeld vragenlijst",
+        "vragenlijst marktonderzoek voorbeeld"
+      ]
+    },
+    {
+      "id": "markt-v5-om-kern-omgevingsanalyse",
+      "intent": "informational",
+      "target": "article:omgevingsanalyse",
+      "keywords": [
+        "omgevingsanalyse",
+        "doel omgevingsanalyse",
+        "hoe maak ik een omgevingsanalyse",
+        "hoe maak je een omgevingsanalyse",
+        "omgevings analyse",
+        "omgevingsanalyse bedrijf",
+        "omgevingsanalyse betekenis",
+        "omgevingsanalyse destep",
+        "omgevingsanalyse maken",
+        "omgevingsanalyse meso niveau",
+        "omgevingsanalyse modellen",
+        "waarom een omgevingsanalyse",
+        "waarom voer je een omgevingsanalyse uit",
+        "wat is een goede omgevingsanalyse?",
+        "wat is een omgevingsanalyse",
+        "wat is omgevingsanalyse"
+      ]
+    },
+    {
+      "id": "markt-v5-om-format-omgevingsanalyse",
+      "intent": "informational",
+      "target": "article:omgevingsanalyse",
+      "keywords": [
+        "meso omgevingsanalyse voorbeeld",
+        "omgevingsanalyse voorbeeld",
+        "omgevingsanalyse voorbeeld destep"
+      ]
+    },
+    {
+      "id": "markt-v5-de-kern-destep-en-pestel-analyse",
+      "intent": "informational",
+      "target": "article:destep-en-pestel-analyse",
+      "keywords": [
+        "destep analyse",
+        "destep analyse auteur",
+        "destep analyse ecologie",
+        "destep analyse economische factoren",
+        "destep analyse maken",
+        "destep analyse model",
+        "destep analyse nederland",
+        "destep analyse uitgewerkt",
+        "destep analyse uitleg",
+        "destep analyse uitvoeren",
+        "destep analyse waarom",
+        "hoe kan ik een destep-analyse effectief uitvoeren",
+        "hoe maak ik een destep analyse",
+        "hoe maak je een destep analyse",
+        "hoe voer je een destep analyse uit?",
+        "hoe ziet een destep analyse eruit",
+        "vragen destep analyse",
+        "waarom destep analyse",
+        "waarom een destep analyse",
+        "wat houdt de destep analyse in?",
+        "wat is de destep analyse",
+        "wat is destep analyse",
+        "wat is een destep analyse",
+        "wie heeft de destep analyse bedacht"
+      ]
+    },
+    {
+      "id": "markt-v5-de-format-destep-en-pestel-analyse",
+      "intent": "informational",
+      "target": "article:destep-en-pestel-analyse",
+      "keywords": [
+        "destep analyse voorbeeld",
+        "destep analyse template",
+        "voorbeeld destep analyse",
+        "wat is destep analyse voorbeeld"
+      ]
+    },
+    {
+      "id": "markt-v5-pe-kern-destep-en-pestel-analyse",
+      "intent": "informational",
+      "target": "article:destep-en-pestel-analyse",
+      "keywords": [
+        "pestel",
+        "pestel analyse",
+        "pestel model",
+        "analyse pestel",
+        "pestel analyse maken",
+        "pestel framework",
+        "pestel methode",
+        "pestel-analyse",
+        "wat is een pestel analyse",
+        "wat is pestel"
+      ]
+    },
+    {
+      "id": "markt-v5-pe-format-destep-en-pestel-analyse",
+      "intent": "informational",
+      "target": "article:destep-en-pestel-analyse",
+      "keywords": [
+        "pestel analyse template",
+        "pestel analyse pdf"
+      ]
+    },
+    {
+      "id": "markt-v5-po-kern-vijfkrachtenmodel-porter",
+      "intent": "informational",
+      "target": "article:vijfkrachtenmodel-porter",
+      "keywords": [
+        "vijfkrachtenmodel porter",
+        "5 krachten model porter",
+        "vijf krachten model porter",
+        "het vijf krachten model van porter",
+        "het vijfkrachtenmodel van porter",
+        "michael porter krachten model",
+        "michael porter vijfkrachtenmodel",
+        "porter vijf krachten model",
+        "porteranalyse",
+        "porters vijf krachten model",
+        "vijf krachten model",
+        "vijf krachten model porter leveranciers",
+        "vijf krachten model porter substituten",
+        "vijf krachten model porter toepassen",
+        "vijf krachten model porter uitleg",
+        "vijf krachten model van porter",
+        "vijfkrachten model",
+        "vijfkrachten model porter",
+        "vijfkrachten model van porter",
+        "vijfkrachtenmodel",
+        "vijfkrachtenmodel waarom",
+        "waarom vijfkrachtenmodel porter",
+        "wat is het vijfkrachtenmodel van porter"
+      ]
+    },
+    {
+      "id": "markt-v5-po-format-vijfkrachtenmodel-porter",
+      "intent": "informational",
+      "target": "article:vijfkrachtenmodel-porter",
+      "keywords": [
+        "porter analyse voorbeeld",
+        "vijf krachten model invullen",
+        "vijf krachten model porter invullen",
+        "vijf krachten model porter template",
+        "vijf krachten model template",
+        "vijf krachten model van porter voorbeeld",
+        "vijf krachten model voorbeeld",
+        "voorbeeld porter analyse",
+        "vijf krachten model excel",
+        "vijf krachten model porter excel"
+      ]
+    },
+    {
+      "id": "markt-v5-mp-kern-marktpotentieel",
+      "intent": "informational",
+      "target": "article:marktpotentieel",
+      "keywords": [
+        "marktomvang bepalen",
+        "berekenen marktomvang",
+        "berekenen marktpotentieel",
+        "definitie marktomvang",
+        "definitie marktpotentieel",
+        "effectieve vraag marktpotentieel",
+        "hoe bereken je de marktomvang",
+        "hoe bereken je marktpotentieel",
+        "hoe marktomvang bepalen",
+        "marktomvang",
+        "marktomvang bereken",
+        "marktomvang beschrijven",
+        "marktomvang definitie",
+        "marktomvang uitleg",
+        "marktpotentieel",
+        "marktpotentieel analyse",
+        "marktpotentieel bepalen",
+        "marktpotentieel berekenen formule",
+        "marktpotentieel betekenis",
+        "marktpotentieel definitie",
+        "marktpotentieel en marktvraag",
+        "marktpotentieel en verkooppotentieel",
+        "marktpotentieel in kaart brengen",
+        "marktpotentieel naar omzet berekenen",
+        "marktpotentieel onderzoek",
+        "verschil marktpotentieel en potentiele vraag",
+        "wat is de marktomvang",
+        "wat is het marktpotentieel",
+        "wat is marktomvang",
+        "wat is marktpotentieel"
+      ]
+    },
+    {
+      "id": "markt-v5-tm-kern-marktpotentieel",
+      "intent": "informational",
+      "target": "article:marktpotentieel",
+      "keywords": [
+        "tam sam som analyse",
+        "tam sam som betekenis",
+        "tam sam som model",
+        "wat is tam sam som"
+      ]
+    },
+    {
+      "id": "markt-v5-tm-format-marktpotentieel",
+      "intent": "informational",
+      "target": "article:marktpotentieel",
+      "keywords": [
+        "tam sam som voorbeeld",
+        "tam sam som slide"
       ]
     }
   ],
