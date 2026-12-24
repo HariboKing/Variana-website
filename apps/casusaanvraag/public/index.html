@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nieuwe casus · Variana</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ga naar inhoud</a>
+  <header class="header"><div class="brand">VARIANA<small lang="en">Virtual Assistant for Research, Intelligence And Navigational Advice</small></div><span class="private">Besloten omgeving</span></header>
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Een nieuwe vraag begint hier</p>
+      <h1 id="page-title">Geef je casus <br>een helder begin.</h1>
+      <p class="lead">Beschrijf de klantvraag in je eigen woorden. Variana neemt de oorspronkelijke input mee in de uitwerking.</p>
+      <div class="explanation"><h2>Van aanvraag naar uitwerking</h2><p>Vul een titel en casusomschrijving in. Na het starten ontvang je een eigen referentie.</p><p>De uitwerking gaat daarna zelfstandig verder. Je hoeft dit tabblad niet open te houden.</p></div>
+    </section>
+    <section class="panel" aria-labelledby="form-title">
+      <div class="panel-header"><h2 id="form-title">Nieuwe casus</h2><span id="identity">Aanmelding controleren…</span></div>
+      <div class="panel-body">
+        <p id="mode" class="notice" role="status">Een moment, je toegang wordt gecontroleerd.</p>
+        <div id="login" hidden><p>Meld je aan met het account waarvoor toegang is verleend.</p><a class="button" href="/">Opnieuw aanmelden</a><div id="dev-login" hidden><p>Lokale simulator: kies een fictieve testidentiteit.</p><a href="/__dev/login?as=simone">Testen als Simone</a> · <a href="/__dev/login?as=admin">Testen als beheerder</a></div></div>
+        <form id="case-form" hidden>
+          <label for="title">Casustitel <span>Verplicht</span></label>
+          <input id="title" name="title" type="text" maxlength="200" required autocomplete="off" placeholder="Een herkenbare titel voor deze klantvraag" aria-describedby="title-hint">
+          <p class="hint" id="title-hint">Maximaal 200 tekens.</p>
+          <label for="description">Casusomschrijving <span>Verplicht</span></label>
+          <textarea id="description" name="description" rows="9" maxlength="50000" required placeholder="Wat is de vraag? Beschrijf de context, de gewenste uitkomst en wat er al bekend is." aria-describedby="description-hint"></textarea>
+          <p class="hint" id="description-hint">Je volledige omschrijving wordt ongewijzigd meegestuurd. Maximaal 50.000 tekens.</p>
+          <div class="submit-row"><button id="submit" type="submit">Start casus</button><span>Je ontvangt hier een bevestiging<br>zodra de casus is gestart.</span></div>
+        </form>
+        <section id="result" class="result" tabindex="-1" role="status" aria-live="polite" hidden>
+          <p class="eyebrow" id="result-label">Ontvangst</p><h2 id="result-title"></h2><p id="result-message"></p><p id="reference-row"><span id="reference-label">Referentie</span><strong id="reference"></strong></p><button id="new-case" type="button" hidden>Nieuwe casus voorbereiden</button>
+        </section>
+        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+    </section>
+  </main>
+  <footer><span>VARIANA</span><span>Onderzoek. Ontwikkeling. Besluitvorming.</span></footer>
+  <noscript><p>Schakel JavaScript in om je aanmelding te controleren en een casus in te dienen.</p></noscript>
+</body>
+</html>
