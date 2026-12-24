@@ -79,7 +79,7 @@ def sidebar(data, active_category=None, active_article=None):
             links += f'<a href="{esc(article["file"], quote=True)}"' + (' aria-current="page"' if active_article == article['id'] else '') + f'>{esc(article["label"])}</a>'
         count = str(len(items)) if items else '—'
         groups.append('<details class="knowledge-category"' + (' open' if active_category == category['id'] else '') + f'><summary><span>{esc(category["label"])}</span><small aria-label="Gepubliceerde artikelen">{count}</small></summary><div>{links}</div></details>')
-    return '<aside class="knowledge-sidebar"><details class="knowledge-navigation" open><summary>Onderwerpen</summary><nav aria-label="Kennisbankonderwerpen"><a class="knowledge-all" href="kennisbank.html">Alle onderwerpen</a>' + route_sidebar(data) + ''.join(groups) + '</nav></details></aside>'
+    return '<aside class="knowledge-sidebar"><details class="knowledge-navigation" open><summary>Onderwerpen</summary><script>if(window.matchMedia("(max-width: 800px)").matches)document.currentScript.parentElement.open=false;</script><nav aria-label="Kennisbankonderwerpen"><a class="knowledge-all" href="kennisbank.html">Alle onderwerpen</a>' + route_sidebar(data) + ''.join(groups) + '</nav></details></aside>'
 
 
 def breadcrumb(items):
