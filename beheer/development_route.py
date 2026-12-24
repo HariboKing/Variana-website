@@ -57,9 +57,10 @@ def load_route(data):
         raise ValueError('The analysis package must reference five market research steps')
 
 
-def link(path, label, css=''):
+def link(path, label, css='', accessible_label=None):
     class_attr = f' class="{css}"' if css else ''
-    return f'<a{class_attr} href="{escape(path, quote=True)}">{escape(label)}</a>'
+    name_attr = f' aria-label="{escape(accessible_label, quote=True)}"' if accessible_label else ''
+    return f'<a{class_attr}{name_attr} href="{escape(path, quote=True)}">{escape(label)}</a>'
 
 
 def article_lookup(data):
@@ -68,6 +69,11 @@ def article_lookup(data):
 
 def phase_href(data, phase):
     return data['services'][phase['service']]['file'] + '#fase-' + phase['id']
+
+
+def phase_navigation_link(data, phase):
+    return link(phase_href(data, phase), phase['label'],
+                accessible_label=phase['label'] + ' · Fase')
 
 
 def advice_href(data):
@@ -112,7 +118,7 @@ def route_index(data):
             target += '#' + ADVICE
         entries.append(f'<a class="knowledge-topic-card" href="{target}"><h3>{escape(entry["label"])}</h3>'
                        f'<p>{escape(entry["description"])}</p></a>')
-    phases = ''.join(f'<li>{link(phase_href(data, phase), phase["label"])}<p>{escape(phase["goal"])}</p></li>'
+    phases = ''.join(f'<li>{phase_navigation_link(data, phase)}<p>{escape(phase["goal"])}</p></li>'
                      for phase in route['phases'])
     return ('<section class="development-route" aria-labelledby="knowledge-route-title">'
             '<h2 id="knowledge-route-title">Kies waar je wilt beginnen</h2>'
@@ -126,7 +132,7 @@ def plan_phase_overview(data, article_id):
     items = []
     for phase in phases:
         current = any(step['article'] == article_id for step in phase['steps'])
-        phase_link = link(phase_href(data, phase), phase['label'])
+        phase_link = phase_navigation_link(data, phase)
         if current:
             phase_link = f'<strong aria-current="step">{phase_link}</strong>'
         items.append(f'<li>{phase_link}</li>')
@@ -136,7 +142,7 @@ def plan_phase_overview(data, article_id):
 
 
 def route_sidebar(data):
-    phases = (link(phase_href(data, phase), phase["label"]) for phase in data["developmentRoute"]["phases"])
+    phases = (phase_navigation_link(data, phase) for phase in data["developmentRoute"]["phases"])
     return ('<details class="knowledge-category"><summary>Ontwikkelroute</summary><div>'
             + ''.join(phases) + link(advice_href(data), 'Advies bij een beslissing') + '</div></details>')
 
@@ -155,7 +161,7 @@ def phase_panel(data, phase, number, expanded=False, show_service_link=False):
     following = phases[number] if number < len(phases) else None
     onward = ''
     if following and (phase['service'] != following['service']):
-        onward = '<p><strong>Volgende fase</strong> ' + link(phase_href(data, following), following['label']) + '</p>'
+        onward = '<p><strong>Volgende fase</strong> ' + phase_navigation_link(data, following) + '</p>'
 
     articles = article_lookup(data)
     sequence = [step for group in data['developmentRoute']['phases'] for step in group['steps']]
@@ -190,7 +196,7 @@ def service_route(data, service):
     phases = route['phases']
     articles = article_lookup(data)
     if service == 'bedrijfsplan':
-        shortcuts = ''.join('<li>' + link('#fase-' + phase['id'], phase['label']) + '</li>' for phase in phases)
+        shortcuts = ''.join('<li>' + link('#fase-' + phase['id'], phase['label'], accessible_label=phase['label'] + ' · Fase · Overzicht') + '</li>' for phase in phases)
         panels = ''.join(phase_panel(data, phase, number, expanded=number == 1,
                                      show_service_link=phase['service'] != service)
                          for number, phase in enumerate(phases, 1))
@@ -205,7 +211,7 @@ def service_route(data, service):
     if service == 'analyse':
         index, market = next((i, phase) for i, phase in enumerate(phases) if phase['id'] == 'markt')
         panel = phase_panel(data, market, index + 1, expanded=True)
-        links = [link(phase_href(data, item), item['label']) for item in (phases[0], phases[index - 1], phases[index + 1], phases[index + 2])]
+        links = [phase_navigation_link(data, item) for item in (phases[0], phases[index - 1], phases[index + 1], phases[index + 2])]
         return ('<section class="section container development-route"><h2>Van onderzoeksopzet naar marktbeeld</h2>'
                 '<p>Gebruik het productconcept en de voorlopige haalbaarheid als startpunt. Onderzoek eerst de omgeving, '
                 'betrokken partijen en alternatieven. Gebruik die bevindingen om doelgroep, markt en potentieel in kaart te brengen. '
@@ -235,7 +241,7 @@ def article_route(data, article):
         support = [item for item in phase['support'] if item['article'] == article['id'] and item['step'] in positions]
         if not (steps or support):
             continue
-        phase_label = link(phase_href(data, phase), phase['label'])
+        phase_label = phase_navigation_link(data, phase)
         for step in steps:
             index = positions[step['id']]
             previous = step_link(data, articles, sequence[index - 1][1]) if index else ''
