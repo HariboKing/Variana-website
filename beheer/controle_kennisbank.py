@@ -1,6 +1,8 @@
 """Publication and structure checks: no invented or empty article pages."""
 from copy import deepcopy
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 import json
 import unittest
 import xml.etree.ElementTree as ET
@@ -15,7 +17,53 @@ PAGES = configure_pages(DATA,SOURCES)
 ROUTES = page_url_map(PAGES)
 
 
+class LinkNames(HTMLParser):
+    """Collect static link names, including links inside collapsed menus."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.anchor = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'a' and attrs.get('href'):
+            self.anchor = (attrs, [])
+        elif tag == 'img' and self.anchor:
+            self.anchor[1].append(attrs.get('alt', ''))
+
+    def handle_data(self, data):
+        if self.anchor:
+            self.anchor[1].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.anchor:
+            attrs, text = self.anchor
+            if not attrs.get('aria-labelledby'):
+                name = attrs.get('aria-label') or ' '.join(text)
+                name = ' '.join(name.split()).casefold()
+                if name:
+                    self.links.append((name, attrs['href']))
+            self.anchor = None
+
+
 class KnowledgeArchitecture(unittest.TestCase):
+    def test_distinct_link_destinations_have_distinguishable_names(self):
+        services = {service['file'] for service in DATA['services'].values()}
+        for file, page in PAGES.items():
+            if not page.get('knowledge') and file not in services:
+                continue
+            with self.subTest(page=file):
+                route = ROUTES[file]
+                origin = 'https://variana.nl' + route
+                parser = LinkNames()
+                parser.feed((SITE/route.strip('/')/'index.html').read_text(encoding='utf-8'))
+                destinations = {}
+                for name, href in parser.links:
+                    destinations.setdefault(name, set()).add(urljoin(origin, href))
+                ambiguous = {name: sorted(targets) for name, targets in destinations.items() if len(targets) > 1}
+                self.assertFalse(ambiguous, f'Ambiguous accessible link names: {ambiguous}')
+
+
     def test_all_eight_categories_and_existing_articles_are_reachable(self):
         self.assertEqual(len(DATA['categories']),8)
         root=(SITE/'kennisbank/index.html').read_text(encoding='utf-8')

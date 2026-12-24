@@ -74,7 +74,7 @@ def sidebar(data, active_category=None, active_article=None):
     groups = []
     for category in data['categories']:
         items = published(data, category['id'])
-        links = f'<a href="{category_file(category)}"' + (' aria-current="page"' if active_category == category['id'] and not active_article else '') + '>Bekijk dit onderwerp</a>'
+        links = f'<a aria-label="Bekijk dit onderwerp · {esc(category["label"], quote=True)}" href="{category_file(category)}"' + (' aria-current="page"' if active_category == category['id'] and not active_article else '') + '>Bekijk dit onderwerp</a>'
         for article in items:
             links += f'<a href="{esc(article["file"], quote=True)}"' + (' aria-current="page"' if active_article == article['id'] else '') + f'>{esc(article["label"])}</a>'
         count = str(len(items)) if items else '—'
@@ -99,7 +99,7 @@ def article_cards(data, items, searchable=False):
         search_attr = ' data-knowledge-article' if searchable else ''
         roles = ' · '.join(f'<span>{esc(role)}</span>' for role in role_labels(data, item['id']))
         function = f'<p class="knowledge-article-function">{roles}</p>' if roles else ''
-        cards.append(f'<article class="knowledge-article-card"{search_attr}><p class="knowledge-category-label">{esc(category["label"])}</p><h3><a href="{esc(item["file"], quote=True)}">{esc(item["label"])}</a></h3>{function}<p>{esc(item["summary"])}</p><a class="text-link" href="{esc(item["file"], quote=True)}">Lees het artikel</a></article>')
+        cards.append(f'<article class="knowledge-article-card"{search_attr}><p class="knowledge-category-label">{esc(category["label"])}</p><h3><a href="{esc(item["file"], quote=True)}">{esc(item["label"])}</a></h3>{function}<p>{esc(item["summary"])}</p><a class="text-link" aria-label="Lees het artikel · {esc(item["label"], quote=True)}" href="{esc(item["file"], quote=True)}">Lees het artikel</a></article>')
     return '<div class="knowledge-articles">' + ''.join(cards) + '</div>'
 
 
