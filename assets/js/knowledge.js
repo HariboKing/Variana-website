@@ -8,8 +8,7 @@
     address.searchParams.delete('kb_migration');
     history.replaceState(history.state, '', address.href);
   }
-  const navigation = document.querySelector('.knowledge-navigation');
-  if (navigation && window.matchMedia('(max-width: 800px)').matches) navigation.open = false;
+  // Initial sidebar state is set synchronously by the generated markup.
   document.querySelectorAll('[data-copy-prompt]').forEach(prompt => {
     const button = document.createElement('button');
     const status = document.createElement('span');
