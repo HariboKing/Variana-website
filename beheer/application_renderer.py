@@ -135,10 +135,10 @@ def _choices(group, items, label_key='label', descriptions=False):
 
 def _group(name, title, choices, hidden=True):
     return (
-        f'<section class="matcher-choice-group" data-matcher-group="{name}" role="radiogroup" '
+        f'<div class="matcher-choice-group" data-matcher-group="{name}" role="radiogroup" '
         f'aria-labelledby="matcher-{name}-title"{" hidden" if hidden else ""}>'
         f'<h4 id="matcher-{name}-title">{esc(title)}</h4>'
-        f'<div class="matcher-choice-list matcher-choice-list-{name}">{choices}</div></section>'
+        f'<div class="matcher-choice-list matcher-choice-list-{name}">{choices}</div></div>'
     )
 
 
