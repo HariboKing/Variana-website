@@ -15,8 +15,8 @@
     "body_file": "paginas/hoe-het-werkt.html"
   },
   "analyse.html": {
-    "title": "Marktanalyse laten maken | Analysepakket | Variana",
-    "description": "Een pakket met SWOT-, concurrentie-, stakeholder-, omgevings- en algehele marktanalyse. Ontdek wat je aanlevert en ontvangt.",
+    "title": "Marktonderzoek laten doen met AI | Variana",
+    "description": "Laat je markt onderzoeken met vijf samenhangende analyses: markt, concurrenten, stakeholders, omgeving en SWOT. Bekijk de aanpak, prijs en aanvraag.",
     "body_file": "paginas/analyse.html"
   },
   "adviesrapport.html": {
@@ -151,62 +151,62 @@
     "url": "/kennisbank/bedrijfsplannen-en-ai/ondernemingsplan-beoordelen/"
   },
   "kennis-marktonderzoek-doen.html": {
-    "title": "Marktonderzoek doen: stappenplan en voorbeeld | Variana",
-    "description": "Leer marktonderzoek doen in zeven stappen. Met onderzoeksmethoden, vijf samenhangende analyses, een fictieve praktijkcasus en een invulstructuur.",
+    "title": "Marktonderzoek doen: 7 stappen, voorbeeld en format | Variana",
+    "description": "Leer hoe je marktonderzoek uitvoert in zeven stappen. Met B2B-voorbeeld, onderzoeksvragen, desk- en fieldresearch en een praktisch invulformat.",
     "body_file": "paginas/kennis-marktonderzoek-doen.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-doen/"
   },
   "kennis-marktanalyse.html": {
-    "title": "Marktanalyse maken: marktgrootte en voorbeeld | Variana",
-    "description": "Maak een marktanalyse in zes stappen. Bereken TAM, SAM en SOM, onderzoek marktstructuur en trends en toets commerciële haalbaarheid met een voorbeeld.",
+    "title": "Marktanalyse maken: stappenplan, model en voorbeeld | Variana",
+    "description": "Maak een marktanalyse in zes stappen. Onderzoek marktstructuur, trends en kansen met een B2B-voorbeeld, invulmodel en koppeling naar marktpotentieel.",
     "body_file": "paginas/kennis-marktanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktanalyse/"
   },
   "kennis-marktonderzoek-met-ai.html": {
-    "title": "Marktonderzoek met AI: prompts en praktijkvalidatie | Variana",
-    "description": "Leer marktonderzoek met AI uitvoeren, bronnen controleren en aannames in de praktijk valideren. Met zes voorbeeldprompts en een controleprotocol.",
+    "title": "Marktonderzoek met AI: marktanalyse en prompts | Variana",
+    "description": "Leer een marktanalyse met AI voorbereiden, SWOT en PESTEL toepassen met voorbeeldprompts en bronnen, aannames en resultaten zelf controleren.",
     "body_file": "paginas/kennis-marktonderzoek-met-ai.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktonderzoek-met-ai/"
   },
   "kennis-concurrentieanalyse.html": {
-    "title": "Concurrentieanalyse maken: stappenplan, matrix en voorbeeld | Variana",
-    "description": "Leer een concurrentieanalyse maken in zes stappen. Met directe concurrenten, substituten, een praktijkvoorbeeld, concurrentiematrix en invulstructuur.",
+    "title": "Concurrentieanalyse maken: voorbeeld, matrix en template | Variana",
+    "description": "Maak een concurrentieanalyse in zes stappen. Vergelijk concurrenten en substituten met een voorbeeld, concurrentiematrix en herbruikbaar template.",
     "body_file": "paginas/kennis-concurrentieanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/concurrentieanalyse/"
   },
   "kennis-omgevingsanalyse.html": {
-    "title": "Omgevingsanalyse maken: DESTEP+, stappenplan en voorbeeld | Variana",
-    "description": "Maak een omgevingsanalyse in zes stappen met DESTEP+, broncontrole, praktijkvoorbeelden, financiële scenario’s en een invulstructuur.",
+    "title": "Omgevingsanalyse maken: stappenplan, modellen en voorbeeld | Variana",
+    "description": "Maak een omgevingsanalyse met DESTEP+, macro- en mesofactoren, een bedrijfsvoorbeeld, broncontrole en een invulmodel voor externe ontwikkelingen.",
     "body_file": "paginas/kennis-omgevingsanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/omgevingsanalyse/"
   },
   "kennis-swot-analyse.html": {
-    "title": "SWOT-analyse maken: stappenplan, voorbeeld en confrontatiematrix | Variana",
-    "description": "Maak een SWOT-analyse in zes stappen. Met een uitgewerkt SWOT-voorbeeld, confrontatiematrix, financiële scenario’s en een invulstructuur.",
+    "title": "SWOT-analyse maken: voorbeeld, matrix en template | Variana",
+    "description": "Wat is een SWOT-analyse? Maak een sterkte-zwakteanalyse met zes stappen, een uitgewerkt bedrijfsvoorbeeld, SWOT-matrix en praktisch invulformat.",
     "body_file": "paginas/kennis-swot-analyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/swot-analyse/"
   },
   "kennis-stakeholderanalyse.html": {
-    "title": "Stakeholderanalyse maken: stappenplan, matrix en voorbeeld | Variana",
-    "description": "Maak een stakeholderanalyse in zes stappen. Breng belangen, invloed en afhankelijkheden in kaart met een uitgewerkt voorbeeld, matrices en registers.",
+    "title": "Stakeholderanalyse maken: matrix, voorbeeld en template | Variana",
+    "description": "Maak een stakeholderanalyse met stakeholder mapping, macht-belangmatrix, relaties, uitgewerkt voorbeeld en herbruikbaar invulformat.",
     "body_file": "paginas/kennis-stakeholderanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/stakeholderanalyse/"
   },
   "kennis-destep-en-pestel-analyse.html": {
-    "title": "DESTEP- en PESTEL-analyse: zes factoren en voorbeeld | Variana",
-    "description": "Leer een DESTEP- of PESTEL-analyse maken. Met de zes factoren, een vergelijking van beide modellen, een praktijkvoorbeeld, scenario’s en invulstructuur.",
+    "title": "DESTEP- en PESTEL-analyse maken: model en voorbeeld | Variana",
+    "description": "Maak een DESTEP- of PESTEL-analyse. Bekijk de zes factoren, het verschil tussen de modellen, uitgewerkte voorbeelden en een praktisch invulformat.",
     "body_file": "paginas/kennis-destep-en-pestel-analyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/destep-en-pestel-analyse/"
   },
   "kennis-doelgroepanalyse.html": {
-    "title": "Doelgroepanalyse maken: stappenplan, matrix en voorbeeld | Variana",
-    "description": "Maak een doelgroepanalyse in zes stappen. Met probleem- en oplossingsdoelgroepen, marktsegmentatie, klantonderzoek, een matrix en invulstructuur.",
+    "title": "Doelgroepanalyse maken: doelgroep bepalen en voorbeeld | Variana",
+    "description": "Bepaal en onderzoek je doelgroep in zes stappen. Met probleem- en oplossingsdoelgroepen, B2B-voorbeeld, doelgroepmatrix en invulformat.",
     "body_file": "paginas/kennis-doelgroepanalyse.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/doelgroepanalyse/"
   },
   "kennis-kosten-marktonderzoek.html": {
-    "title": "Wat kost marktonderzoek? Prijzen en kostenvoorbeeld | Variana",
-    "description": "Vergelijk de kosten van marktonderzoek, deskresearch, veldwerk en het Variana-analysepakket. Met prijsvoorbeelden, een berekening en offertechecklist.",
+    "title": "Wat kost marktonderzoek? Kosten en prijzen | Variana",
+    "description": "Vergelijk kosten van marktonderzoek, marktanalyse en klantonderzoek. Bekijk prijsfactoren, het Variana-pakket, een rekenvoorbeeld en offertechecklist.",
     "body_file": "paginas/kennis-kosten-marktonderzoek.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/kosten-marktonderzoek/"
   },
@@ -307,8 +307,8 @@
     "url": "/kennisbank/marktonderzoek-en-analyses/interne-analyse/"
   },
   "kennis-klantonderzoek.html": {
-    "title": "Klantonderzoek doen: stappenplan, enquête en voorbeeld | Variana",
-    "description": "Doe klantonderzoek in zes stappen. Bereken je steekproef, ontwerp interviews en enquêtes, voorkom bias en toets hypothesen met voorbeelden en invulformats.",
+    "title": "Klantonderzoek doen: interview, enquête en voorbeeld | Variana",
+    "description": "Onderzoek klantbehoeften met interviews en enquêtes. Gebruik het stappenplan, voorbeeldvragen, steekproefberekening en invulformats voor je conclusies.",
     "body_file": "paginas/kennis-klantonderzoek.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/klantonderzoek/"
   },
@@ -349,14 +349,14 @@
     "url": "/kennisbank/concept-en-productontwikkeling/product-market-fit/"
   },
   "kennis-vijfkrachtenmodel-porter.html": {
-    "title": "Vijfkrachtenmodel van Porter toepassen op jouw markt | Variana",
-    "description": "Wat is het vijfkrachtenmodel van Porter? Onderzoek de concurrentiekrachten, beoordeel marktaantrekkelijkheid en vul de matrix in met een uitgewerkt voorbeeld.",
+    "title": "Vijfkrachtenmodel van Porter: 5 krachten en voorbeeld | Variana",
+    "description": "Pas de vijf krachten van Porter toe op je bedrijfstak. Met uitleg van iedere kracht, een uitgewerkt voorbeeld, stappenplan en invulmatrix.",
     "body_file": "paginas/kennis-vijfkrachtenmodel-porter.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/vijfkrachtenmodel-porter/"
   },
   "kennis-marktpotentieel.html": {
-    "title": "Marktpotentieel berekenen met TAM, SAM en SOM | Variana",
-    "description": "Bereken je marktpotentieel met TAM, SAM en SOM. Gebruik top-down en bottom-up berekeningen, een praktijkvoorbeeld en een invulbaar rekenformat.",
+    "title": "Marktpotentieel en marktomvang berekenen: TAM, SAM, SOM | Variana",
+    "description": "Bereken marktpotentieel en marktomvang met TAM, SAM en SOM. Gebruik top-down en bottom-up formules, een voorbeeld, scenario’s en rekenformat.",
     "body_file": "paginas/kennis-marktpotentieel.html",
     "url": "/kennisbank/marktonderzoek-en-analyses/marktpotentieel/"
   },
