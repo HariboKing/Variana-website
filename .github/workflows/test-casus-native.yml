@@ -1,0 +1,22 @@
+name: Test native customer portal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'apps/casus-native/**'
+      - 'apps/casus-google/**'
+      - '.github/workflows/test-casus-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Build native customer portal
+        run: node apps/casus-native/build-native.mjs
+      - name: Test customer bridge and existing order and voucher routes
+        run: node --test apps/casus-native/bridge.test.mjs apps/casus-google/test.mjs apps/casus-google/orders.test.mjs

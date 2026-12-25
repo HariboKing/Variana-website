@@ -1,0 +1,20 @@
+name = "variana-casus"
+main = "worker.mjs"
+compatibility_date = "2026-12-25"
+workers_dev = false
+preview_urls = false
+
+[build]
+command = "node build-native.mjs"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.txt"]
+fallthrough = true
+
+[vars]
+PORTAL_ENABLED = "false"
+
+# Deliberately no production route. Add variana.nl/casus/* and variana.nl/casus
+# only after the backend, secrets and customer tests have been verified.
+# APPS_SCRIPT_URL and CASUS_BRIDGE_SECRET are server-only Worker secrets.
