@@ -120,7 +120,79 @@ class PortalCore_ {
 
 const OWNER_GOOGLE_='randykok@outlook.com';
 const AGENT_ID_='agent_015htfm3CssfGBoqBjmYtA5J';
-function doGet(e){if(e&&e.parameter&&e.parameter.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(e.parameter.probe).slice(0,80),googleOwner:owner_()})).setMimeType(ContentService.MimeType.JSON);const en=!!(e&&e.parameter&&e.parameter.lang==='en'),page=HtmlService.createHtmlOutputFromFile('Page');if(en)page.setContent(page.getContent().replace('<html lang="nl">','<html lang="en" data-initial-language="en">'));return page.setTitle(en?'Variana · Case portal':'Variana · Casusomgeving').setFaviconUrl('https://variana.nl/assets/images/variana-mark.png').addMetaTag('viewport','width=device-width, initial-scale=1');}
+// VARIANA IFRAME PATCH START
+function doGet(e){
+  const p=e&&e.parameter||{};
+  if(p.probe)return ContentService.createTextOutput(JSON.stringify({application:'variana-casusportaal',probe:String(p.probe).slice(0,80),googleOwner:owner_()})).setMimeType(ContentService.MimeType.JSON);
+  const en=p.lang==='en',page=HtmlService.createHtmlOutputFromFile('Page');
+  if(en)page.setContent(page.getContent().replace('<html lang="nl">','<html lang="en" data-initial-language="en">'));
+  // Preserve Google's ordinary framing protection unless the explicit embedded
+  // presentation is requested. No change to RPC, settings, orders or triggers.
+  if(p.embed==='variana-v1'&&/^[a-f0-9]{32}$/.test(p.frame_nonce||'')){
+    const embedded=varianaIframeHtml_(page.getContent(),p.frame_nonce);
+    if(!embedded)return HtmlService.createHtmlOutput('<!doctype html><html lang="nl"><head><title>Casusomgeving</title></head><body><main><p>Insluiting is niet beschikbaar. Open de casusomgeving rechtstreeks.</p></main></body></html>').setTitle('Variana');
+    page.setContent(embedded).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  }
+  return page.setTitle(en?'Variana · Case portal':'Variana · Casusomgeving').setFaviconUrl('https://variana.nl/assets/images/variana-mark.png').addMetaTag('viewport','width=device-width, initial-scale=1');
+}
+
+function varianaIframeHtml_(content,nonce){
+  if(!/^[a-f0-9]{32}$/.test(nonce||'')||!content.includes('</head>')||!content.includes('<body>'))return null;
+  const scripts=Array.from(content.matchAll(/<script>([\s\S]*?)<\/script>/g));
+  if(scripts.length!==1||!scripts[0][1].includes('google.script.url.getLocation')||
+     !scripts[0][1].includes('google.script.history.replace'))return null;
+  const original=scripts[0][1];
+  // The actual application runs only after a verified message from the real
+  // top-level variana.nl window. The body is hidden/inert until that point.
+  const js=original.replace(/google\.script\.url\.getLocation/g,'frameLocation.getLocation')
+    .replace(/google\.script\.history\.replace/g,'frameLocation.replace');
+  const wrapped='('+varianaIframeGate_.toString()+')('+JSON.stringify(nonce)+',function(frameLocation){\n'+js+'\n});';
+  return content.replace(/<html\b/, '<html data-variana-iframe-pending')
+    .replace('</head>','<style>html[data-variana-iframe-pending] body{display:none!important}</style></head>')
+    .replace('<body>','<body inert>')
+    .replace(scripts[0][0],()=>'<script>'+wrapped+'</script>');
+}
+
+function varianaIframeGate_(nonce,start){
+  'use strict';
+  const origin='https://variana.nl',host=window.top;
+  if(host===window)return;
+  function cleanState(value){
+    const params=new URLSearchParams(value&&typeof value.hash==='string'?value.hash:'');
+    const order=params.get('order'),token=params.get('token');
+    return {lang:value&&value.lang==='en'?'en':'nl',
+      hash:/^ord_[a-f0-9]{32}$/.test(order||'')&&/^[a-f0-9]{64}$/.test(token||'')
+        ?new URLSearchParams({order,token}).toString():''};
+  }
+  let state={lang:'nl',hash:''},approved=false;
+  const frameLocation={
+    getLocation(callback){callback({parameter:state.lang==='en'?{lang:'en'}:{},hash:state.hash});},
+    replace(_data,params,hash){
+      if(!approved)return;
+      state=cleanState({lang:params&&params.lang,hash});
+      host.postMessage({type:'variana-iframe-state',nonce,state},origin);
+    }
+  };
+  function authorize(event){
+    const data=event.data;
+    if(approved||event.origin!==origin||event.source!==host||!data||
+       data.type!=='variana-iframe-permit'||data.nonce!==nonce)return;
+    approved=true;state=cleanState(data.state);
+    window.removeEventListener('message',authorize);
+    try{
+      start(frameLocation);
+      document.documentElement.removeAttribute('data-variana-iframe-pending');
+      document.body.removeAttribute('inert');
+      host.postMessage({type:'variana-iframe-ready',nonce},origin);
+    }catch(_){
+      // Stay hidden if the original application cannot initialize.
+      host.postMessage({type:'variana-iframe-error',nonce},origin);
+    }
+  }
+  window.addEventListener('message',authorize);
+  host.postMessage({type:'variana-iframe-hello',nonce},origin);
+}
+// VARIANA IFRAME PATCH END
 function props_(){return PropertiesService.getScriptProperties();}
 function random_(){return (Utilities.getUuid()+Utilities.getUuid()).replace(/-/g,'');}
 function id_(prefix){return prefix+'_'+Utilities.getUuid().replace(/-/g,'');}
