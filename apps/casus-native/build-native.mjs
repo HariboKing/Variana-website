@@ -52,7 +52,7 @@ const portalLocation={
 `;
 page=page.replaceAll('google.script.url.getLocation','portalLocation.getLocation')
   .replaceAll('google.script.history.replace','portalLocation.replace');
-replaceOne('const portalLanguage=()=>',nativeLocation+'const portalLanguage=()=>');
+replaceOne("const portalLanguage=()=>window.VARIANA_I18N?.language||document.documentElement.dataset.initialLanguage||'nl';",nativeLocation+"const portalLanguage=()=>window.VARIANA_I18N?.language||(new URLSearchParams(location.search).get('lang')==='en'?'en':'nl');");
 if(page.includes('google.script.'))throw new Error('Unconverted Google UI dependency');
 const scripts=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if(scripts.length!==1)throw new Error('Unexpected inline script count');
