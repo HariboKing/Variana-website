@@ -1,0 +1,20 @@
+name: Test iframe portal (no deployment)
+on:
+  pull_request:
+    paths:
+      - 'apps/casus-google/**'
+      - 'casus/**'
+      - '.github/workflows/test-casus-iframe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Test iframe presentation and existing order and voucher routes
+        run: node --test apps/casus-google/iframe.test.mjs apps/casus-google/test.mjs apps/casus-google/orders.test.mjs
