@@ -1,11 +1,144 @@
 <!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Variana · Casusomgeving</title><script>
-const target=new URL('https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec');
-const language=new URLSearchParams(location.search).get('lang');
-if(language==='en')target.searchParams.set('lang','en');
-// Copy only the expected status parameters, and keep the secret out of query strings/referrers.
-const fragment=new URLSearchParams(location.hash.slice(1));
-const order=fragment.get('order'),token=fragment.get('token');
-if(/^ord_[a-f0-9]{32}$/.test(order||'')&&/^[a-f0-9]{64}$/.test(token||''))target.hash=new URLSearchParams({order,token}).toString();
-location.replace(target.href);
-</script></head><body><noscript><p><a href="https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec">Open de casusomgeving</a>. Voor het aanvraagformulier is JavaScript nodig.</p></noscript></body></html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Variana · Casusomgeving</title>
+<link rel="icon" href="/assets/images/variana-mark.png" type="image/png">
+<style>
+:root { color-scheme:dark; background:#081322;color:#f2f6fa;font:16px/1.5 system-ui,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { min-height:100vh;min-height:100dvh;display:flex;flex-direction:column; }
+#frame-status { max-width:42rem;margin:auto;padding:28px; }
+a { color:#7bcdd3;text-decoration:underline;text-underline-offset:.18em; }
+a:focus-visible { outline:3px solid #7bcdd3;outline-offset:3px; }
+#frame-fallback { padding:7px 16px;text-align:right;font-size:12px;background:#081322; }
+#portal-frame { flex:1;width:100%;border:0;min-height:0; }
+[hidden] { display:none!important; }
+main[data-ready] { height:100vh;height:100dvh; }
+</style>
+</head>
+<body>
+<main id="portal">
+<section id="frame-status" role="status" aria-live="polite">
+<h1>Variana · Casusomgeving</h1>
+<p id="frame-message">De casusomgeving wordt geopend.</p>
+<p><a id="open-direct" href="https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec" rel="noreferrer">Open de casusomgeving rechtstreeks</a>.</p>
+</section>
+<div id="frame-fallback" hidden><a id="open-direct-ready" href="https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec" rel="noreferrer">Eerder begonnen via Google? Open rechtstreeks.</a></div>
+<iframe id="portal-frame" title="Variana casusomgeving" referrerpolicy="no-referrer" allow="clipboard-write *" hidden inert></iframe>
+<noscript><p>Voor het aanvraagformulier is JavaScript nodig. Gebruik de rechtstreekse link hierboven.</p></noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+// Activate only after the Apps Script deployment and browser acceptance test.
+const EMBED_BY_DEFAULT=false;
+const endpoint='https://script.google.com/macros/s/AKfycby_B5t4GbOEywmI3WuxYAeD4h6KTdUQxLnMtrefWLZ6ZKjF8HC2ZlH0jRP2fF7pVLi4/exec';
+const query=new URLSearchParams(location.search);
+function cleanState(value){
+  const params=new URLSearchParams(value&&typeof value.hash==='string'?value.hash:'');
+  const order=params.get('order'),token=params.get('token');
+  return {lang:value&&value.lang==='en'?'en':'nl',
+    hash:/^ord_[a-f0-9]{32}$/.test(order||'')&&/^[a-f0-9]{64}$/.test(token||'')
+      ?new URLSearchParams({order,token}).toString():''};
+}
+let state=cleanState({lang:query.get('lang'),hash:location.hash.slice(1)});
+function directUrl(){
+  const target=new URL(endpoint);
+  if(state.lang==='en')target.searchParams.set('lang','en');
+  if(state.hash)target.hash=state.hash;
+  return target.href;
+}
+const preview=query.get('iframe')==='1';
+if(query.get('iframe')==='0'||(!EMBED_BY_DEFAULT&&!preview)){
+  location.replace(directUrl());
+  return;
+}
+const portal=document.getElementById('portal'),frame=document.getElementById('portal-frame');
+const status=document.getElementById('frame-status'),note=document.getElementById('frame-message');
+const fallback=document.getElementById('frame-fallback');
+const links=[document.getElementById('open-direct'),document.getElementById('open-direct-ready')];
+function updateLinks(){for(const link of links)link.href=directUrl();}
+function translate(){
+  const en=state.lang==='en';document.documentElement.lang=en?'en':'nl';
+  if(en){
+    note.textContent='Opening the case portal.';
+    links[0].textContent='Open the case portal directly';
+    links[1].textContent='Previously started on Google? Open directly.';
+    frame.title='Variana case portal';
+  }
+}
+updateLinks();translate();
+// A nested copy of the Variana wrapper must never authorize the Google app.
+if(window.top!==window){
+  note.textContent='Open de casusomgeving rechtstreeks in een eigen venster.';
+  for(const link of links)link.target='_blank';
+  return;
+}
+if(!window.crypto||!crypto.getRandomValues){
+  location.replace(directUrl());return;
+}
+const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+let peer=null,peerOrigin='',ready=false,finished=false;
+function googleOrigin(origin){
+  try{
+    const u=new URL(origin);
+    return u.protocol==='https:'&&!u.port&&!u.username&&!u.password&&
+      (u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||
+        /^[a-z0-9-]+(?:-script|\x2escript)\.googleusercontent\.com$/.test(u.hostname));
+  }catch(_){return false;}
+}
+function inPortal(source){
+  try{
+    let w=source;
+    for(let i=0;w&&i<8;i++){
+      if(w===frame.contentWindow)return true;
+      if(w===window||w===w.parent)return false;
+      w=w.parent;
+    }
+  }catch(_){}
+  return false;
+}
+function fail(){
+  if(ready||finished)return;
+  finished=true;frame.removeAttribute('src');frame.hidden=true;
+  note.textContent=state.lang==='en'?'Embedding could not be verified. Open the existing portal directly.':'Insluiting kon niet worden bevestigd. Open de bestaande casusomgeving rechtstreeks.';
+  if(!preview)location.replace(directUrl());
+}
+const timer=setTimeout(fail,10000);
+window.addEventListener('message',event=>{
+  const data=event.data;
+  if(finished||!data||data.nonce!==nonce||!googleOrigin(event.origin)||!inPortal(event.source))return;
+  if(data.type==='variana-iframe-hello'&&!peer){
+    peer=event.source;peerOrigin=event.origin;
+    peer.postMessage({type:'variana-iframe-permit',nonce,state},peerOrigin);
+    return;
+  }
+  if(event.source!==peer||event.origin!==peerOrigin)return;
+  if(data.type==='variana-iframe-error'){clearTimeout(timer);fail();return;}
+  if(data.type==='variana-iframe-ready'&&!ready){
+    ready=true;clearTimeout(timer);frame.hidden=false;frame.removeAttribute('inert');
+    status.hidden=true;fallback.hidden=false;portal.setAttribute('data-ready','');
+  }else if(data.type==='variana-iframe-state'){
+    state=cleanState(data.state);
+    const target=new URL(location.href);
+    if(state.lang==='en')target.searchParams.set('lang','en');else target.searchParams.delete('lang');
+    target.hash=state.hash;
+    history.replaceState({},'',target.pathname+target.search+target.hash);
+    updateLinks();translate();
+  }
+});
+const embedded=new URL(endpoint);
+embedded.searchParams.set('embed','variana-v1');
+embedded.searchParams.set('frame_nonce',nonce);
+if(state.lang==='en')embedded.searchParams.set('lang','en');
+// Send the status token only after the verified iframe handshake, never in the query.
+frame.src=embedded.href;
+})();
+</script>
+</body>
+</html>

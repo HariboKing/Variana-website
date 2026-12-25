@@ -29,6 +29,7 @@ jobs:
           python beheer/controle_seo.py
           python beheer/controle_live.py --local
           node beheer/controle_urls.cjs
+          node --test apps/casus-google/iframe.test.mjs apps/casus-google/test.mjs apps/casus-google/orders.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload built website
