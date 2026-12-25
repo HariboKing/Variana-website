@@ -53,14 +53,14 @@ def document_errors(source, expected_path, status):
             errors.append("custom Variana 404 not served")
         if "noindex" not in page.robots.lower():
             errors.append("404 must not be indexed")
-    elif page.error_page or page.canonicals != [ORIGIN + expected_path]:
+    elif page.error_page or page.canonicals != [ORIGIN + ('/samenwerken/' if expected_path == '/tarieven/' else expected_path)]:
         errors.append("unexpected page or canonical URL")
     return errors
 
 
 def local_check():
     errors = []
-    for path in ("/", "/voor-wie/"):
+    for path in ("/", "/voor-wie/", "/samenwerken/", "/tarieven/"):
         file = SITE / path.strip("/") / "index.html"
         errors.extend(f"{path}: {msg}" for msg in document_errors(
             file.read_text(encoding="utf-8"), path, 200))
@@ -115,6 +115,8 @@ def live_check():
         (ORIGIN + "/", "/", 200, True),
         (ORIGIN + "/voor-wie/", "/voor-wie/", 200, True),
         (ORIGIN + "/voor-wie/?publicatiecontrole=" + token, "/voor-wie/", 200, True),
+        (ORIGIN + "/samenwerken/", "/samenwerken/", 200, True),
+        (ORIGIN + "/tarieven/", "/tarieven/", 200, True),
         ("https://www.variana.nl/voor-wie/", "/voor-wie/", 200, False),
         (ORIGIN + "/__variana_404_controle_" + token + "/", "", 404, True),
     ]

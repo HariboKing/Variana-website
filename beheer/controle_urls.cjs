@@ -8,6 +8,8 @@ const vm = require('node:vm');
 const { createPageUrlResolver } = require('../assets/js/page-urls.js');
 const routes = {
   'software.html': '/software/',
+  'samenwerken.html': '/samenwerken/',
+  'tarieven.html': '/samenwerken/#tarieven',
   'index.html': '/',
   'analyse.html': '/analyse/',
   'blauwdruk.html': '/blauwdruk/',
@@ -26,6 +28,7 @@ const cases = [
   ['index.html', '/'],
   ['index.html?bron=mail#opdrachten', '/?bron=mail#opdrachten'],
   ['software.html', '/software/'],
+  ['tarieven.html?lang=en', '/samenwerken/?lang=en#tarieven'],
   ['./software.html?x=1#werkomgeving', '/software/?x=1#werkomgeving'],
   ['../blauwdruk.html#systeem', '/blauwdruk/#systeem'],
   ['../../contact.html?onderwerp=preview', '/contact/?onderwerp=preview'],
@@ -94,6 +97,10 @@ function redirectTarget(documentPath, input) {
   return target;
 }
 const redirectCases = [
+  ['tarieven.html', 'https://variana.nl/tarieven.html', 'https://variana.nl/samenwerken/#tarieven'],
+  ['tarieven/index.html', 'https://variana.nl/tarieven/?lang=en', 'https://variana.nl/samenwerken/?lang=en#tarieven'],
+  ['tarieven/index.html', 'https://variana.nl/tarieven/?bron=mail#licentietarieven', 'https://variana.nl/samenwerken/?bron=mail#licentietarieven'],
+  ['tarieven/index.html', 'file:///C:/Variana%20voorbeeld/tarieven/index.html?lang=en', 'file:///C:/Variana%20voorbeeld/samenwerken.html?lang=en#tarieven'],
   ['blauwdruk.html', 'https://variana.nl/blauwdruk.html?lang=en#voorbeeld', 'https://variana.nl/bedrijfsplan/?lang=en#voorbeeld'],
   ['blauwdruk/index.html', 'https://variana.nl/blauwdruk/?bron=mail#kosten', 'https://variana.nl/bedrijfsplan/?bron=mail#kosten'],
   ['blauwdruk/index.html', 'file:///C:/Variana%20voorbeeld/blauwdruk/index.html?lang=en#kosten', 'file:///C:/Variana%20voorbeeld/bedrijfsplan.html?lang=en#kosten'],
