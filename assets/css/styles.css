@@ -68,6 +68,7 @@ strong { color: var(--text); font-weight: 600; }
 .button .icon { width: 18px; height: 18px; }
 .button-row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
 .text-link { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; color: var(--teal-bright); font-weight: 500; }
+a.text-link { text-decoration: underline; text-underline-offset: .18em; }
 .text-link .icon { width: 18px; height: 18px; transition: transform .2s ease; }
 .text-link:hover .icon { transform: translateX(4px); }
 .text-link:hover { color: #fff; }

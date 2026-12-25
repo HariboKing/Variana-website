@@ -27,6 +27,7 @@ jobs:
         run: |
           python beheer/controle_kennisbank.py
           python beheer/controle_seo.py
+          python beheer/controle_live.py --local
           node beheer/controle_urls.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -44,3 +45,13 @@ jobs:
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+  check_live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check live HTTP responses and report security headers
+        run: python3 beheer/controle_live.py
