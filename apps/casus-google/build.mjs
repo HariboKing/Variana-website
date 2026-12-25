@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const here=new URL('./',import.meta.url);
-const sources=['Core.gs','Code.gs','LegalDocuments.gs','OrderPolicy.gs','Checkout.gs','Locale.gs','Orders.gs','OrderHost.gs'];
+const sources=['Core.gs','Code.gs','LegalDocuments.gs','OrderPolicy.gs','Checkout.gs','Locale.gs','Orders.gs','OrderHost.gs','Bridge.gs'];
 const parts=await Promise.all(sources.map(f=>readFile(new URL(f,here),'utf8')));
 await writeFile(new URL('Portal.gs',here),parts.join('\n\n'));
 const template=await readFile(new URL('Page.base.html',here),'utf8');
