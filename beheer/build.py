@@ -252,3 +252,19 @@ for legacy_file, target in [('toepassingen.html','/casus/'),('blog.html','/kenni
         for path, offline in [(SITE/legacy_file, 'kennisbank.html'), (folder/'index.html', '../kennisbank.html')]:
             script = "(()=>{const u=new URL('/kennisbank/',location.href);u.search=location.search;u.hash=location.hash;if(location.protocol==='file:'){location.replace("+json.dumps(offline)+"+location.search+location.hash);return;}u.searchParams.set('kb_migration','20261222');location.replace(u.href);})();"
             path.write_text(redirect.replace('location.replace('+json.dumps(target)+'+location.search+location.hash)',script),encoding='utf-8')
+
+# Preserve the intuitive/old pricing URL without creating a competing SEO page.
+for path, offline in [(SITE/'tarieven.html', 'samenwerken.html'),
+                      (SITE/'tarieven/index.html', '../samenwerken.html')]:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fallback = '/samenwerken/#tarieven'
+    script = ('(()=>{const target=location.protocol==="file:"?' + json.dumps(offline) +
+              ':"/samenwerken/";location.replace(target+location.search+(location.hash||"#tarieven"));})();')
+    page = ('<!doctype html><html lang="nl"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>Tarieven | Variana</title><meta name="robots" content="noindex, follow">'
+            '<link rel="canonical" href="https://variana.nl/samenwerken/">'
+            '<script>' + script + '</script><noscript><meta http-equiv="refresh" content="0;url=' +
+            fallback + '"></noscript></head><body><main><h1>Tarieven</h1>'
+            '<p><a href="' + fallback + '">Bekijk de tarieven van Variana</a></p></main></body></html>')
+    path.write_text(page, encoding='utf-8')
