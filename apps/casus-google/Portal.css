@@ -190,3 +190,12 @@ dialog form { margin:24px 0; }
 /* Keep consent text and its links together as ordinary inline text. */
 .field > .checkbox-copy { display:block; min-width:0; flex:1; }
 .checkbox-copy a { display:inline; white-space:normal; }
+
+
+/* A shared language control; flags use inline SVG, with no image downloads. */
+.language-switch { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 3px; padding: 3px; border: 1px solid #3a4e61; border-radius: 7px; }
+.language-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 5px 7px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #b9c9d7; font: 500 12px/1.3 var(--font); cursor: pointer; }
+.language-switch button[aria-pressed="true"] { color: #fff; background: #193e4b; border-color: #3b7c87; }
+.language-switch button:hover { color: #fff; background: #183143; }
+.language-switch svg { display: block; flex-shrink: 0; border-radius: 1px; }
+.language-status:not(:empty) { position: absolute; z-index: 170; right: 0; top: calc(100% + 10px); width: min(290px, 85vw); padding: 12px; border: 1px solid #829ca8; border-radius: 6px; background: #d3e2e8; color: #18313e; font-size: 13px; }
