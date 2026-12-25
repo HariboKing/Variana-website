@@ -74,7 +74,7 @@ test('iframe gate rejects wrong origin/source/nonce before running application',
 test('wrapper keeps exact customer URL and checks iframe descendants before authorization',()=>{
   let listener,redirect;const messages=[],historyCalls=[];
   const elements=Object.fromEntries(['portal','portal-frame','frame-status','frame-message','frame-fallback','open-direct','open-direct-ready'].map(k=>[k,{hidden:true,removeAttribute(){},setAttribute(){}}]));
-  const window={addEventListener:(_type,fn)=>listener=fn};window.top=window;window.parent=window;
+  const window={crypto:{getRandomValues:a=>a.fill(1)},addEventListener:(_type,fn)=>listener=fn};window.top=window;window.parent=window;
   const root={parent:window},child={parent:root,postMessage:(data,origin)=>messages.push({data,origin})};
   elements['portal-frame'].contentWindow=root;
   const document={getElementById:k=>elements[k],documentElement:{}};
