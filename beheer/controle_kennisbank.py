@@ -75,7 +75,8 @@ class KnowledgeArchitecture(unittest.TestCase):
             self.assertIn('BreadcrumbList',page)
         for article in DATA['articles']:
             if article['status']=='published':
-                self.assertIn(article['label'],root)
+                category = (SITE/'kennisbank'/article['category']/'index.html').read_text(encoding='utf-8')
+                self.assertIn(f'href="{ROUTES[article["file"]]}"',category)
                 source=(SITE/article['file']).read_text(encoding='utf-8')
                 self.assertIn('knowledge-sidebar',source)
                 self.assertIn('aria-current="page"',source)
@@ -186,6 +187,46 @@ class KnowledgeArchitecture(unittest.TestCase):
             support = content.split('<h4>Verdieping, hulpmiddelen en toetsen</h4>', 1)[1].split('</ul>', 1)[0]
             for item in market_phase['support']:
                 self.assertIn(f'href="{ROUTES[article_files[item["article"]]]}"', support)
+
+
+    def test_journey_has_ten_independent_indexed_phase_pages(self):
+        phases = DATA['developmentRoute']['phases']
+        self.assertEqual(len(phases), 10)
+        self.assertEqual(len({phase['slug'] for phase in phases}), 10)
+        self.assertEqual([phase['id'] for phase in phases][3], 'markt')
+        self.assertEqual(len([a for a in DATA['articles'] if a['status']=='published']), 79)
+        journey = '/kennisbank/leer-en-ontwikkelroute/'
+        hub = (SITE/journey.strip('/')/'index.html').read_text(encoding='utf-8')
+        for index, phase in enumerate(phases):
+            path = journey + phase['slug'] + '/'
+            rendered = (SITE/path.strip('/')/'index.html').read_text(encoding='utf-8')
+            self.assertIn(f'href="{path}"', hub)
+            self.assertIn(f'href="https://variana.nl{path}"', rendered)
+            self.assertIn('id="fasestappen"', rendered)
+            self.assertIn('data-journey-count', rendered)
+            if index < len(phases)-1:
+                self.assertIn(f'href="{journey}{phases[index + 1]["slug"]}/"', rendered)
+
+    def test_article_entry_links_contexts_and_search_index(self):
+        import re
+        articles = [a for a in DATA['articles'] if a['status']=='published']
+        indexed = json.loads((SITE/'assets/js/knowledge-search-index.json').read_text(encoding='utf-8'))
+        self.assertEqual({a['path'] for a in indexed}, {ROUTES[a['file']] for a in articles})
+        for article in articles:
+            rendered = (SITE/ROUTES[article['file']].strip('/')/'index.html').read_text(encoding='utf-8')
+            self.assertIn('class="journey-sidebar"', rendered)
+            self.assertIn(f'data-journey-mark="{article["id"]}"', rendered)
+            for label in ('Begrijpen en leren','Direct zelf toepassen'):
+                target = re.search(r'href="#([^"]+)">' + label + '</a>', rendered)
+                self.assertIsNotNone(target, article['id'])
+                self.assertIn(f'id="{target[1]}"', rendered)
+        for phase in DATA['developmentRoute']['phases']:
+            path = '/kennisbank/leer-en-ontwikkelroute/' + phase['slug'] + '/'
+            rendered = (SITE/path.strip('/')/'index.html').read_text(encoding='utf-8')
+            for match in re.finditer(r'href="(/kennisbank/[^"#]+)/(#(?:stap|bij)-[^"]+)"', rendered):
+                route, anchor = match.groups()
+                linked = (SITE/route.strip('/')/'index.html').read_text(encoding='utf-8')
+                self.assertIn('id="'+anchor[1:]+'"',linked)
 
 
 if __name__=='__main__':
