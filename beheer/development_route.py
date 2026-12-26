@@ -104,47 +104,18 @@ def role_labels(data, article):
     return [label for key, label in ROLE_LABELS.items() if key in roles]
 
 
-def route_index(data):
-    route = data['developmentRoute']
-    entries = []
-    for entry in route['entries']:
-        service = entry['service']
-        target = data['services'][service]['file']
-        if service == 'bedrijfsplan':
-            target += '#ontwikkelroute'
-        elif service == 'analyse':
-            target += '#fase-markt'
-        else:
-            target += '#' + ADVICE
-        entries.append(f'<a class="knowledge-topic-card" href="{target}"><h3>{escape(entry["label"])}</h3>'
-                       f'<p>{escape(entry["description"])}</p></a>')
-    phases = ''.join(f'<li>{phase_navigation_link(data, phase)}<p>{escape(phase["goal"])}</p></li>'
-                     for phase in route['phases'])
-    return ('<section class="development-route" aria-labelledby="knowledge-route-title">'
-            '<h2 id="knowledge-route-title">Kies waar je wilt beginnen</h2>'
-            '<div class="knowledge-topics development-entries">' + ''.join(entries) + '</div>'
-            '<h3>De negen ontwikkelfasen</h3><ol class="development-overview">' + phases + '</ol></section>')
-
-
-
 def plan_phase_overview(data, article_id):
     phases = data['developmentRoute']['phases']
     items = []
     for phase in phases:
         current = any(step['article'] == article_id for step in phase['steps'])
-        phase_link = phase_navigation_link(data, phase)
+        phase_link = link('kennisbank-fase-' + phase['id'] + '.html', phase['label'], accessible_label='Fase · ' + phase['label'])
         if current:
             phase_link = f'<strong aria-current="step">{phase_link}</strong>'
         items.append(f'<li>{phase_link}</li>')
     return ('<section class="section container development-route article-development" '
-            'aria-labelledby="plan-phase-overview"><h2 id="plan-phase-overview">De negen ontwikkelfasen</h2>'
+            'aria-labelledby="plan-phase-overview"><h2 id="plan-phase-overview">De tien ontwikkelfasen</h2>'
             '<ol class="development-jump">' + ''.join(items) + '</ol></section>')
-
-
-def route_sidebar(data):
-    phases = (phase_navigation_link(data, phase) for phase in data["developmentRoute"]["phases"])
-    return ('<details class="knowledge-category"><summary>Ontwikkelroute</summary><div>'
-            + ''.join(phases) + link(advice_href(data), 'Advies bij een beslissing') + '</div></details>')
 
 
 def phase_panel(data, phase, number, expanded=False, show_service_link=False):
@@ -152,7 +123,8 @@ def phase_panel(data, phase, number, expanded=False, show_service_link=False):
                f'<span>{escape(phase["label"])}</span></h3></summary>')
     is_open = ' open' if expanded else ''
     intro = (f'<details class="development-phase" id="fase-{phase["id"]}"{is_open}>' + heading
-             + f'<p>{escape(phase["goal"])}</p><p><strong>Resultaat</strong> <span>{escape(phase["output"])}</span></p>')
+             + f'<p>{escape(phase["goal"])}</p><p><strong>Resultaat</strong> <span>{escape(phase["output"])}</span></p>'
+             + '<p>' + link('kennisbank-fase-' + phase['id'] + '.html', 'Bekijk het faseoverzicht', accessible_label='Bekijk het faseoverzicht · ' + phase['label']) + '</p>')
     if show_service_link:
         intro += ('<div class="button-row">' + link(phase_href(data, phase), phase['overviewLink'], 'button secondary')
                   + '</div>')
@@ -228,49 +200,3 @@ def service_route(data, service):
             '<ol class="development-steps">' + ''.join(steps) + '</ol><p>'
             + link('bedrijfsplan.html#ontwikkelroute', 'Ga naar de bedrijfsplanroute') + '</p></section>')
 
-
-def article_route(data, article):
-    route = data['developmentRoute']
-    articles = article_lookup(data)
-    phases = route['phases']
-    sequence = [(phase, step) for phase in phases for step in phase['steps'] if step['article'] in articles]
-    positions = {step['id']: i for i, (_, step) in enumerate(sequence)}
-    groups = []
-    for number, phase in enumerate(phases, 1):
-        steps = [step for step in phase['steps'] if step['article'] == article['id']]
-        support = [item for item in phase['support'] if item['article'] == article['id'] and item['step'] in positions]
-        if not (steps or support):
-            continue
-        phase_label = phase_navigation_link(data, phase)
-        for step in steps:
-            index = positions[step['id']]
-            previous = step_link(data, articles, sequence[index - 1][1]) if index else ''
-            following = step_link(data, articles, sequence[index + 1][1]) if index + 1 < len(sequence) else ''
-            auxiliary = [article_link(articles, item['article']) for item in phase['support']
-                         if item['step'] == step['id'] and item['article'] in articles]
-            groups.append(f'<section class="development-context" id="stap-{step["id"]}"><p class="knowledge-category-label">'
-                          f'<span>Fase</span> {number} · {phase_label} · <span>Stap</span> {index + 1} · <span>{ROLE_LABELS[step["role"]]}</span></p>'
-                          f'<h3>{escape(step["label"])}</h3><dl class="development-io"><dt>Invoer</dt><dd>{escape(step["input"])}</dd>'
-                          f'<dt>Leg vast</dt><dd>{escape(step["output"])}</dd></dl><div class="development-next">'
-                          + (f'<div><strong>Vorige stap</strong>{previous}</div>' if previous else '')
-                          + (f'<div><strong>Volgende stap</strong>{following}</div>' if following else
-                             '<div>' + article_link(articles, 'ondernemingsplan-voorbeeld', 'Vergelijk met het uitgewerkte voorbeeld') + '</div>')
-                          + '</div>'
-                          + ('<h4>Verdiepingen en toetsen voor deze stap</h4>' + listed(auxiliary) if auxiliary else '')
-                          + ('<h4>Wanneer ga je terug?</h4>' + listed([
-                              escape(item['label']) + ' ' + step_link(data, articles, sequence[positions[item['step']]][1])
-                              for item in phase['feedback'] if item['step'] in positions]) if phase['feedback'] else '')
-                          + '</section>')
-        for item in support:
-            step = sequence[positions[item['step']]][1]
-            condition = f'<p>{escape(item["condition"])}</p>' if item.get('condition') else ''
-            groups.append(f'<p><span>{ROLE_LABELS[item["role"]]}</span> · {phase_label} · <span>Bij de stap</span> '
-                          + step_link(data, articles, step) + '</p>' + condition)
-    advice = [link(data['services']['adviesrapport']['file'] + '#advies-' + item['id'], item['label'])
-              for item in route['advice'] if article['id'] in item['articles']]
-    if advice:
-        groups.append('<h3>Waar dit helpt in de adviesroute</h3>' + listed(advice))
-    return ('<nav class="development-route article-development" aria-labelledby="article-route-title">'
-            '<h2 id="article-route-title">Dit artikel in de ontwikkelroute</h2>' + ''.join(groups)
-            + '<div class="button-row">' + link('bedrijfsplan.html#ontwikkelroute', 'Bekijk de volledige bedrijfsplanroute')
-            + link(advice_href(data), 'Advies bij een beslissing') + '</div></nav>')

@@ -12,6 +12,7 @@ from application_renderer import render_application_matcher, load_application_ro
 from url_renderer import page_url_map, render_clean_page, examples_redirect
 from report_renderer import render_report_reader
 from seo_renderer import seo_head, write_discovery_files
+from knowledge_journey import write_search_index
 from knowledge_renderer import load_knowledge, configure_pages, decorate_article, service_knowledge, knowledge_schema
 
 BASE = Path(__file__).resolve().parent
@@ -29,6 +30,8 @@ if len(set(language_codes)) != len(language_codes) or language_config['default']
     raise ValueError('Invalid or duplicate language codes')
 
 url_map = page_url_map(pages)
+write_search_index(SITE, BASE, knowledge, pages, url_map)
+knowledge_search_version = hashlib.sha256((SITE/'assets/js/knowledge-search-index.json').read_bytes()).hexdigest()[:12]
 url_helper_version = hashlib.sha256((SITE/'assets/js/page-urls.js').read_bytes()).hexdigest()[:12]
 
 def propositions():
@@ -148,7 +151,7 @@ for filename, page in pages.items():
     if page.get('knowledge') or filename in [s['file'] for s in knowledge['services'].values()]:
         knowledge_css_version=hashlib.sha256((SITE/'assets/css/knowledge.css').read_bytes()).hexdigest()[:12]
         knowledge_js_version=hashlib.sha256((SITE/'assets/js/knowledge.js').read_bytes()).hexdigest()[:12]
-        extra_scripts+=f'<link rel="stylesheet" href="assets/css/knowledge.css?v={knowledge_css_version}"><script src="assets/js/knowledge.js?v={knowledge_js_version}" defer></script>'
+        extra_scripts+=f'<link rel="stylesheet" href="assets/css/knowledge.css?v={knowledge_css_version}"><script src="assets/js/knowledge.js?v={knowledge_js_version}" data-index-version="{knowledge_search_version}" defer></script>'
     if '<!-- RESEARCH_EXPLORER -->' in source_body:
         research_css_version=hashlib.sha256((SITE/'assets/css/research.css').read_bytes()).hexdigest()[:12]
         research_js_version=hashlib.sha256((SITE/'assets/js/research.js').read_bytes()).hexdigest()[:12]

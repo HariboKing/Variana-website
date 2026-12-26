@@ -4,7 +4,7 @@ De basis is de aangeleverde **SEO-strategie Variana – kennisbank en zoekwoorde
 
 ## Structuur
 
-`/kennisbank/` is het centrale overzicht. De acht categorieën hebben een eigen adres onder `/kennisbank/<categorie>/`. Het hoofdmenu en de footer verwijzen naar de kennisbank; `/blog/` en `/blog.html` blijven als doorverwijzing bestaan. Nieuwe artikelen gebruiken bij voorkeur `/kennisbank/<categorie>/<onderwerp>/`.
+`/kennisbank/` is het centrale overzicht met ingangen voor naslag, zelfstudie en werken aan je onderneming. `/kennisbank/leer-en-ontwikkelroute/` verbindt tien afzonderlijke fasepagina’s. De acht categorieën hebben een eigen adres onder `/kennisbank/<categorie>/`. Het hoofdmenu en de footer verwijzen naar de kennisbank; `/blog/` en `/blog.html` blijven als doorverwijzing bestaan. Nieuwe artikelen gebruiken bij voorkeur `/kennisbank/<categorie>/<onderwerp>/`.
 
 `beheer/kennisbank.json` bevat:
 
@@ -28,7 +28,7 @@ De eerste 38 onderwerpreserveringen komen uit de expliciet genoemde onderwerpen 
 
 De bouwstap verzorgt de categorieoverzichten, uitklapbare zijbalk, gerelateerde artikelen, verwijzingen vanaf dienstpagina’s, canonieke adressen, broodkruimelgegevens en sitemap. Categorieën zonder gepubliceerde artikelen krijgen `noindex, follow` en blijven buiten de sitemap; zodra er inhoud is vervalt dat automatisch. Concepten worden nooit opgenomen in de gepubliceerde pagina-inventaris. Publiceer nooit eerder gepubliceerde artikelen als concept zonder ook hun al bestaande uitvoerbestanden en inkomende links zorgvuldig af te handelen.
 
-Er is geen CMS, externe zoekdienst of nieuwe dependency nodig. Zoeken filtert alleen reeds gepubliceerde artikelkaarten op de pagina. Zonder JavaScript blijven alle artikelen en categorieën bereikbaar. De bestaande taal- en licht/donkerkeuze blijven beschikbaar.
+Er is geen CMS, externe zoekdienst of nieuwe dependency nodig. De build maakt een lokale zoekindex uit titels, samenvattingen, zichtbare artikeltekst, toegewezen zoekwoorden en vraagvarianten. De browser laadt de index zodra iemand zoekt. De voortgangsmarkeringen staan alleen in de lokale browseropslag. Zonder JavaScript blijven alle artikelen en categorieën bereikbaar. De bestaande taal- en licht/donkerkeuze blijven beschikbaar.
 
 ## Technische bronnen
 
@@ -37,18 +37,10 @@ Er is geen CMS, externe zoekdienst of nieuwe dependency nodig. Zoeken filtert al
 
 ## Ontwikkelroute
 
-`developmentRoute` in `beheer/kennisbank.json` bevat de negen fasen, de adviesroute en de koppeling met het commerciële analysepakket. Gebruik artikel-ID’s uit `articles`. Geef elke toepassing een stabiele stap-ID. Dezelfde artikel-ID mag in meerdere fasen voorkomen. De generator gebruikt verschillende ankers voor die toepassingen en behoudt één artikelpagina.
+`developmentRoute` in `beheer/kennisbank.json` bevat de tien fasen, de adviesroute en de koppeling met het commerciële analysepakket. Gebruik artikel-ID’s uit `articles`. Geef elke toepassing een stabiele stap-ID. Dezelfde artikel-ID mag in meerdere fasen voorkomen. De generator gebruikt verschillende ankers voor die toepassingen en behoudt één artikelpagina.
 
-De volgorde van de fasen en hun stappen bepaalt de links naar de vorige en volgende stap. Verdiepingen, hulpmiddelen en aanvullende toetsen verwijzen naar de stap waarvoor ze dienen. Feedback verwijst naar de stap die je opnieuw moet bekijken. De adviesroute is vanuit iedere fase bereikbaar. `development_route.py` genereert de route op de kennisbank, de drie dienstenpagina’s en de artikelen.
+De volgorde van de fasen en hun stappen bepaalt de links naar de vorige en volgende stap. Verdiepingen, hulpmiddelen en aanvullende toetsen verwijzen naar de stap waarvoor ze dienen. Feedback verwijst naar de stap die je opnieuw moet bekijken. De adviesroute is vanuit iedere fase bereikbaar. `development_route.py` verzorgt de routeoverzichten op de dienstenpagina’s. `knowledge_journey.py` genereert de zelfstandige route en fasen, routecontext bij artikelen, de vaste koppelingen naar uitleg en toepassing en de zoekindex. `knowledge_renderer.py` koppelt die onderdelen aan de thematische kennisbank.
 
 Wijs bij publicatie ieder nieuw artikel een rol toe in de route. Voeg de Engelse tekst toe aan de bestaande vertaalcatalogus en draai de kennisbankcontrole. Geplande artikelen krijgen pas een publieke link bij publicatie.
 
-### Onderwerpen voor een latere uitbreiding
-
-Fase 7 behandelt de volgende onderdelen al in de organisatieblauwdruk en het implementatieplan. Ze hebben nog geen zelfstandige handleiding.
-
-- Werkpakketten ontwerpen en afbakenen.
-- Benodigde expertise en competenties bepalen.
-- Rollen en functieprofielen uitwerken.
-- Werkbelasting en beschikbare capaciteit berekenen.
-- Personeelsinrichting en bezetting plannen.
+Bestaande ankers blijven behouden als een processtap naar een andere fase verhuist. Vul bij iedere fase een doel, uitvoervolgorde en resultaat in. Werk bestaande vakinhoud bij in het bronartikel. Gebruik de fasepagina om de samenhang met andere artikelen te beschrijven.

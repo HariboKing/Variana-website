@@ -4589,7 +4589,7 @@
     "phases": [
       {
         "id": "concept",
-        "label": "Concept- en behoeftebepaling",
+        "label": "Concept en behoefte",
         "goal": "Onderbouw het probleem voordat je een oplossing uitwerkt.",
         "output": "Een probleem- en behoeftestelling met betrokken partijen, bewijs en onzekerheden.",
         "service": "bedrijfsplan",
@@ -4671,11 +4671,14 @@
             "step": "bedrijfsidee-uitwerken",
             "label": "Herzie je afbakening als betrokkenen het probleem anders ervaren."
           }
-        ]
+        ],
+        "slug": "concept-en-behoefte",
+        "introduction": "Baken een bedrijfsidee of verbeterinitiatief af. Verzamel bewijs over de situatie, de betrokkenen en hun behoeften voordat je een oplossing vastlegt.",
+        "sequence": "Begin met de aanleiding en de omgeving. Onderzoek daarna oorzaken en behoeften, en controleer bij welke groepen en betrokkenen ze daadwerkelijk spelen."
       },
       {
         "id": "oplossing",
-        "label": "Oplossings- en productontwikkeling",
+        "label": "Oplossing en product",
         "goal": "Vertaal behoeften naar functies, eisen en ontwerpkeuzes.",
         "output": "Een product- of dienstconcept met herleidbare eisen en toetscriteria.",
         "service": "bedrijfsplan",
@@ -4727,11 +4730,14 @@
             "step": "behoefteanalyse",
             "label": "Controleer de behoefte opnieuw als een eis niet goed te herleiden is."
           }
-        ]
+        ],
+        "slug": "oplossing-en-product",
+        "introduction": "Vertaal onderbouwde behoeften naar functies, eisen en een product- of dienstconcept dat je kunt toetsen.",
+        "sequence": "Leg eerst vast wat de oplossing moet doen. Maak de eisen daarna toetsbaar, zodat je ontwerpvarianten kunt vergelijken."
       },
       {
         "id": "haalbaarheid",
-        "label": "Realisatie en voorlopige haalbaarheid",
+        "label": "Realisatie en validatie",
         "goal": "Ontwerp de realisatie en bepaal welke aannames een praktijktest nodig hebben.",
         "output": "Een realisatieontwerp en een voorlopig haalbaarheidsoordeel met testplan.",
         "service": "bedrijfsplan",
@@ -4751,15 +4757,17 @@
             "input": "Realisatieontwerp en eerste markt- en kostenindicaties",
             "output": "Een voorlopig oordeel en hypotheses, experimenten en besliscriteria voor vervolgtoetsen",
             "role": "validatie"
+          },
+          {
+            "id": "minimum-viable-product",
+            "article": "minimum-viable-product",
+            "label": "Toets de belangrijkste aanname met een MVP",
+            "input": "Een onzekerheid, doelgroep en vooraf bepaalde grens voor de proef",
+            "output": "Een begrensd experiment met meetuitkomsten en een besluit",
+            "role": "validatie"
           }
         ],
         "support": [
-          {
-            "article": "minimum-viable-product",
-            "role": "validatie",
-            "step": "haalbaarheidsonderzoek",
-            "condition": "Werk een experiment uit als je alleen op papier plant."
-          },
           {
             "article": "klantonderzoek",
             "role": "validatie",
@@ -4767,9 +4775,9 @@
           },
           {
             "article": "product-market-fit",
+            "step": "minimum-viable-product",
             "role": "validatie",
-            "step": "haalbaarheidsonderzoek",
-            "condition": "Beoordeel marktaansluiting zodra je gegevens uit gebruik en koopgedrag hebt."
+            "condition": "Gebruik dit bij voldoende klantgedrag over langere tijd."
           }
         ],
         "feedback": [
@@ -4777,7 +4785,10 @@
             "step": "productontwikkeling",
             "label": "Pas het ontwerp aan als realisatie of praktijktests een knelpunt laten zien."
           }
-        ]
+        ],
+        "slug": "realisatie-en-validatie",
+        "introduction": "Onderzoek hoe je het ontwerp kunt realiseren en welke aannames je met een beperkte proef kunt toetsen. Maak vooraf duidelijk wat de proef kan aantonen.",
+        "sequence": "Breng eerst de realisatie in kaart en doe een voorlopige haalbaarheidstoets. Ontwerp daarna een proef voor de aannames die nog bewijs nodig hebben."
       },
       {
         "id": "markt",
@@ -4896,7 +4907,10 @@
             "step": "doelgroepen-probleem",
             "label": "Heronderzoek het probleem als andere kopers of gebruikers in beeld komen."
           }
-        ]
+        ],
+        "slug": "marktanalyses",
+        "introduction": "Vorm een onderbouwd marktbeeld rond het concept. Scheid bevindingen over de markt van aannames die nog veldwerk of een praktijktest vragen.",
+        "sequence": "Bepaal eerst je onderzoeksvraag en bronnen. Onderzoek vervolgens context, partijen en alternatieven. Bepaal daarna voor wie het aanbod relevant is, hoe groot de markt kan zijn en wat dat betekent voor de SWOT."
       },
       {
         "id": "strategie",
@@ -4914,6 +4928,14 @@
             "role": "processtap"
           },
           {
+            "id": "value-proposition-canvas",
+            "article": "value-proposition-canvas",
+            "label": "Werk de waardepropositie uit",
+            "input": "Doelgroepbewijs, klanttaken en huidige alternatieven",
+            "output": "Een aanbod met toetsbare claims over klantwaarde",
+            "role": "processtap"
+          },
+          {
             "id": "business-model-canvas",
             "article": "business-model-canvas",
             "label": "Breng het businessmodel samen",
@@ -4927,6 +4949,14 @@
             "label": "Werk het verdienmodel uit",
             "input": "Businessmodel, kooprollen en kostenstructuur",
             "output": "Een keuze voor inkomstenstromen met volume- en kostenaannames",
+            "role": "processtap"
+          },
+          {
+            "id": "groeistrategie",
+            "article": "groeistrategie",
+            "label": "Kies een onderbouwde groeirichting",
+            "input": "Strategische koers, businessmodel, capaciteit en kasruimte",
+            "output": "Een gekozen groeirichting met toetsbare grenzen",
             "role": "processtap"
           }
         ],
@@ -4942,20 +4972,9 @@
             "step": "strategisch-plan"
           },
           {
-            "article": "groeistrategie",
-            "role": "verdieping",
-            "step": "strategisch-plan",
-            "condition": "Voor bestaande bedrijven die willen uitbreiden."
-          },
-          {
             "article": "swot-analyse",
             "role": "verdieping",
             "step": "strategisch-plan"
-          },
-          {
-            "article": "value-proposition-canvas",
-            "role": "verdieping",
-            "step": "business-model-canvas"
           },
           {
             "article": "haalbaarheidsonderzoek",
@@ -4973,7 +4992,10 @@
             "step": "swot-analyse",
             "label": "Controleer het bewijs opnieuw als een strategische keuze sterk op één aanname leunt."
           }
-        ]
+        ],
+        "slug": "strategie-en-businessmodel",
+        "introduction": "Kies een koers die past bij het marktbeeld, de klantwaarde en de mogelijkheden van je organisatie. Vertaal die koers naar een werkbaar businessmodel.",
+        "sequence": "Kies eerst richting en doelen. Werk vervolgens uit welke waarde je levert en hoe je die organiseert en verdient. Toets groei aan het gekozen model."
       },
       {
         "id": "marketing",
@@ -5015,11 +5037,27 @@
             "role": "processtap"
           },
           {
+            "id": "marketingmix",
+            "article": "marketingmix",
+            "label": "Stem de marketingmix af",
+            "input": "Positionering, prijs en klantreis",
+            "output": "Een samenhangende keuze voor aanbod, kanalen en klantbediening",
+            "role": "processtap"
+          },
+          {
             "id": "marketingplan",
             "article": "marketingplan",
             "label": "Maak het marketing- en verkoopplan",
             "input": "Doelgroepen, positionering, prijs en klantreis",
             "output": "Kanaalkeuzes, acties, budget en KPI’s",
+            "role": "processtap"
+          },
+          {
+            "id": "salesplan",
+            "article": "salesplan",
+            "label": "Maak het verkoopplan uitvoerbaar",
+            "input": "Marketingplan, verkoopdoelen, conversies en capaciteit",
+            "output": "Een verkoopproces met doelen, acties en eigenaars",
             "role": "processtap"
           }
         ],
@@ -5062,16 +5100,6 @@
             "condition": "Wanneer er voldoende praktijkgegevens zijn."
           },
           {
-            "article": "marketingmix",
-            "role": "verdieping",
-            "step": "marketingplan"
-          },
-          {
-            "article": "salesplan",
-            "role": "verdieping",
-            "step": "marketingplan"
-          },
-          {
             "article": "go-to-market-strategie",
             "role": "verdieping",
             "step": "marketingplan"
@@ -5098,29 +5126,80 @@
             "step": "doelgroepen-markt",
             "label": "Toets doelgroepen opnieuw als verkoopproeven iets anders laten zien dan verwacht."
           }
-        ]
+        ],
+        "slug": "marketing-en-verkoop",
+        "introduction": "Vertaal de strategie naar een doelgroep, een onderscheidend aanbod en een manier om klanten te bereiken en te begeleiden.",
+        "sequence": "Kies segment en positionering voordat je prijs, klantreis en marketingmix uitwerkt. Leg daarna marketing en verkoop vast in plannen die passen bij dezelfde capaciteit en doelen."
       },
       {
         "id": "organisatie",
-        "label": "Organisatie en realisatie",
-        "goal": "Vertaal productwerking, strategie en verkoop naar werk, bezetting en planning.",
-        "output": "Een organisatieontwerp met processen, werkpakketten, rollen, capaciteit en planning.",
+        "label": "Organisatie en inrichting",
+        "goal": "Maak het werk, de verantwoordelijkheden en de benodigde capaciteit concreet.",
+        "output": "Een organisatieontwerp met processen, rollen, bezetting en een haalbare planning.",
         "service": "bedrijfsplan",
         "steps": [
           {
-            "id": "organisatieblauwdruk",
-            "article": "organisatieblauwdruk",
-            "label": "Werk de organisatieblauwdruk uit",
-            "input": "Productwerking, realisatieprocessen, strategie en verwachte verkoop",
-            "output": "Samenhang tussen processen, werkzaamheden, expertise, rollen en benodigde middelen",
+            "id": "bedrijfsprocessen",
+            "article": "bedrijfsprocessen",
+            "label": "Breng bedrijfsprocessen in kaart",
+            "input": "De klantbelofte en de gekozen realisatiewijze",
+            "output": "Een proceslandschap met overdrachten",
             "role": "processtap"
           },
           {
-            "id": "implementatieplan",
-            "article": "implementatieplan",
-            "label": "Maak het implementatieplan",
-            "input": "Organisatieblauwdruk, randvoorwaarden en besluit over de scope",
-            "output": "Werkpakketten met eigenaren, capaciteit, mijlpalen en beslismomenten",
+            "id": "werkpakketten",
+            "article": "werkpakketten",
+            "label": "Verdeel het werk in werkpakketten",
+            "input": "Proceslandschap, scope en beoogde resultaten",
+            "output": "Afgebakende werkzaamheden en acceptatiecriteria",
+            "role": "processtap"
+          },
+          {
+            "id": "competentieanalyse",
+            "article": "competentieanalyse",
+            "label": "Bepaal de benodigde competenties",
+            "input": "Taken en toetsbare kwaliteitscriteria",
+            "output": "Een overzicht van competenties en tekorten",
+            "role": "processtap"
+          },
+          {
+            "id": "capaciteitsplanning",
+            "article": "capaciteitsplanning",
+            "label": "Bereken werklast en capaciteit",
+            "input": "Werkpakketten, volumes, tijden en beschikbare uren",
+            "output": "Een capaciteitsraming met pieken en reserves",
+            "role": "processtap"
+          },
+          {
+            "id": "organisatiestructuur",
+            "article": "organisatiestructuur",
+            "label": "Leg rollen en verantwoordelijkheden vast",
+            "input": "Processen, bevoegdheden en capaciteitsraming",
+            "output": "Een structuur met heldere verantwoordelijkheden en overdrachten",
+            "role": "processtap"
+          },
+          {
+            "id": "functieprofiel",
+            "article": "functieprofiel",
+            "label": "Maak toetsbare functieprofielen",
+            "input": "Rollen, werkzaamheden, bevoegdheden en competenties",
+            "output": "Functieprofielen met resultaten en toetsbare eisen",
+            "role": "processtap"
+          },
+          {
+            "id": "personeelsplan",
+            "article": "personeelsplan",
+            "label": "Maak een bezettingsplan",
+            "input": "Capaciteitsraming, functieprofielen en bezettingsopties",
+            "output": "Een bezettingskeuze per periode en scenario",
+            "role": "processtap"
+          },
+          {
+            "id": "projectplanning",
+            "article": "projectplanning",
+            "label": "Plan de uitvoering en beslismomenten",
+            "input": "Werkpakketten, afhankelijkheden en gekozen bezetting",
+            "output": "Een haalbare planning met mijlpalen en beslismomenten",
             "role": "processtap"
           }
         ],
@@ -5128,88 +5207,43 @@
           {
             "article": "productrealisatie",
             "role": "verdieping",
-            "step": "organisatieblauwdruk"
+            "step": "bedrijfsprocessen"
           },
           {
             "article": "stakeholderanalyse",
             "role": "verdieping",
-            "step": "organisatieblauwdruk"
+            "step": "organisatiestructuur"
           },
           {
             "article": "interne-analyse",
             "role": "verdieping",
-            "step": "organisatieblauwdruk",
+            "step": "competentieanalyse",
             "condition": "Voor bestaande organisaties met eigen prestatiegegevens."
           },
           {
             "article": "strategisch-plan",
             "role": "verdieping",
-            "step": "organisatieblauwdruk"
+            "step": "organisatiestructuur"
           },
           {
             "article": "marketingplan",
             "role": "verdieping",
-            "step": "implementatieplan"
-          },
-          {
-            "article": "bedrijfsprocessen",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "werkpakketten",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "competentieanalyse",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "capaciteitsplanning",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "organisatiestructuur",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "personeelsplan",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "functieprofiel",
-            "role": "verdieping",
-            "step": "organisatieblauwdruk"
-          },
-          {
-            "article": "projectplanning",
-            "role": "verdieping",
-            "step": "implementatieplan"
+            "step": "capaciteitsplanning"
           },
           {
             "article": "risicoanalyse",
             "role": "verdieping",
-            "step": "implementatieplan"
+            "step": "projectplanning"
           },
           {
-            "article": "bedrijf-startklaar-maken",
-            "role": "validatie",
-            "step": "implementatieplan"
+            "article": "service-blueprint",
+            "step": "bedrijfsprocessen",
+            "role": "hulpmiddel"
           },
           {
-            "article": "bedrijf-aansturen",
-            "role": "verdieping",
-            "step": "implementatieplan"
-          },
-          {
-            "article": "bedrijfsprocessen-verbeteren",
-            "role": "verdieping",
-            "step": "implementatieplan"
+            "article": "organisatieblauwdruk",
+            "step": "projectplanning",
+            "role": "verdieping"
           }
         ],
         "feedback": [
@@ -5217,7 +5251,10 @@
             "step": "productrealisatie",
             "label": "Herzie de realisatie als capaciteit, expertise of middelen tekortschieten."
           }
-        ]
+        ],
+        "slug": "organisatie-en-inrichting",
+        "introduction": "Maak duidelijk welk werk nodig is, wie het uitvoert en hoeveel tijd, kennis en capaciteit de uitvoering vraagt.",
+        "sequence": "Breng processen en werkpakketten in kaart. Bepaal vervolgens competenties en capaciteit, ontwerp verantwoordelijkheden en functies, en toets de bezetting in de planning."
       },
       {
         "id": "financien",
@@ -5233,6 +5270,70 @@
             "input": "Marktpotentieel, prijs en verkoopprognose, capaciteit en uitvoeringsplanning",
             "output": "Investerings-, financierings-, exploitatie- en liquiditeitsbegroting",
             "role": "processtap"
+          },
+          {
+            "id": "omzetprognose",
+            "article": "omzetprognose",
+            "label": "Bouw de omzetprognose op",
+            "input": "Verkoopfunnel, prijs, verwachte afzet en capaciteit",
+            "output": "Een onderbouwde omzetprognose per maand",
+            "role": "processtap"
+          },
+          {
+            "id": "unit-economics",
+            "article": "unit-economics",
+            "label": "Bereken marge per eenheid",
+            "input": "Eenheidsprijs, variabele kosten en acquisitiekosten",
+            "output": "Inzicht in marge, klantwaarde en terugverdientijd",
+            "role": "processtap"
+          },
+          {
+            "id": "exploitatiebegroting",
+            "article": "exploitatiebegroting",
+            "label": "Begroot opbrengsten, kosten en resultaat",
+            "input": "Omzetprognose, kostengedrag en personeelskosten",
+            "output": "Een maandelijkse resultatenbegroting",
+            "role": "processtap"
+          },
+          {
+            "id": "investeringsbegroting",
+            "article": "investeringsbegroting",
+            "label": "Begroot investeringen en aanloopuitgaven",
+            "input": "Uitvoeringsontwerp, middelenlijst en offertes",
+            "output": "Een investeringsoverzicht met betaalmomenten",
+            "role": "processtap"
+          },
+          {
+            "id": "werkkapitaal",
+            "article": "werkkapitaal",
+            "label": "Bepaal hoeveel geld vastzit in de operatie",
+            "input": "Voorraad, betaaltermijnen en maandelijkse transacties",
+            "output": "Een onderbouwde werkkapitaalbehoefte",
+            "role": "processtap"
+          },
+          {
+            "id": "liquiditeitsbegroting",
+            "article": "liquiditeitsbegroting",
+            "label": "Bereken de kasruimte per periode",
+            "input": "Betaalmomenten, werkkapitaal en investeringen",
+            "output": "Een kasprognose met laagste saldo en noodzakelijke buffer",
+            "role": "processtap"
+          },
+          {
+            "id": "financieringsbegroting",
+            "article": "financieringsbegroting",
+            "label": "Bepaal en dek de financieringsbehoefte",
+            "input": "Investeringsraming, kasprognose en beschikbare middelen",
+            "output": "Een dekkingsplan met financieringsvoorwaarden",
+            "role": "processtap"
+          },
+          {
+            "id": "financiele-scenarioanalyse",
+            "article": "financiele-scenarioanalyse",
+            "label": "Toets de begrotingen met scenario’s",
+            "input": "Aansluitende begrotingen, bandbreedtes en financiering",
+            "output": "Onderbouwde beslisgrenzen voor resultaat, kas en financiering",
+            "role": "validatie"
           },
           {
             "id": "haalbaarheid-financieel",
@@ -5265,59 +5366,19 @@
             "step": "haalbaarheid-financieel"
           },
           {
-            "article": "implementatieplan",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "omzetprognose",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "unit-economics",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "exploitatiebegroting",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
             "article": "break-even-berekenen",
-            "role": "verdieping",
-            "step": "haalbaarheid-financieel"
+            "step": "exploitatiebegroting",
+            "role": "validatie"
           },
           {
-            "article": "investeringsbegroting",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "werkkapitaal",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "liquiditeitsbegroting",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "financieringsbegroting",
-            "role": "verdieping",
-            "step": "financieel-plan"
-          },
-          {
-            "article": "financiele-scenarioanalyse",
-            "role": "verdieping",
-            "step": "haalbaarheid-financieel"
+            "article": "projectplanning",
+            "step": "investeringsbegroting",
+            "role": "verdieping"
           },
           {
             "article": "financieel-management",
-            "role": "verdieping",
-            "step": "financieel-plan"
+            "step": "financiele-scenarioanalyse",
+            "role": "verdieping"
           }
         ],
         "feedback": [
@@ -5326,29 +5387,48 @@
             "label": "Herzie prijs en verkoopvolume bij tegenvallende marges."
           },
           {
-            "step": "implementatieplan",
+            "step": "projectplanning",
             "label": "Herplan capaciteit, investeringen en betaalmomenten bij onvoldoende kasruimte."
           },
           {
             "step": "productontwikkeling",
             "label": "Heroverweeg het aanbod als de kosten of vraag structureel afwijken."
           }
-        ]
+        ],
+        "slug": "financiele-planning",
+        "introduction": "Reken door of vraag, middelen en financiering op elkaar aansluiten. Maak afzonderlijk zichtbaar wat je verdient en wanneer geld binnenkomt of uitgaat.",
+        "sequence": "Begin bij afzet, prijs en kosten per eenheid. Begroot resultaat en investeringen, werk betaalmomenten en werkkapitaal uit en toets de financiering met meerdere scenario’s."
       },
       {
         "id": "integratie",
-        "label": "Bedrijfsplan en eindbeoordeling",
+        "label": "Bedrijfsplan en integrale toetsing",
         "goal": "Breng de resultaten samen en controleer of ze hetzelfde besluit ondersteunen.",
         "output": "Een samenhangend bedrijfsplan met bronnen, aannames, open toetsvragen en een vervolgbesluit.",
         "service": "bedrijfsplan",
         "steps": [
           {
+            "id": "organisatieblauwdruk",
+            "article": "organisatieblauwdruk",
+            "label": "Werk de organisatieblauwdruk uit",
+            "input": "Productwerking, realisatieprocessen, strategie en verwachte verkoop",
+            "output": "Samenhang tussen processen, werkzaamheden, expertise, rollen en benodigde middelen",
+            "role": "processtap"
+          },
+          {
             "id": "ondernemingsplan-maken",
             "article": "ondernemingsplan-maken",
             "label": "Breng de resultaten samen in je ondernemingsplan",
-            "input": "Onderzoeksuitkomsten, strategie, uitvoeringsplan en begrotingen",
+            "input": "Onderzoeksuitkomsten, strategie, organisatieontwerp en begrotingen",
             "output": "Een plan met een consistente redenering van aanleiding tot besluit",
             "role": "processtap"
+          },
+          {
+            "id": "risicoanalyse",
+            "article": "risicoanalyse",
+            "label": "Bepaal risico’s en grenswaarden",
+            "input": "Conceptplan, bewijs, afhankelijkheden en scenario’s",
+            "output": "Een risicoregister met eigenaars, maatregelen en grenzen",
+            "role": "validatie"
           },
           {
             "id": "ondernemingsplan-beoordelen",
@@ -5376,11 +5456,6 @@
             "step": "ondernemingsplan-maken"
           },
           {
-            "article": "organisatieblauwdruk",
-            "role": "verdieping",
-            "step": "ondernemingsplan-maken"
-          },
-          {
             "article": "rapport-beoordelen",
             "role": "validatie",
             "step": "ondernemingsplan-beoordelen"
@@ -5394,6 +5469,11 @@
             "article": "ondernemingsplan-investeerders",
             "role": "verdieping",
             "step": "ondernemingsplan-maken"
+          },
+          {
+            "article": "haalbaarheidsonderzoek",
+            "step": "ondernemingsplan-beoordelen",
+            "role": "validatie"
           }
         ],
         "feedback": [
@@ -5401,7 +5481,114 @@
             "step": "ondernemingsplan-maken",
             "label": "Ga na de beoordeling terug naar de fase waar een onbewezen aanname of een tegenstrijdigheid is ontstaan."
           }
-        ]
+        ],
+        "slug": "bedrijfsplan-en-integrale-toetsing",
+        "introduction": "Breng de onderzoeken en deelplannen samen in een blauwdruk en een bedrijfsplan. Controleer of bewijs, aannames, cijfers en uitvoering hetzelfde besluit ondersteunen.",
+        "sequence": "Gebruik de blauwdruk om afdelingen, werk en middelen te verbinden. Schrijf daarna het plan, bepaal de risico’s en beoordeel het geheel aan de hand van besliscriteria."
+      },
+      {
+        "id": "uitvoering",
+        "service": "bedrijfsplan",
+        "steps": [
+          {
+            "id": "implementatieplan",
+            "article": "implementatieplan",
+            "label": "Maak het implementatieplan",
+            "input": "Organisatieblauwdruk, randvoorwaarden en besluit over de scope",
+            "output": "Werkpakketten met eigenaren, capaciteit, mijlpalen en beslismomenten",
+            "role": "processtap"
+          },
+          {
+            "id": "bedrijf-startklaar-maken",
+            "article": "bedrijf-startklaar-maken",
+            "label": "Toets startgereedheid en geef vrij",
+            "input": "Implementatieplan, verantwoordelijken en harde startvoorwaarden",
+            "output": "Een vastgelegd vrijgavebesluit of herstelplan",
+            "role": "validatie"
+          },
+          {
+            "id": "go-to-market-strategie",
+            "article": "go-to-market-strategie",
+            "label": "Introduceer het aanbod stapsgewijs",
+            "input": "Geldige vrijgave, pilotbewijs, verkoopplan en capaciteit",
+            "output": "Een gefaseerde introductie met meetbare beslismomenten",
+            "role": "processtap"
+          },
+          {
+            "id": "bedrijf-aansturen",
+            "article": "bedrijf-aansturen",
+            "label": "Stuur op prestaties en afwijkingen",
+            "input": "Uitvoeringsgegevens, doelen en verantwoordelijken",
+            "output": "Een vast ritme van metingen, besluiten en opvolging",
+            "role": "processtap"
+          },
+          {
+            "id": "financieel-management",
+            "article": "financieel-management",
+            "label": "Stuur financieel bij",
+            "input": "Begrotingen, realisatie, open posten en kasstanden",
+            "output": "Een geactualiseerde prognose met kas- en verbeteracties",
+            "role": "processtap"
+          },
+          {
+            "id": "klanttevredenheid-meten",
+            "article": "klanttevredenheid-meten",
+            "label": "Meet en interpreteer klantfeedback",
+            "input": "Een afgebakende klantgroep en meetmoment",
+            "output": "Een actie met een plan voor vervolgmeting",
+            "role": "validatie"
+          },
+          {
+            "id": "bedrijfsprocessen-verbeteren",
+            "article": "bedrijfsprocessen-verbeteren",
+            "label": "Toets en borg een procesverbetering",
+            "input": "Prestaties, financiële afwijkingen en klantfeedback",
+            "output": "Een getoetste verbetering met besluit over borging",
+            "role": "processtap"
+          }
+        ],
+        "support": [
+          {
+            "article": "marketingcampagne",
+            "step": "go-to-market-strategie",
+            "role": "hulpmiddel"
+          },
+          {
+            "article": "risicoanalyse",
+            "step": "bedrijf-startklaar-maken",
+            "role": "validatie"
+          },
+          {
+            "article": "product-market-fit",
+            "step": "go-to-market-strategie",
+            "role": "validatie"
+          },
+          {
+            "article": "service-blueprint",
+            "step": "bedrijfsprocessen-verbeteren",
+            "role": "hulpmiddel"
+          }
+        ],
+        "feedback": [
+          {
+            "step": "capaciteitsplanning",
+            "label": "Herplan de bezetting als pieken of uitval structureel blijken."
+          },
+          {
+            "step": "liquiditeitsbegroting",
+            "label": "Herbereken de kasruimte als betaalgedrag afwijkt."
+          },
+          {
+            "step": "doelgroepen-markt",
+            "label": "Toets de doelgroep opnieuw als respons en herhaalvraag tegenvallen."
+          }
+        ],
+        "goal": "Voer een getoetst plan uit en gebruik praktijkresultaten om gecontroleerd bij te sturen.",
+        "output": "Een vrijgegeven uitvoering met meetbare prestaties, toegewezen verbeteracties en een nieuw beslismoment.",
+        "slug": "uitvoering-en-verbetering",
+        "label": "Uitvoering en verbetering",
+        "introduction": "Vertaal het getoetste plan naar concrete acties. Geef de uitvoering begrensd vrij en gebruik gegevens uit de praktijk om kwaliteit, capaciteit en kas te bewaken.",
+        "sequence": "Plan en controleer eerst de start. Introduceer het aanbod stapsgewijs, stuur op werkelijke resultaten en gebruik financiële afwijkingen en klantfeedback om verbeteringen te toetsen."
       }
     ],
     "advice": [
